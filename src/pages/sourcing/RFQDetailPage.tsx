@@ -38,14 +38,11 @@ import {
 } from "../../api/purchasing";
 import type { LinkedPORow } from "../../api/purchasing";
 import {
-<<<<<<< HEAD
   computeQuotationsHash,
   parseQuotationToStructuredFields,
 } from "../../utils/quotationParser";
 import { recordAiTokenUsage } from "../../api/aiTokenLogger";
 import {
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   buildPricingAvailabilitySummary,
   getAIProviderAvailability,
   computeConfidenceScore,
@@ -111,16 +108,12 @@ import {
 import { recordAIEvaluationDiagnostic } from "../../api/aiEvaluationDiagnostics";
 import { ANTHROPIC_MODEL } from "../../config/aiConfig";
 import { parseRfqMessage } from "../../utils/rfqMessage";
-<<<<<<< HEAD
 import {
   deriveRfqProcurementWorkflow,
   isRfqEditable,
   invalidateRfqBudgetValidation,
   type RfqWorkflowStep,
 } from "../../api/rfqProcurementWorkflow";
-=======
-import { deriveRfqProcurementWorkflow, type RfqWorkflowStep } from "../../api/rfqProcurementWorkflow";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import { invalidateApprovalWorkflow, isRfqReadyForPurchaseOrder } from "../../api/approvalWorkflow";
 import { isLegalReviewExecuted } from "../../types/legalEsign";
 import { ANALYSIS_STEPS } from "../../components/aiAnalysisSteps";
@@ -242,10 +235,7 @@ interface SavedAnalysisRecord {
   rfq_name: string;
   analysed_at: string;
   evaluation_run_id?: string;
-<<<<<<< HEAD
   quotations_hash?: string;
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   recommended_supplier: string;
   confidence_score: number;
   analysis: AIRecommendation;
@@ -335,11 +325,8 @@ function getAuthoritativeQuoteInfos(
       supplier_name: q.supplier_name,
       total: q.total,
       priceStatus: q.priceStatus,
-<<<<<<< HEAD
-=======
       docstatus: 1,
       byItem: q.byItem,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     });
   }
   return list;
@@ -369,19 +356,11 @@ function validateCachedAnalysis(
     localQuotes && localQuotes.size > 0
       ? getAuthoritativeQuoteInfos(localQuotes)
       : (record.quotations_snapshot ?? []).map((s) => ({
-<<<<<<< HEAD
         quotation_id: s.quotation_id,
         supplier_id: s.supplier_id,
         supplier_name: s.supplier,
         total: s.grand_total,
       }));
-=======
-          quotation_id: s.quotation_id,
-          supplier_id: s.supplier_id,
-          supplier_name: s.supplier,
-          total: s.grand_total,
-        }));
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const norm = normalizeAndDeduplicateRecommendation({
     recommendation: record.analysis,
@@ -580,11 +559,8 @@ export default function RFQDetailPage() {
   );
   const [submittingForReview, setSubmittingForReview] = useState(false);
   const [pendingAwardDecision, setPendingAwardDecision] = useState<{ award: string; supplier: string; quotation: string } | null>(null);
-<<<<<<< HEAD
-=======
   const [clmErrorMessage, setClmErrorMessage] = useState<string | null>(null);
   const [retryingClm, setRetryingClm] = useState(false);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const [submittingRFQ, setSubmittingRFQ] = useState(false);
   const [localQuotes, setLocalQuotes] = useState<Map<string, SubmittedQuote>>(
     new Map()
@@ -914,11 +890,7 @@ export default function RFQDetailPage() {
   const procurementFinalized =
     poExists ||
     (contractContinuationReady && ((rfq?.status ?? "").trim().toLowerCase() === "completed" ||
-<<<<<<< HEAD
       approvalState?.workflow_step === "PO Created"));
-=======
-    approvalState?.workflow_step === "PO Created"));
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const completionPO = linkedPO ?? null;
   const completionSummary = {
@@ -1066,10 +1038,6 @@ export default function RFQDetailPage() {
             it.delivery_days ??
             itObj.lead_time_days ??
             itObj.delivery_days;
-<<<<<<< HEAD
-          const parsedDelivery =
-            typeof rawLead === "number" && rawLead > 0 ? rawLead : 0;
-=======
           const rawDeliveryDate =
             (it as unknown as Record<string, unknown>).expected_delivery_date ??
             (it as unknown as Record<string, unknown>).delivery_date ??
@@ -1087,16 +1055,12 @@ export default function RFQDetailPage() {
             const diff = Math.round((target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
             if (diff > 0) parsedDelivery = diff;
           }
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
           const itemEntry = {
             unit_price: unitPrice,
             total: lineTotal,
             delivery_days: parsedDelivery,
-<<<<<<< HEAD
-=======
             expected_delivery_date: typeof rawDeliveryDate === "string" ? rawDeliveryDate : undefined,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           };
           if (it.item_code) {
             byItem.set(it.item_code, itemEntry);
@@ -1136,10 +1100,6 @@ export default function RFQDetailPage() {
                       const pQty = parseQuoteAmount(pit.qty ?? pit.quantity) ?? 1;
                       const pTot = parseQuoteAmount(pit.total ?? pit.amount) ?? (pUnit !== null ? pUnit * pQty : null);
                       const pLead = (pit as Record<string, unknown>).lead_time_days ?? pit.delivery_days ?? 0;
-<<<<<<< HEAD
-                      const pDays = typeof pLead === "number" && pLead > 0 ? pLead : 0;
-                      const pEntry = { unit_price: pUnit, total: pTot, delivery_days: pDays };
-=======
                       const pDate = (pit as Record<string, unknown>).expected_delivery_date ?? (pit as Record<string, unknown>).delivery_date ?? "";
                       let pDays = typeof pLead === "number" && pLead > 0 ? pLead : 0;
                       if (!pDays && typeof pDate === "string" && pDate.trim()) {
@@ -1156,7 +1116,6 @@ export default function RFQDetailPage() {
                         delivery_days: pDays,
                         expected_delivery_date: typeof pDate === "string" ? pDate : undefined,
                       };
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                       if (pit.item_code) {
                         byItem.set(pit.item_code, pEntry);
                         byItem.set(pit.item_code.trim().toLowerCase(), pEntry);
@@ -1183,13 +1142,8 @@ export default function RFQDetailPage() {
           total: resolvedAmount,
           priceStatus: resolvedStatus,
           notes: [sq.notes, sq.custom_terms_note && `Terms: ${sq.custom_terms_note}`,
-<<<<<<< HEAD
-          sq.custom_warranty_note && `Warranty: ${sq.custom_warranty_note}`,
-          sq.custom_insurance_note && `Insurance: ${sq.custom_insurance_note}`]
-=======
             sq.custom_warranty_note && `Warranty: ${sq.custom_warranty_note}`,
             sq.custom_insurance_note && `Insurance: ${sq.custom_insurance_note}`]
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
             .filter(Boolean).join("\n"),
           payment_terms: (sq as unknown as Record<string, unknown>).terms as string | undefined,
           warrantyCertificate: Boolean(sq.custom_warenty_certificate),
@@ -1410,11 +1364,7 @@ export default function RFQDetailPage() {
     }
     if (
       JSON.stringify(validated.analysis.supplier_analysis) !==
-<<<<<<< HEAD
       JSON.stringify(savedAnalysis.analysis.supplier_analysis)
-=======
-        JSON.stringify(savedAnalysis.analysis.supplier_analysis)
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     ) {
       // eslint-disable-next-line no-console
       console.log(
@@ -1442,7 +1392,6 @@ export default function RFQDetailPage() {
     }
   }, [quotesQuery.data, localQuotes, rfqName, savedAnalysis]);
 
-<<<<<<< HEAD
   // Requirement 8: If an authorized modification changes budget-relevant fields
   // (e.g. quantities or target prices changing the estimated budget), invalidate the previous
   // budget validation so re-validation is required before submission.
@@ -1486,17 +1435,11 @@ export default function RFQDetailPage() {
   }, [rfq, rfqName, user?.email, user?.name]);
 
   function saveAnalysis(name: string, analysis: AIRecommendation, publish = true, quotationsHash?: string): SavedAnalysisRecord {
-=======
-  function saveAnalysis(name: string, analysis: AIRecommendation, publish = true): SavedAnalysisRecord {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     const record: SavedAnalysisRecord = {
       rfq_name: name,
       analysed_at: new Date().toISOString(),
       evaluation_run_id: analysis.evaluation_run_id,
-<<<<<<< HEAD
       quotations_hash: quotationsHash,
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       recommended_supplier: analysis.recommended_supplier,
       confidence_score: analysis.confidence_score,
       analysis,
@@ -1542,11 +1485,7 @@ export default function RFQDetailPage() {
         saveRfqAiBaseline(
           name,
           Array.from(invitedSupplierIds),
-<<<<<<< HEAD
           Array.from(localQuotes.values())
-=======
-            Array.from(localQuotes.values())
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
             .filter((q) => isSubmittedQuoteAmount(q.total))
             .map((q) => (q.supplier ?? q.supplier_name ?? "").trim())
             .filter(Boolean),
@@ -1775,7 +1714,6 @@ export default function RFQDetailPage() {
     void runAIAnalysis(true);
   }
 
-<<<<<<< HEAD
   async function runAIAnalysis(fromOpen = false) {
     if (!rfq) {
       setAiLoading(false);
@@ -1935,156 +1873,15 @@ export default function RFQDetailPage() {
         };
       }),
     };
-=======
-  async function runAIAnalysis() {
-    if (!rfq) return;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
     setAiLoading(true);
     setAiLoadingStep(0);
     setAiError(null);
+    setAiErrorDetails(null);
     setAiResult(null);
 
     try {
-<<<<<<< HEAD
       setAiLoadingStep(1);
-=======
-      if ((comparison?.submittedCount ?? 0) < 2) {
-        throw new Error("Need at least 2 quotations for an AI recommendation.");
-      }
-
-      /* ── Build the invited-supplier allow-list ───────────────────────── */
-
-      // eslint-disable-next-line no-console
-      console.log("[AI] ══════ Starting AI Analysis ══════");
-      // eslint-disable-next-line no-console
-      console.log("[AI] Current RFQ ID:", rfq.name);
-
-      // Suppliers who explicitly declined ("No Quote") are excluded from the
-      // comparison / AI recommendation — only quoting suppliers are evaluated.
-      const invitedSuppliers = new Set(
-        (rfq.suppliers ?? [])
-          .map(
-            (s: { supplier?: string; supplier_name?: string }) =>
-              (s.supplier ?? s.supplier_name ?? "").trim().toLowerCase()
-          )
-          .filter((key) => !declineBySupplier.has(key))
-      );
-
-      // eslint-disable-next-line no-console
-      console.log("[AI] Invited suppliers (excluding declines):", [...invitedSuppliers]);
-
-      /* ── Filter quotations: only invited + submitted (deduplicated) ─── */
-
-      const normInvitedSuppliers = new Set(
-        Array.from(invitedSuppliers).map(normalizeSupplierKey)
-      );
-      const seenEligible = new Set<string>();
-      const eligibleQuotes: SubmittedQuote[] = [];
-      for (const q of localQuotes.values()) {
-        const rawKey = (q.supplier ?? q.supplier_name ?? "").trim().toLowerCase();
-        const normKey = normalizeSupplierKey(rawKey);
-        if (
-          !seenEligible.has(normKey) &&
-          (invitedSuppliers.has(rawKey) || normInvitedSuppliers.has(normKey))
-        ) {
-          seenEligible.add(normKey);
-          eligibleQuotes.push(q);
-        }
-      }
-
-      // eslint-disable-next-line no-console
-      console.log("[AI] Submitted suppliers:", [...localQuotes.keys()]);
-      // eslint-disable-next-line no-console
-      console.log(
-        "[AI] Eligible suppliers (invited ∩ submitted):",
-        eligibleQuotes.map((q) => q.supplier_name)
-      );
-
-      if (eligibleQuotes.length < 2) {
-        throw new Error(
-          eligibleQuotes.length === 0
-            ? "Waiting for supplier quotations from invited suppliers."
-            : "Need at least 2 quotations from invited suppliers for AI analysis."
-        );
-      }
-
-      /* ── Build AI request from eligible suppliers ONLY ───────────────── */
-
-      const evaluationRunId = generateId();
-      const aiRequest = {
-        evaluation_run_id: evaluationRunId,
-        rfq_name: rfq.name,
-        rfq_title: parsedMessage.title || rfq.name,
-        items_requested: (rfq.items ?? []).map((it) => ({
-          item: it.item_name ?? it.item_code,
-          qty: it.qty,
-          uom: it.uom,
-        })),
-        quotations: eligibleQuotes.map<AIQuotation>((q) => {
-          const lines: AIQuotationLine[] = (rfq.items ?? []).map((it) => {
-            const itemCodeKey = it.item_code?.trim().toLowerCase();
-            const itemNameKey = it.item_name?.trim().toLowerCase();
-            const cell =
-              (it.item_code ? q.byItem.get(it.item_code) : undefined) ??
-              (itemCodeKey ? q.byItem.get(itemCodeKey) : undefined) ??
-              (it.item_name ? q.byItem.get(it.item_name) : undefined) ??
-              (itemNameKey ? q.byItem.get(itemNameKey) : undefined) ??
-              Array.from(q.byItem.entries()).find(([k]) => {
-                const lk = k.toLowerCase();
-                return (
-                  (itemCodeKey && lk.includes(itemCodeKey)) ||
-                  (itemNameKey && lk.includes(itemNameKey))
-                );
-              })?.[1];
-
-            const unitPrice = cell?.unit_price ?? null;
-            const qty = it.qty ?? 1;
-            const lineTotal =
-              cell?.total ?? (unitPrice !== null ? unitPrice * qty : null);
-
-            const cellDelivery =
-              cell?.delivery_days && cell.delivery_days > 0
-                ? cell.delivery_days
-                : undefined;
-
-            return {
-              item: it.item_name ?? it.item_code,
-              requested_qty: qty,
-              unit_price: unitPrice,
-              total: lineTotal,
-              delivery_days: cellDelivery,
-              delivery_date: (cell as unknown as { expected_delivery_date?: string })?.expected_delivery_date,
-              expected_delivery_date: (cell as unknown as { expected_delivery_date?: string })?.expected_delivery_date,
-              notes: "",
-            };
-          });
-
-          let totalValue = q.total;
-          if (totalValue === null) {
-            const sumLines = priceFromLines(lines);
-            if (sumLines !== null) totalValue = sumLines;
-          }
-
-          return {
-            quotation_id: q.sqName,
-            supplier_id: q.supplier,
-            supplier_name: q.supplier_name,
-            items: lines,
-            total_value: totalValue,
-            price_status: isSubmittedQuoteAmount(totalValue) ? "submitted" : q.priceStatus,
-            payment_terms: q.payment_terms || undefined,
-            notes: q.notes,
-            documents: {
-              warranty_certificate: q.warrantyCertificate,
-              terms_conditions: q.termsCondition,
-              insurance_certificate: q.insuranceCertificate,
-            },
-          };
-        }),
-      };
-
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       const scoringConfig = await getScoringConfig();
       const analysisWeights: AnalysisWeights = {
         price: scoringConfig.price_weight,
@@ -2093,7 +1890,6 @@ export default function RFQDetailPage() {
         reliability: scoringConfig.reliability_weight,
       };
 
-<<<<<<< HEAD
       for (const q of aiRequest.quotations) {
         parseQuotationToStructuredFields(q);
       }
@@ -2131,11 +1927,6 @@ export default function RFQDetailPage() {
       if (import.meta.env.DEV) console.log("AI Request", aiRequest);
 
       setAiLoadingStep(2);
-=======
-      // eslint-disable-next-line no-console
-      if (import.meta.env.DEV) console.log("AI Request", aiRequest);
-
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       const supplierNames = aiRequest.quotations.map((q) => q.supplier_id || q.supplier_name);
       let historicalData;
       try {
@@ -2151,11 +1942,8 @@ export default function RFQDetailPage() {
         quote.historical_data = historicalData?.[quote.supplier_id || quote.supplier_name];
       }
       if (import.meta.env.DEV) console.debug("[AI EVALUATION DEBUG] input", JSON.stringify(aiRequest));
-<<<<<<< HEAD
 
       setAiLoadingStep(3);
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       const resolved = await resolveAIRecommendation(aiRequest, analysisWeights);
       if (!resolved) throw new Error("AI evaluation unavailable / incomplete. Please retry the analysis.");
       let recommendation = resolved.recommendation;
@@ -2168,12 +1956,9 @@ export default function RFQDetailPage() {
         supplier_name: q.supplier_name,
         grand_total: q.total != null && isSubmittedQuoteAmount(q.total) ? q.total : undefined,
         rfq_id: rfq.name,
-<<<<<<< HEAD
-=======
         docstatus: 1,
         byItem: q.byItem,
         priceStatus: q.priceStatus,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       }));
 
       recommendation = normalizeAndDeduplicateRecommendation(recommendation, {
@@ -2194,17 +1979,10 @@ export default function RFQDetailPage() {
         row.has_sufficient_data = deliveryAvailable && historyAvailable;
         row.confidence_level = row.has_sufficient_data ? "high" : "low";
         row.score_sources = [
-<<<<<<< HEAD
           { dimension: "Price", value: row.score.cost, source: "This supplier's submitted quotation", has_data: isSubmittedQuoteAmount(quote.total_value) },
           { dimension: "Delivery", value: row.score.delivery, source: history?.has_delivery_data ? "This supplier's receipts matched to their purchase orders; quoted delivery is separately reported" : quotedDelivery ? "This quotation's delivery commitment" : "Delivery unavailable; existing neutral scoring rule", has_data: deliveryAvailable },
           { dimension: "Quality", value: row.score.quality ?? -1, source: history?.has_quality_data ? "Actual quantities and rejections in this supplier's purchase receipts" : "Quoted item coverage; historical quality unavailable", has_data: !!history?.has_quality_data },
           { dimension: "Reliability", value: row.score.reliability, source: history?.has_reliability_data ? "This supplier's order and invoice history" : "Terms and attachment presence; contents not verified", has_data: !!history?.has_reliability_data },
-=======
-          {dimension:"Price", value:row.score.cost, source:"This supplier's submitted quotation", has_data:isSubmittedQuoteAmount(quote.total_value)},
-          {dimension:"Delivery", value:row.score.delivery, source:history?.has_delivery_data ? "This supplier's receipts matched to their purchase orders; quoted delivery is separately reported" : quotedDelivery ? "This quotation's delivery commitment" : "Delivery unavailable; existing neutral scoring rule", has_data:deliveryAvailable},
-          {dimension:"Quality", value:row.score.quality ?? -1, source:history?.has_quality_data ? "Actual quantities and rejections in this supplier's purchase receipts" : "Quoted item coverage; historical quality unavailable", has_data:!!history?.has_quality_data},
-          {dimension:"Reliability", value:row.score.reliability, source:history?.has_reliability_data ? "This supplier's order and invoice history" : "Terms and attachment presence; contents not verified", has_data:!!history?.has_reliability_data},
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         ];
       }
       const engineResult = scoringResultFromRecommendation(recommendation, scoringConfig);
@@ -2227,7 +2005,6 @@ export default function RFQDetailPage() {
         });
       }
 
-<<<<<<< HEAD
       const analysisRecord = saveAnalysis(rfq.name, recommendation, false, quotationsHash);
       const persisted = await saveScoringResult(rfq.name, engineResult, analysisRecord);
       const verified = JSON.parse(persisted.analysis_snapshot!) as SavedAnalysisRecord;
@@ -2297,24 +2074,6 @@ export default function RFQDetailPage() {
       }
 
       toast.error(userMsg, { id: "rfq-ai-evaluation" });
-=======
-      const analysisRecord = saveAnalysis(rfq.name, recommendation, false);
-      const persisted = await saveScoringResult(rfq.name, engineResult, analysisRecord);
-      const verified = JSON.parse(persisted.analysis_snapshot!) as SavedAnalysisRecord;
-      saveAnalysis(rfq.name, verified.analysis);
-      setAiResult(verified.analysis);
-      setAiLoadingStep(ANALYSIS_STEPS.length - 1);
-      setAiError(null);
-      if (import.meta.env.DEV) console.debug("[AI EVALUATION DEBUG] persisted/frontend", JSON.stringify({
-        rfq:rfq.name, evaluation_run_id:evaluationRunId, document:persisted.name,
-        persisted:persisted.supplier_scores, frontend:verified.analysis.supplier_analysis,
-      }));
-    } catch (err) {
-      const message = resolveApiErrorMessage(err, "AI evaluation unavailable / incomplete. Please retry the analysis.");
-      setAiError(message);
-      setAiResult(null);
-      toast.error(message, {id:"rfq-ai-evaluation"});
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     } finally {
       if (aiStepIntervalRef.current) {
         clearInterval(aiStepIntervalRef.current);
@@ -2331,11 +2090,6 @@ export default function RFQDetailPage() {
 
   function createPOFromRecommendation() {
     if (!aiResult) return;
-<<<<<<< HEAD
-    // Prefer live LDR gate (same as Generate PO) over legacy localStorage check.
-    const ldrReady = isRfqReadyForPurchaseOrder(legalDoc) && !poExists;
-    if (ldrReady) {
-=======
     // Prefer live contract / LDR gate (same as Generate PO) over legacy localStorage check.
     const ldrReady = (contractContinuationReady || isRfqReadyForPurchaseOrder(legalDoc)) && !poExists;
     if (ldrReady) {
@@ -2343,7 +2097,6 @@ export default function RFQDetailPage() {
         toast.error("Purchase Order creation is restricted to authorized roles.");
         return;
       }
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       void handleCreatePO();
     } else {
       void handleConfirmAndSendForReview();
@@ -2351,17 +2104,12 @@ export default function RFQDetailPage() {
   }
 
   async function handleSelectAnySupplier(payload: SupplierSelectionPayload) {
-<<<<<<< HEAD
-    if (!rfq) return;
-    let awardPersisted = !!pendingAwardDecision;
-=======
     if (!rfq || submittingForReview) return;
     let awardPersisted = Boolean(
       pendingAwardDecision ||
       (legalDoc?.name && legalDoc.supplier === payload.supplierName) ||
       (rfqClmQuery.data?.can_decide && rfqClmQuery.data.source?.award)
     );
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
     // eslint-disable-next-line no-console
     console.log("[RFQ] Supplier selection:", {
@@ -2380,18 +2128,6 @@ export default function RFQDetailPage() {
       assertEvaluatedSupplierEligible(payload);
       if (!isSubmittedQuoteAmount(quote.total)) throw new Error("Cannot select this supplier until quotation pricing is provided.");
       const supplierForApproval = quote.supplier;
-<<<<<<< HEAD
-      const state = pendingAwardDecision ? approvalState : await submitForReview({
-        rfqName: rfq.name,
-        rfqTitle: parsedMessage.title || rfq.name,
-        company: rfq.company ?? "",
-        selectedSupplier: supplierForApproval,
-        selectedSupplierTotal: quote.total,
-        rfqValue: quote.total,
-        submittedBy: user?.email ?? "procurement@netlink.com",
-        contractRequired: rfq.contract_required === "Yes",
-      });
-=======
 
       if (pendingAwardDecision && (pendingAwardDecision.supplier !== supplierForApproval || pendingAwardDecision.quotation !== quote.sqName)) {
         throw new Error("Finish the saved supplier award Contract decision before selecting another supplier.");
@@ -2430,7 +2166,6 @@ export default function RFQDetailPage() {
       awardPersisted = true;
       setPendingAwardDecision(award);
       if (state) setApprovalState(state);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
       // Persist audit trail for the selection decision
       const auditKey = `rfq_selection_audit_${rfq.name}`;
@@ -2453,29 +2188,6 @@ export default function RFQDetailPage() {
       // eslint-disable-next-line no-console
       console.log("[RFQ] Selection audit saved:", audit);
 
-<<<<<<< HEAD
-      if (pendingAwardDecision && (pendingAwardDecision.supplier !== supplierForApproval || pendingAwardDecision.quotation !== quote.sqName)) throw new Error("Finish the saved supplier award Contract decision before selecting another supplier.");
-      const award = pendingAwardDecision || await ensureLegalReviewForWinningSupplier(rfq, supplierForApproval, quote.sqName).then(record => ({ award: record.name!, supplier: record.supplier, quotation: record.sq_name }));
-      if (!award?.award) throw new Error("The persisted supplier award is unavailable. The Contract decision was not recorded.");
-      awardPersisted = true;
-      const handoff = await recordRfqAwardDecision({
-        rfq: rfq.name,
-        award_id: award.award,
-        quotation_id: award.quotation,
-        supplier_id: award.supplier,
-        decision: (rfq.contract_required === "Yes" || rfq.contract_required === "No") ? rfq.contract_required : undefined,
-      });
-      setPendingAwardDecision(null);
-      if (state) setApprovalState(state);
-      void queryClient.invalidateQueries({ queryKey: ["clm"] });
-      invalidateApprovalWorkflow(queryClient);
-      void legalDocQuery.refetch();
-      toast.success(handoff.summary.decision === "Yes" ? `${payload.supplierName} awarded. Contract Request ${handoff.request!.record.name} is pending with Procurement.` : `${payload.supplierName} awarded. No Contract required; the existing procurement workflow continues.`);
-      setAiModalOpen(false);
-    } catch (err) {
-      toast.error(
-        `${awardPersisted ? "Supplier award is saved, but its Contract decision could not be confirmed. " : ""}${resolveApiErrorMessage(err, "The award Contract decision could not be recorded. Keep this form open and retry.")}`,
-=======
       void queryClient.invalidateQueries({ queryKey: ["clm"] });
       invalidateApprovalWorkflow(queryClient);
       void legalDocQuery.refetch();
@@ -2520,7 +2232,6 @@ export default function RFQDetailPage() {
     } catch (err) {
       toast.error(
         `${awardPersisted ? "Supplier award is saved, but its Contract decision could not be confirmed. " : ""}${resolveApiErrorMessage(err, "The supplier award could not be saved. Keep this form open and retry.")}`,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         { id: "rfq-submit-for-review" },
       );
       throw err;
@@ -2652,7 +2363,6 @@ export default function RFQDetailPage() {
     try {
       const submitted = await submitRfqWithContractConfirmation(rfq.name);
       toast.success(submitted.message);
-<<<<<<< HEAD
       // Ensure initial round R01 is activated
       try {
         const { round } = await ensureInitialRfqQuoteRound(rfq.name, user?.email || user?.name);
@@ -2699,8 +2409,6 @@ export default function RFQDetailPage() {
         status: "Validated",
         validatedAt: prev.validatedAt || new Date().toISOString(),
       }));
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     } catch (err) {
       toast.error(resolveApiErrorMessage(err, "Submit failed."), {
         id: "rfq-submit",
@@ -2721,6 +2429,10 @@ export default function RFQDetailPage() {
       toast.error("A Purchase Order already exists for this RFQ.");
       return;
     }
+    if (!canManagePurchaseOrders(userRole)) {
+      toast.error("Purchase Order creation is restricted to authorized roles.");
+      return;
+    }
     try {
       const contract = await getRfqClmSummary(rfq.name);
       queryClient.setQueryData(["clm", "rfq-contract", rfqName, clmViewerKey()], contract);
@@ -2728,13 +2440,10 @@ export default function RFQDetailPage() {
         toast.error(contract.decision === "Pending" ? "Save the Contract / CLM decision before creating a purchase order." : "Complete the required CLM execution before creating a purchase order.");
         return;
       }
-<<<<<<< HEAD
-=======
       if (contract.contract?.name) {
         navigate(`/p2p/purchase-orders/new?${new URLSearchParams({ contract: contract.contract.name })}`);
         return;
       }
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     } catch (error) {
       toast.error(resolveApiErrorMessage(error, "Could not verify the RFQ Contract Requirement. Refresh and try again."));
       return;
@@ -2761,25 +2470,18 @@ export default function RFQDetailPage() {
     const isReadyForPO = isRfqReadyForPurchaseOrder(legalDoc);
     if (!legalDoc || !isReadyForPO) {
       toast.error(
-<<<<<<< HEAD
-        `PO creation requires completed Legal e-signatures, verified integrity, and Finance approval. Legal: ${legalDoc?.review_status ?? "Not submitted"
-=======
         `PO creation requires completed Legal e-signatures, verified integrity, and Finance approval. Legal: ${
           legalDoc?.review_status ?? "Not submitted"
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         }, Finance: ${legalDoc?.finance_status ?? "Not submitted"}.`
       );
       return;
     }
 
-<<<<<<< HEAD
-=======
     if (!canManagePurchaseOrders(userRole)) {
       toast.error("Purchase Order creation is restricted to authorized roles.");
       return;
     }
 
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     setCreatingPO(true);
 
     try {
@@ -2999,11 +2701,7 @@ export default function RFQDetailPage() {
             isReadOnly || aiNeedsRerun ? () => { } : createPOFromRecommendation
           }
           onSelectSupplier={
-<<<<<<< HEAD
-            isReadOnly || (hasSelectedSupplier && !pendingAwardDecision) || aiNeedsRerun
-=======
             isReadOnly || (hasSelectedSupplier && !activeAwardDecision) || aiNeedsRerun
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
               ? undefined
               : handleSelectAnySupplier
           }
@@ -3436,10 +3134,7 @@ export default function RFQDetailPage() {
     selectedSupplier: resolvedSelectedSupplier || null,
     legalStatus: legalDoc?.review_status ?? "",
     legalSigned: !!legalDoc && isLegalReviewExecuted(legalDoc),
-<<<<<<< HEAD
-=======
     legalWorkflowState: legalDoc?.workflow_state ?? null,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     financeStatus: legalDoc?.finance_status ?? "",
     legalApprovedBy: legalDoc?.approved_by,
     legalApprovedOn: legalDoc?.approved_on,
@@ -3450,7 +3145,6 @@ export default function RFQDetailPage() {
     currentOwnerOverride: legalDoc?.current_owner,
     nextApproverOverride: legalDoc?.next_approver,
     contract: rfqClmQuery.isError ? null : rfqClmQuery.data ?? null,
-<<<<<<< HEAD
     budgetStatus:
       rfq.docstatus === 1 || rfq.status === "Submitted"
         ? "Validated"
@@ -3463,8 +3157,6 @@ export default function RFQDetailPage() {
     budgetAvailable: budgetValidation.availableBudget,
     budgetRequired: budgetValidation.rfqAmount || estimatedBudget,
     budgetShortfall: budgetValidation.shortfall,
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   });
 
   const timeline: RfqWorkflowStep[] = (() => {
@@ -3484,8 +3176,9 @@ export default function RFQDetailPage() {
   const fullyApproved = legalApproved && financeApproved;
   // PO creation is owned by Procurement Team after Manager approval.
   const canCreatePO =
-<<<<<<< HEAD
-    workflow.canCreatePO && isRfqReadyForPurchaseOrder(legalDoc) && canManagePurchaseOrders(userRole);
+    workflow.canCreatePO &&
+    (contractContinuationReady || isRfqReadyForPurchaseOrder(legalDoc)) &&
+    canManagePurchaseOrders(userRole);
 
   // Requirement 1, 2, 3 & 7: Role and lifecycle-based edit visibility.
   // Locked once budget is validated ("Ready to Submit") or RFQ is submitted.
@@ -3496,11 +3189,6 @@ export default function RFQDetailPage() {
     status: rfq.status,
     budgetStatus: budgetValidation.status,
   });
-=======
-    workflow.canCreatePO &&
-    (contractContinuationReady || isRfqReadyForPurchaseOrder(legalDoc)) &&
-    canManagePurchaseOrders(userRole);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const quoteTotals = Array.from(localQuotes.values())
     .map((q) => q.total)
@@ -3839,24 +3527,6 @@ export default function RFQDetailPage() {
         <>
           {!isReadOnly && (legalDoc?.review_status === "Rejected" ||
             legalDoc?.review_status === "Pending" && legalDoc.current_owner === "Procurement") && (
-<<<<<<< HEAD
-              <div className="mb-4 rounded-2xl border border-danger-200 bg-danger-50/60 px-4 py-3">
-                <p className="mb-2 text-sm font-semibold text-danger-800">{legalDoc?.review_status === "Rejected" ? "Legal Rejected" : "Legal Changes Requested"}</p>
-                {legalDoc?.legal_comments && <p className="mb-2 text-xs text-danger-700">{legalDoc.legal_comments}</p>}
-                <p className="mb-3 text-xs text-danger-700">
-                  Edit the RFQ if needed, then resubmit for legal review.
-                </p>
-                <RejectedReviewActions
-                  rfqName={rfq.name}
-                  reviewType="legal"
-                  onResubmitted={() => {
-                    invalidateApprovalWorkflow(queryClient);
-                    void legalDocQuery.refetch();
-                  }}
-                />
-              </div>
-            )}
-=======
             <div className="mb-4 rounded-2xl border border-danger-200 bg-danger-50/60 px-4 py-3">
               <p className="mb-2 text-sm font-semibold text-danger-800">{legalDoc?.review_status === "Rejected" ? "Legal Rejected" : "Legal Changes Requested"}</p>
               {legalDoc?.legal_comments && <p className="mb-2 text-xs text-danger-700">{legalDoc.legal_comments}</p>}
@@ -3873,7 +3543,6 @@ export default function RFQDetailPage() {
               />
             </div>
           )}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           {!isReadOnly &&
             legalDoc?.review_status === "Approved" &&
             legalDoc.finance_status === "Rejected" && (

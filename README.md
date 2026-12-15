@@ -1,5 +1,4 @@
 
-<<<<<<< HEAD
 A modern Procure‑to‑Pay (P2P) frontend for ERPNext / Frappe, built with **React + Vite + TypeScript** and styled with **Tailwind CSS**. It provides a focused, opinionated UI on top of the standard ERPNext doctypes used in purchasing — Purchase Requisitions, Purchase Orders, Goods Receipts, Invoices, Payments — plus suppliers, sourcing, contracts, budgets, inventory and assets.
 
 ---
@@ -401,5 +400,3 @@ inteva-p2p/
 #   N e t l i n k 
  
  
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18

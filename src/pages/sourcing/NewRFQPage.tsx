@@ -726,8 +726,6 @@ export default function NewRFQPage() {
       toast.error("Select Yes or No for Contract Required before creating the RFQ.");
       return;
     }
-<<<<<<< HEAD
-=======
     if (isDirectRfq) {
       if (!procurementCategory.trim()) {
         toast.error("Procurement Category is required.");
@@ -740,7 +738,6 @@ export default function NewRFQPage() {
         return;
       }
     }
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     if (!step1Valid || !step2Valid || !step3Valid) {
       toast.error("Please complete all steps.");
       return;
@@ -834,7 +831,6 @@ export default function NewRFQPage() {
 
       const created = mrParam
         ? await createRFQFromMaterialRequest({
-<<<<<<< HEAD
           material_request: mrParam,
           contract_required: rfqPayload.contract_required,
           transaction_date: rfqPayload.transaction_date,
@@ -853,46 +849,17 @@ export default function NewRFQPage() {
           custom_request_mode: requestMode,
           custom_ecr: ecrReference.trim() || undefined,
         });
-=======
-            material_request: mrParam,
-            contract_required: rfqPayload.contract_required,
-            transaction_date: rfqPayload.transaction_date,
-            message_for_supplier: message,
-            company: rfqPayload.company,
-            suppliers: rfqPayload.suppliers,
-            item_target_pricing: rfqPayload.items.map(({ item_code, custom_target_price, custom_show_target_price_to_supplier }) => ({ item_code, custom_target_price, custom_show_target_price_to_supplier })),
-            // Internal notes persist to the MR (custom_procurement_remarks),
-            // never to the supplier message.
-            procurement_remarks: internalNotes.trim() || undefined,
-          })
-        : await createRFQ({
-            ...rfqPayload,
-            custom_procurement_type: procurementType,
-            custom_procurement_category: procurementCategory || undefined,
-            custom_request_mode: requestMode,
-            custom_ecr: ecrReference.trim() || undefined,
-          });
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
       const creationMeta = appliedTemplate
         ? buildMetaFromTemplate(appliedTemplate)
         : creationMode === "scratch"
           ? buildManualCreationMeta({
-<<<<<<< HEAD
             required_documents: { ...DEFAULT_REQUIRED_DOCUMENTS },
             workflow_rules: { ...DEFAULT_WORKFLOW_RULES },
             created_by: formatRfqOwnerLabel(user?.email ?? user?.name),
             internal_notes: internalNotes.trim() || undefined,
             ecr_reference: ecrReference.trim() || undefined,
           })
-=======
-              required_documents: { ...DEFAULT_REQUIRED_DOCUMENTS },
-              workflow_rules: { ...DEFAULT_WORKFLOW_RULES },
-              created_by: formatRfqOwnerLabel(user?.email ?? user?.name),
-              internal_notes: internalNotes.trim() || undefined,
-              ecr_reference: ecrReference.trim() || undefined,
-            })
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           : null;
 
       if (creationMeta) {
@@ -1250,17 +1217,10 @@ export default function NewRFQPage() {
             requireCostBreakdown={requireCostBreakdown}
             contractRequired={contractRequired}
           />
-<<<<<<< HEAD
             <section aria-labelledby="rfq-contract-management-heading" className="space-y-3 px-5 pb-5">
               <h3 id="rfq-contract-management-heading" className="text-sm font-semibold uppercase tracking-wide text-neutral-800">Contract Management</h3>
               <RfqContractRequirementField value={contractRequired} onChange={setContractRequired} disabled={submitting} />
             </section></>
-=======
-          <section aria-labelledby="rfq-contract-management-heading" className="space-y-3 px-5 pb-5">
-            <h3 id="rfq-contract-management-heading" className="text-sm font-semibold uppercase tracking-wide text-neutral-800">Contract Management</h3>
-            <RfqContractRequirementField value={contractRequired} onChange={setContractRequired} disabled={submitting} />
-          </section></>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         )}
 
         <div className="flex items-center justify-between gap-3 border-t border-neutral-200 px-5 py-3">

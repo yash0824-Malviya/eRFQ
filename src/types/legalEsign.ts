@@ -48,10 +48,7 @@ export interface RfqLegalSignatureReview {
   custom_legal_status?: string;
   workflow_state?: string;
   current_owner?: string;
-<<<<<<< HEAD
   valid_till?: string;
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   status?: string;
   docstatus?: number;
   terms_file_url?: string;
@@ -89,7 +86,6 @@ export function isSha256Hex(value: unknown): value is string {
   return typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
 }
 
-<<<<<<< HEAD
 /**
  * TEMPORARY FEATURE FLAG: Legal Document Expiry Enforcement
  *
@@ -112,11 +108,6 @@ export function isLegalDocumentVerified(review: RfqLegalSignatureReview | null |
       : new Date(trimmed);
     if (!isNaN(exp.getTime()) && exp.getTime() < Date.now()) return false;
   }
-=======
-/** A checkbox alone is not a verified current PDF. The receipt comes from ERP. */
-export function isLegalDocumentVerified(review: RfqLegalSignatureReview | null | undefined, key: LegalDocKey): boolean {
-  if (!review || !(review[`${key}_approved`] === 1 || review[`${key}_approved`] === true)) return false;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const bundle = parseEsignBundle(review.esign_envelope);
   const env = bundle.documents[key];
   return Boolean(review[`${key}_file_url`] && env?.viewedAt && env.viewedBy && env.sourceFileId &&
@@ -129,7 +120,6 @@ export function areRequiredDocumentsVerified(review: RfqLegalSignatureReview | n
   return keys.length > 0 && keys.every(key => isLegalDocumentVerified(review, key));
 }
 
-<<<<<<< HEAD
 /**
  * FEATURE FLAG: Require all required documents to be verified before any document can be signed.
  *
@@ -144,8 +134,6 @@ export function areRequiredDocumentsVerified(review: RfqLegalSignatureReview | n
  */
 export const REQUIRE_ALL_DOCS_VERIFIED_BEFORE_SIGN = false;
 
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 /** RFQ signing precedes both Finance approval and completion of the Legal stage. */
 export function canStartLegalSignature(review: RfqLegalSignatureReview | null | undefined, key?: LegalDocKey): boolean {
   if (!review) return false;
@@ -153,7 +141,6 @@ export function canStartLegalSignature(review: RfqLegalSignatureReview | null | 
   if ([review.review_status, review.workflow_state, review.status].some(value => terminal.test(String(value || "").trim())) || review.docstatus === 2) return false;
   if (review.review_status !== "Pending" || review.current_owner === "Procurement") return false;
   if (!["Pending Review", "Legal Review", "Pending Signature", "Ready for Signature"].includes(String(review.workflow_state || "").trim())) return false;
-<<<<<<< HEAD
   if (ENFORCE_LEGAL_DOCUMENT_EXPIRY && review.valid_till) {
     const trimmed = String(review.valid_till).trim();
     const exp = /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
@@ -176,14 +163,6 @@ export function canStartLegalSignature(review: RfqLegalSignatureReview | null | 
     const env = bundle.documents[documentKey];
     const isDocVerified = REQUIRE_ALL_DOCS_VERIFIED_BEFORE_SIGN || isLegalDocumentVerified(review, documentKey);
     return isDocVerified && !hasLegalSignature(env) && !env?.locked && !env?.signatureRequest?.completedAt;
-=======
-  if (!areRequiredDocumentsVerified(review)) return false;
-  const bundle = parseEsignBundle(review.esign_envelope);
-  const keys = getRequiredLegalDocumentKeys(review);
-  const unsigned = (documentKey: LegalDocKey) => {
-    const env = bundle.documents[documentKey];
-    return !hasLegalSignature(env) && !env?.locked && !env?.signatureRequest?.completedAt;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   };
   return key ? keys.includes(key) && unsigned(key) : keys.some(unsigned);
 }
@@ -253,12 +232,8 @@ export type LegalEsignAuditAction =
   | "version_changed"
   | "signature_initiated"
   | "finance_decision"
-<<<<<<< HEAD
   | "integrity_failed"
   | "checklist_updated";
-=======
-  | "integrity_failed";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
 export interface LegalEsignAuditEntry {
   id: string;

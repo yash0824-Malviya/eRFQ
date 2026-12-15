@@ -15,10 +15,7 @@ import {
   readSupplierSession,
 } from "../../hooks/useSupplierSession";
 import { countUnread } from "../../utils/notificationAccess";
-<<<<<<< HEAD
 import { isModuleUnlocked } from "../../config/supplierOnboardingStages";
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import SupplierPortalSidebar from "./SupplierPortalSidebar";
 import "./SupplierPortalShell.css";
 import SupplierPortalHeaderActions from "./SupplierPortalHeaderActions";

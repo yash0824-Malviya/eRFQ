@@ -45,11 +45,7 @@ import {
   todayERPNextDate,
 } from "../utils/erpNextDate";
 import type { IncomingPORow } from "../utils/upcomingDeliveries";
-<<<<<<< HEAD
-import { canCreateGRN } from "../config/roles";
-=======
 import { canCreateGRN, canManagePurchaseOrders, canSubmitPurchaseOrder } from "../config/roles";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import { assertSuppliersActive } from "./supplier";
 import { assertPurchaseOrderSuppliersAwardEligible, assertQuotationsAwardEligible, assertQuotationForAward } from "./supplierAwardEligibility";
 import { useAuthStore } from "../store/authStore";
@@ -603,15 +599,12 @@ export async function getIncomingPurchaseOrders(): Promise<IncomingPORow[]> {
 export async function createPurchaseOrder(
   data: Partial<PurchaseOrder>
 ): Promise<PurchaseOrder> {
-<<<<<<< HEAD
-=======
   const currentUserRole = useAuthStore.getState().user?.role;
   if (currentUserRole && !canManagePurchaseOrders(currentUserRole)) {
     throw new Error(
       "Purchase Order creation is restricted to authorized roles. Procurement Manager has read-only access."
     );
   }
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   await assertPurchaseOrderSuppliersAwardEligible(data.supplier, data.items);
   if (data.supplier) {
     await assertSuppliersActive([data.supplier]);
@@ -1358,15 +1351,12 @@ export async function updatePurchaseOrder(
 export async function submitPurchaseOrder(
   name: string
 ): Promise<PurchaseOrder> {
-<<<<<<< HEAD
-=======
   const currentUserRole = useAuthStore.getState().user?.role;
   if (currentUserRole && !canSubmitPurchaseOrder(currentUserRole)) {
     throw new Error(
       "Purchase Order submission is restricted to authorized roles. Procurement Manager has read-only access."
     );
   }
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const endpoint = buildResourceUrl(PO_DOCTYPE, name);
 
   // eslint-disable-next-line no-console

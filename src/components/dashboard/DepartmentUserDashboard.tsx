@@ -17,10 +17,7 @@ import {
   Send,
   Truck,
   UploadCloud,
-<<<<<<< HEAD
   Wallet,
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   Warehouse,
 } from "lucide-react";
 import {
@@ -1387,7 +1384,6 @@ export default function DepartmentUserDashboard({ greetingName: _greetingName = 
       </div>
 
       {/* ================================================================ */}
-<<<<<<< HEAD
       {/* 5B. DEPARTMENT ANNUAL BUDGET REQUIREMENTS (STEP 1 GOVERNANCE)    */}
       {/* ================================================================ */}
       <div className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
@@ -1433,8 +1429,6 @@ export default function DepartmentUserDashboard({ greetingName: _greetingName = 
       </div>
 
       {/* ================================================================ */}
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       {/* 6. REQUEST PROCESSING PERFORMANCE                                */}
       {/* ================================================================ */}
       <div className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">

@@ -64,11 +64,7 @@ interface Props {
   canReview?: boolean;
   readOnly?: boolean;
   esignDisabledReason?: string;
-<<<<<<< HEAD
   requiredDocuments?: Array<{ key: LegalDocKey; label: string; verified: boolean; isExpired?: boolean }>;
-=======
-  requiredDocuments?: Array<{ key: LegalDocKey; label: string; verified: boolean }>;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   eligibilityRefreshing?: boolean;
   onRefreshEligibility?: () => void;
   reviewerFullName: string;
@@ -110,21 +106,15 @@ export default function LegalPdfViewer({
   expiryDate,
   onVerifyToggle,
 }: Props) {
-<<<<<<< HEAD
   const effectiveExpiry = expiryDate || review.valid_till;
   const isExpired = ENFORCE_LEGAL_DOCUMENT_EXPIRY
     ? (suppliedIsExpired !== undefined ? suppliedIsExpired : isDocExpired(effectiveExpiry))
     : false;
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const requiredDocuments = suppliedRequiredDocuments ?? getRequiredLegalDocumentKeys(review).map(key => ({
     key,
     label: key === "terms" ? "Master Terms & Conditions" : key === "warranty" ? "Quality & Compliance Warranty" : "Liability Insurance Certificate",
     verified: isLegalDocumentVerified(review, key),
-<<<<<<< HEAD
     isExpired: isDocExpired(effectiveExpiry),
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   }));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -175,7 +165,6 @@ export default function LegalPdfViewer({
   );
   const signatureDisabledReason = readOnly
     ? "You do not have permission to sign this document."
-<<<<<<< HEAD
     : isExpired
       ? `Document has expired (${effectiveExpiry ? formatDate(effectiveExpiry) : "Expired"}) and cannot be signed.`
       : signed
@@ -197,18 +186,6 @@ export default function LegalPdfViewer({
                       : integrity !== "Verified"
                         ? "Document integrity must be verified before signing."
                         : undefined;
-=======
-    : signed ? "Document has already been signed."
-    : locked ? "This document is locked and cannot be signed."
-    : saving ? "Saving signature…"
-    : eligibilityRefreshing ? "Refreshing signing eligibility from ERPNext…"
-    : !canSign ? esignDisabledReason || "Verify all required supplier documents before signing."
-    : loading ? "Loading the current PDF before signing…"
-    : error ? "The current PDF could not be rendered. Reopen the viewer before signing."
-    : !rendered ? "Rendering every PDF page before signing…"
-    : integrity !== "Verified" ? "Document integrity must be verified before signing."
-    : undefined;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const signEnabled = !signatureDisabledReason;
   const activeSig: LegalEsignSignature | null =
     (envelope?.signatures ?? []).find(
@@ -420,11 +397,7 @@ export default function LegalPdfViewer({
             if (cancelled || gen !== paintGenRef.current) return;
             const bundle = resolveEsignBundle(receipt.reviewName, updated.esign_envelope);
             setEnvelope(getDocEnvelope(bundle, receipt.documentKey));
-<<<<<<< HEAD
             receipt.onBundleChange?.(bundle, updated);
-=======
-            receipt.onBundleChange(bundle, updated);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           } catch (receiptError) {
             renderedReceiptRef.current = null;
             toast.error(receiptError instanceof Error ? receiptError.message : "PDF rendered, but the review receipt was not saved.");
@@ -475,18 +448,13 @@ export default function LegalPdfViewer({
       const updated = await beginLegalSignature(review.name, documentKey);
       const bundle = resolveEsignBundle(review.name, updated.esign_envelope);
       setEnvelope(getDocEnvelope(bundle, documentKey));
-<<<<<<< HEAD
       onBundleChange?.(bundle, updated);
-=======
-      onBundleChange(bundle, updated);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       setModalOpen(true);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Unable to start signature.");
     } finally { setSaving(false); }
   };
 
-<<<<<<< HEAD
   // Listen for external sign triggers (e.g. user clicked "Sign / E-Sign" on the document card)
   const lastTriggerRef = useRef<number>(0);
   useEffect(() => {
@@ -510,8 +478,6 @@ export default function LegalPdfViewer({
     }
   }, [loading, rendered]);
 
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const saveEnvelope = async (next: LegalEsignEnvelope) => {
     if (!review.name) throw new Error("Missing Legal Document Review name");
     setSaving(true);
@@ -519,11 +485,7 @@ export default function LegalPdfViewer({
       const updated = await persistEsignEnvelope(review.name, next);
       const bundle = resolveEsignBundle(review.name, updated.esign_envelope);
       setEnvelope(getDocEnvelope(bundle, documentKey));
-<<<<<<< HEAD
       onBundleChange?.(bundle, updated);
-=======
-      onBundleChange(bundle, updated);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       setIntegrity("Checking");
       try {
         const verification = await verifyLegalDocumentIntegrity(review.name);
@@ -683,7 +645,6 @@ export default function LegalPdfViewer({
               </span>
             ) : (
               <span
-<<<<<<< HEAD
                 className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${isExpired || requiredDocuments.some(d => d.isExpired)
                   ? "border-rose-200 bg-rose-50 text-rose-800"
                   : signEnabled
@@ -700,15 +661,6 @@ export default function LegalPdfViewer({
                     : (REQUIRE_ALL_DOCS_VERIFIED_BEFORE_SIGN ? requiredDocuments.some(document => !document.verified) : !isVerified)
                       ? "Verification Pending"
                       : "Signing Not Ready"}
-=======
-                className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
-                  canSign
-                    ? "border-blue-200 bg-blue-50 text-blue-800"
-                    : "border-amber-200 bg-amber-50 text-amber-800"
-                }`}
-              >
-                {signEnabled ? "Ready for E-Signature" : requiredDocuments.some(document => !document.verified) ? "Verification Pending" : "Signing Not Ready"}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
               </span>
             )}
           </div>
@@ -722,7 +674,6 @@ export default function LegalPdfViewer({
             <div className="mt-2 space-y-1 text-xs">
               <p className="break-all text-slate-600">SHA-256: <span className="font-mono">{envelope.documentHash}</span></p>
               <p role={integrity === "Failed" ? "alert" : "status"} className={integrity === "Failed" ? "font-semibold text-rose-700" : integrity === "Verified" ? "font-semibold text-emerald-700" : "text-amber-700"}>
-<<<<<<< HEAD
                 File Hash Integrity: {integrity}{integrity === "Verified" ? " ✓ (SHA-256 Unaltered)" : ""}
               </p>
               {isExpired ? (
@@ -733,17 +684,12 @@ export default function LegalPdfViewer({
                   </p>
                 </div>
               ) : null}
-=======
-                Document Integrity: {integrity}{integrity === "Verified" ? " ✓" : ""}
-              </p>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
               {sourceHashChanged ? <p className="text-rose-700">The current PDF differs from the latest stored SHA-256. Reopen the current document; signing is blocked.</p> : integrityMessage ? <p className="text-slate-600">{integrityMessage}</p> : null}
               {activeSig ? <p className="text-slate-600">Signed By: {activeSig.reviewerName || activeSig.reviewerId} · Signed On: {activeSig.signedAt}</p> : null}
               <p className="text-slate-500">Typed PDF electronic signature. SHA-256 verifies integrity; it is not a certificate-based digital signature.</p>
             </div>
           ) : null}
         </div>
-<<<<<<< HEAD
         <div className="flex items-center gap-2.5">
           {onVerifyToggle ? (
             <label
@@ -791,18 +737,6 @@ export default function LegalPdfViewer({
             {signed ? "Signed ✓" : "Sign / E-Sign"}
           </button>
         </div>
-=======
-        <button
-          type="button"
-          disabled={!signEnabled}
-          title={signatureDisabledReason || "Sign the verified supplier document."}
-          onClick={() => void handleEsignClick()}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-primary-700 px-3 py-2 text-xs font-semibold text-white hover:bg-primary-800 disabled:cursor-not-allowed disabled:bg-slate-300"
-        >
-          <PenLine className="h-4 w-4" />
-          {signed ? "Signed ✓" : "Sign Document"}
-        </button>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       </div>
 
       <div className="space-y-2 border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs sm:px-5">
@@ -814,7 +748,6 @@ export default function LegalPdfViewer({
           </button> : null}
         </div>
         <ul className="flex flex-wrap gap-2" aria-label="Required supplier document verification">
-<<<<<<< HEAD
           {requiredDocuments.map(document => <li key={document.key} className={`rounded-md border px-2 py-1 ${document.isExpired
             ? "border-rose-200 bg-rose-50 font-semibold text-rose-900"
             : document.verified
@@ -838,18 +771,6 @@ export default function LegalPdfViewer({
             Pending: {requiredDocuments.filter(document => !document.verified).map(document => document.label).join(", ")}.
           </p>
         ) : null}
-=======
-          {requiredDocuments.map(document => <li key={document.key} className={`rounded-md border px-2 py-1 ${document.verified ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-amber-200 bg-amber-50 font-semibold text-amber-900"}`}>
-            {document.label}: {document.verified ? "Verified ✓" : "Verification Pending"}
-          </li>)}
-        </ul>
-        <p role="status" className={signEnabled ? "font-semibold text-emerald-700" : "text-amber-900"}>
-          {signatureDisabledReason || "Sign the verified supplier document."}
-        </p>
-        {requiredDocuments.some(document => !document.verified) ? <p className="font-semibold text-amber-900">
-          Pending: {requiredDocuments.filter(document => !document.verified).map(document => document.label).join(", ")}.
-        </p> : null}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       </div>
 
       <div className="relative flex min-h-[440px] flex-1">

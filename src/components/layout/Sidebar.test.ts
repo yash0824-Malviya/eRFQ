@@ -59,41 +59,23 @@ describe("ECR sidebar queue active state", () => {
 });
 
 describe("Sidebar isItemActive route separation", () => {
-<<<<<<< HEAD
   it("highlights Supplier Onboarding when on /suppliers/onboarding and keeps Suppliers inactive", () => {
-=======
-  it("highlights Supplier Onboarding when on /suppliers/onboarding and keeps Suppliers inactive", async () => {
-    const { isItemActive } = await import("./Sidebar");
-
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     expect(isItemActive("/suppliers/onboarding", "/suppliers/onboarding")).toBe(true);
     expect(isItemActive("/suppliers/onboarding", "/suppliers")).toBe(false);
     expect(isItemActive("/suppliers/onboarding/new", "/suppliers/onboarding")).toBe(true);
     expect(isItemActive("/suppliers/onboarding/new", "/suppliers")).toBe(false);
     expect(isItemActive("/suppliers/onboarding/ONB-001", "/suppliers/onboarding")).toBe(true);
     expect(isItemActive("/suppliers/onboarding/ONB-001", "/suppliers")).toBe(false);
-<<<<<<< HEAD
   });
 
   it("highlights Suppliers when on /suppliers and keeps Supplier Onboarding inactive", () => {
-=======
-  }, 15000);
-
-  it("highlights Suppliers when on /suppliers and keeps Supplier Onboarding inactive", async () => {
-    const { isItemActive } = await import("./Sidebar");
-
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     expect(isItemActive("/suppliers", "/suppliers")).toBe(true);
     expect(isItemActive("/suppliers", "/suppliers/onboarding")).toBe(false);
     expect(isItemActive("/suppliers/SUPP-001", "/suppliers")).toBe(true);
     expect(isItemActive("/suppliers/SUPP-001", "/suppliers/onboarding")).toBe(false);
     expect(isItemActive("/suppliers/new", "/suppliers")).toBe(true);
     expect(isItemActive("/suppliers/new", "/suppliers/onboarding")).toBe(false);
-<<<<<<< HEAD
   });
-=======
-  }, 15000);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   it("highlights Business Cases child on repository list and detail pages", () => {
     // Repository list page
@@ -109,7 +91,6 @@ describe("Sidebar isItemActive route separation", () => {
     expect(isChildNavActive("/intake/business-needs", "", "/intake/business-cases", "Business Cases")).toBe(true);
     expect(isChildNavActive("/intake/business-needs/BN-001", "", "/intake/business-cases", "Business Cases")).toBe(true);
   });
-<<<<<<< HEAD
 
   it("highlights Contracts and Contract Requests active states on list and sub-pages", () => {
     // Parent item active check
@@ -143,6 +124,4 @@ describe("Sidebar isItemActive route separation", () => {
     expect(isItemActive("/crm/leads", "/dashboard")).toBe(false);
     expect(isItemActive("/crm/leads", "/crm/leads")).toBe(true);
   });
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 });

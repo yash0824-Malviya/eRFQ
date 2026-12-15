@@ -5,12 +5,8 @@ import { canonicalErpFilePath, fetchErpFile } from "./fileProxyCore.js";
 import { requireRoles, type AccessPrincipal, type AppRole } from "./rbacAuth.js";
 import { assertSupplierAwardEligible } from "./supplierAwardEligibilityGuard.js";
 import { rfqInitialClmHold, withoutInitialClmHeldReviews } from "./rfqInitialClmHold.js";
-<<<<<<< HEAD
 import { canStartLegalSignature, createEmptyEnvelope, ENFORCE_LEGAL_DOCUMENT_EXPIRY, REQUIRE_ALL_DOCS_VERIFIED_BEFORE_SIGN, LEGAL_CHECKPOINT_IDS, LEGAL_DOC_KEYS, parseEsignBundle, areRequiredDocumentsVerified, isLegalDocumentVerified, isLegalReviewExecuted, type LegalDocKey, type LegalEsignAuditAction, type LegalEsignBundle, type LegalEsignSignature } from "../src/types/legalEsign.js";
 export { ENFORCE_LEGAL_DOCUMENT_EXPIRY, REQUIRE_ALL_DOCS_VERIFIED_BEFORE_SIGN };
-=======
-import { canStartLegalSignature, createEmptyEnvelope, LEGAL_CHECKPOINT_IDS, LEGAL_DOC_KEYS, parseEsignBundle, areRequiredDocumentsVerified, isLegalDocumentVerified, isLegalReviewExecuted, type LegalDocKey, type LegalEsignAuditAction, type LegalEsignBundle, type LegalEsignSignature } from "../src/types/legalEsign.js";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import { burnTypedSignatureIntoPdf } from "../src/utils/legalPdfSignature.js";
 /**
  * Legal Document Review — server-owned business logic.
@@ -905,17 +901,10 @@ async function requireActiveRfq(cfg: ErpAdminConfig, record: LegalDocumentRecord
       : []),
   ].filter((value): value is string => typeof value === "string" && !!value.trim()));
   if (!quotationRfqNames.has(record.rfq_name) || quotation.supplier !== record.supplier ||
-<<<<<<< HEAD
     (quotation.company && record.company && quotation.company !== record.company) ||
     (rfq.company && record.company && rfq.company !== record.company) ||
     (typeof rfq.custom_selected_supplier === "string" && rfq.custom_selected_supplier.trim() &&
       rfq.custom_selected_supplier !== record.supplier)) {
-=======
-      (quotation.company && record.company && quotation.company !== record.company) ||
-      (rfq.company && record.company && rfq.company !== record.company) ||
-      (typeof rfq.custom_selected_supplier === "string" && rfq.custom_selected_supplier.trim() &&
-        rfq.custom_selected_supplier !== record.supplier)) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     throw new LegalReviewError("The Legal Review no longer matches its selected supplier quotation.", 409);
   }
 }
@@ -940,11 +929,7 @@ async function saveVerified(cfg: ErpAdminConfig, record: LegalDocumentRecord, up
 
 function requireLegalStage(record: LegalDocumentRecord) {
   if (record.review_status !== "Pending" || !["", "Pending Review", "Legal Review", "Ready for Signature", "Pending Signature"].includes(record.workflow_state || "") ||
-<<<<<<< HEAD
     record.current_owner === LDR_OWNERS.PROCUREMENT) {
-=======
-      record.current_owner === LDR_OWNERS.PROCUREMENT) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     throw new LegalReviewError("This record is not awaiting Legal Review.", 409);
   }
 }
@@ -1014,11 +999,7 @@ async function currentPdf(cfg: ErpAdminConfig, record: LegalDocumentRecord, prin
     baseUrl: cfg.baseUrl, apiKey: cfg.key, apiSecret: cfg.secret, filePath: fileUrl, fileId: file.name,
     authorizeFile: async resolved => {
       if (resolved.name !== file.name || resolved.attached_to_doctype !== file.attached_to_doctype ||
-<<<<<<< HEAD
         resolved.attached_to_name !== file.attached_to_name) throw new LegalReviewError("Attachment changed.", 409);
-=======
-          resolved.attached_to_name !== file.attached_to_name) throw new LegalReviewError("Attachment changed.", 409);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     },
   });
   if (!result.ok) throw new LegalReviewError(result.body.message, result.status);
@@ -1040,7 +1021,6 @@ async function currentPdf(cfg: ErpAdminConfig, record: LegalDocumentRecord, prin
   return { file, fileUrl, hash, bytes: result.buffer, pages };
 }
 
-<<<<<<< HEAD
 async function verifiedPdfsForSignature(cfg: ErpAdminConfig, record: LegalDocumentRecord, principal: AccessPrincipal, readOnly = false, targetKey?: LegalDocKey) {
   requireActorRoles(principal, ["legal"]);
   requireLegalStage(record);
@@ -1077,24 +1057,6 @@ async function verifiedPdfsForSignature(cfg: ErpAdminConfig, record: LegalDocume
     const env = bundle.documents[key];
     if (!record[`${key}_approved`] || !env?.viewedAt || !env.viewedBy || env.documentHash !== pdf.hash || env.sourceFileId !== pdf.file.name ||
       (env.approvedHash && env.approvedHash !== pdf.hash) || (env.approvedFileId && env.approvedFileId !== pdf.file.name)) {
-=======
-async function verifiedPdfsForSignature(cfg: ErpAdminConfig, record: LegalDocumentRecord, principal: AccessPrincipal, readOnly = false) {
-  requireActorRoles(principal, ["legal"]);
-  requireLegalStage(record);
-  await requireActiveRfq(cfg, record);
-  if (!canStartLegalSignature(record)) {
-    if (!areRequiredDocumentsVerified(record)) {
-      throw new LegalReviewError("Verify all required legal documents before e-signature.", 409);
-    }
-    throw new LegalReviewError("Prerequisites for e-signature are not met.", 409);
-  }
-  const bundle = parseEsignBundle(record.esign_envelope);
-  for (const key of attachedKeys(record)) {
-    const pdf = await currentPdf(cfg, record, principal, key, readOnly);
-    const env = bundle.documents[key];
-    if (!record[`${key}_approved`] || !env?.viewedAt || !env.viewedBy || env.documentHash !== pdf.hash || env.sourceFileId !== pdf.file.name ||
-        (env.approvedHash && env.approvedHash !== pdf.hash) || (env.approvedFileId && env.approvedFileId !== pdf.file.name)) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       throw new LegalReviewError(`The current ${key} PDF must be viewed and verified before e-signature.`, 409);
     }
     // Bind legacy reviewed flags to freshly fetched bytes, never client hashes.
@@ -1127,7 +1089,6 @@ export async function getLegalSignatureEligibility(name: string, principal: Acce
     record, requiredDocumentKeys, verifiedDocumentKeys, pendingDocumentKeys,
     canSignDocumentKeys: [], eligible: false, checkedAt: now(),
   };
-<<<<<<< HEAD
   if (ENFORCE_LEGAL_DOCUMENT_EXPIRY && record.valid_till) {
     const trimmed = String(record.valid_till).trim();
     const exp = /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
@@ -1147,11 +1108,6 @@ export async function getLegalSignatureEligibility(name: string, principal: Acce
   if (!REQUIRE_ALL_DOCS_VERIFIED_BEFORE_SIGN && (!requiredDocumentKeys.length || !verifiedDocumentKeys.length)) {
     return { ...result, reason: "Verify the legal instrument before signing." };
   }
-=======
-  if (!requiredDocumentKeys.length || pendingDocumentKeys.length) {
-    return { ...result, reason: "Verify all required supplier documents before signing." };
-  }
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   if (isLegalReviewExecuted(record)) return { ...result, reason: "Document has already been signed." };
   try {
     // Read-only prevents a readiness refresh from altering verification or signatures.
@@ -1160,17 +1116,11 @@ export async function getLegalSignatureEligibility(name: string, principal: Acce
     if (latest.modified !== record.modified) {
       const latestKeys = latest.required_document_keys || [];
       const latestVerified = latestKeys.filter(key => isLegalDocumentVerified(latest, key));
-<<<<<<< HEAD
       return {
         ...result, record: latest, requiredDocumentKeys: latestKeys, verifiedDocumentKeys: latestVerified,
         pendingDocumentKeys: latestKeys.filter(key => !latestVerified.includes(key)),
         reason: "The Legal Review changed during validation. Refresh status before signing."
       };
-=======
-      return { ...result, record: latest, requiredDocumentKeys: latestKeys, verifiedDocumentKeys: latestVerified,
-        pendingDocumentKeys: latestKeys.filter(key => !latestVerified.includes(key)),
-        reason: "The Legal Review changed during validation. Refresh status before signing." };
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     }
     const canSignDocumentKeys = requiredDocumentKeys.filter(key => {
       const request = bundle.documents[key]?.signatureRequest;
@@ -1181,7 +1131,6 @@ export async function getLegalSignatureEligibility(name: string, principal: Acce
       const request = bundle.documents[key]?.signatureRequest;
       return !request?.completedAt && request?.saveAttempt && !request.saveAttempt.failedAt;
     });
-<<<<<<< HEAD
     return {
       ...result, canSignDocumentKeys, eligible: canSignDocumentKeys.length > 0,
       reason: canSignDocumentKeys.length ? undefined : unconfirmedSave ? SIGNATURE_SAVE_PENDING_REASON : "A different signer owns the pending signature request.", checkedAt: now()
@@ -1192,14 +1141,6 @@ export async function getLegalSignatureEligibility(name: string, principal: Acce
       ...result, reason: Number.isFinite(status) && status < 500 && error instanceof Error
         ? error.message : "Unable to verify current RFQ documents. Refresh status before signing."
     };
-=======
-    return { ...result, canSignDocumentKeys, eligible: canSignDocumentKeys.length > 0,
-      reason: canSignDocumentKeys.length ? undefined : unconfirmedSave ? SIGNATURE_SAVE_PENDING_REASON : "A different signer owns the pending signature request.", checkedAt: now() };
-  } catch (error) {
-    const status = Number((error as { status?: number })?.status);
-    return { ...result, reason: Number.isFinite(status) && status < 500 && error instanceof Error
-      ? error.message : "Unable to verify current RFQ documents. Refresh status before signing." };
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   }
 }
 
@@ -1214,18 +1155,13 @@ async function inspectIntegrity(cfg: ErpAdminConfig, record: LegalDocumentRecord
   for (const key of record.required_document_keys || []) {
     const env = bundle.documents[key];
     if (!env?.signatureRequest?.completedAt || !env.signedFileUrl || !env.signedFileHash ||
-<<<<<<< HEAD
       !env.signatures.some(signature => signature.role === "legal" && ["signed", "locked"].includes(signature.status))) {
-=======
-        !env.signatures.some(signature => signature.role === "legal" && ["signed", "locked"].includes(signature.status))) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       documents.push({ documentKey: key, status: "Unavailable", message: "Document has not been signed." });
       continue;
     }
     try {
       const source = await currentPdf(cfg, record, principal, key, true);
       if (env.signatureRequest.sourceHash !== source.hash || env.signatureRequest.sourceFileId !== source.file.name ||
-<<<<<<< HEAD
         env.approvedHash !== source.hash || env.approvedFileId !== source.file.name) {
         throw new LegalReviewError("The signed source is not the verified PDF version.", 409);
       }
@@ -1234,14 +1170,6 @@ async function inspectIntegrity(cfg: ErpAdminConfig, record: LegalDocumentRecord
           ["attached_to_doctype", "=", DOCTYPE], ["attached_to_name", "=", record.name], ["file_url", "=", env.signedFileUrl],
         ]), fields: JSON.stringify(["name", "file_url", "is_private"]), limit_page_length: "2"
       });
-=======
-          env.approvedHash !== source.hash || env.approvedFileId !== source.file.name) {
-        throw new LegalReviewError("The signed source is not the verified PDF version.", 409);
-      }
-      const query = new URLSearchParams({ filters: JSON.stringify([
-        ["attached_to_doctype", "=", DOCTYPE], ["attached_to_name", "=", record.name], ["file_url", "=", env.signedFileUrl],
-      ]), fields: JSON.stringify(["name", "file_url", "is_private"]), limit_page_length: "2" });
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       const rows = await erpFetch<Array<{ name: string; file_url: string; is_private: number }>>(cfg, `resource/File?${query}`);
       if (rows.length !== 1 || !rows[0].name || (env.signedFileId && env.signedFileId !== rows[0].name)) {
         throw new LegalReviewError("The private signed artifact is missing or ambiguous.", 409);
@@ -1255,26 +1183,17 @@ async function inspectIntegrity(cfg: ErpAdminConfig, record: LegalDocumentRecord
         },
       });
       if (!artifact.ok || !artifact.contentType.toLowerCase().startsWith("application/pdf") ||
-<<<<<<< HEAD
         artifact.buffer.subarray(0, 5).toString() !== "%PDF-" || digest(artifact.buffer) !== env.signedFileHash) {
-=======
-          artifact.buffer.subarray(0, 5).toString() !== "%PDF-" || digest(artifact.buffer) !== env.signedFileHash) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         throw new LegalReviewError("The signed PDF failed SHA-256 integrity verification.", 409);
       }
       documents.push({ documentKey: key, status: "Verified", documentHash: source.hash, signedFileHash: digest(artifact.buffer) });
     } catch (error) {
       const status = Number((error as { status?: number })?.status);
       const unavailable = !Number.isFinite(status) || status >= 500;
-<<<<<<< HEAD
       documents.push({
         documentKey: key, status: unavailable ? "Unavailable" : "Failed",
         message: unavailable ? "Unable to verify current PDF bytes." : "Document Integrity: Failed. The source or signed PDF no longer matches its stored evidence."
       });
-=======
-      documents.push({ documentKey: key, status: unavailable ? "Unavailable" : "Failed",
-        message: unavailable ? "Unable to verify current PDF bytes." : "Document Integrity: Failed. The source or signed PDF no longer matches its stored evidence." });
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     }
   }
   return { record, documents };
@@ -1329,7 +1248,6 @@ export async function saveLegalChecklist(name: string, items: unknown, principal
   const { cfg, record } = await loadReview(name, principal);
   requireLegalStage(record);
   if (!Array.isArray(items) || items.length !== LEGAL_CHECKPOINT_IDS.length ||
-<<<<<<< HEAD
     new Set(items.map(item => item?.id)).size !== LEGAL_CHECKPOINT_IDS.length ||
     !items.every(item => LEGAL_CHECKPOINT_IDS.includes(item?.id) &&
       ["Pending", "Compliant", "Non-Compliant", "Not Applicable", "Exception", "Requires Clarification"].includes(item?.status))) {
@@ -1347,15 +1265,6 @@ export async function saveLegalChecklist(name: string, items: unknown, principal
     };
   });
   audit(bundle, principal, "checklist_updated", `Legal compliance checklist updated by ${actor}: ${(items as Array<{ id: string; status: string }>).map(i => `${i.id}=${i.status}`).join(", ")}`);
-=======
-      new Set(items.map(item => item?.id)).size !== LEGAL_CHECKPOINT_IDS.length ||
-      !items.every(item => LEGAL_CHECKPOINT_IDS.includes(item?.id) &&
-        ["Pending", "Compliant", "Non-Compliant", "Not Applicable", "Exception", "Requires Clarification"].includes(item?.status))) {
-    throw new LegalReviewError("Invalid legal checklist.", 422);
-  }
-  const bundle = parseEsignBundle(record.esign_envelope);
-  bundle.reviewChecklist = items.map(item => ({ ...item, reviewedBy: actorId(principal), reviewedAt: now() }));
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   return saveVerified(cfg, record, { esign_envelope: JSON.stringify(bundle) });
 }
 
@@ -1431,44 +1340,29 @@ export async function decideFinanceReview(input: FinanceDecisionInput, principal
   if (input.status === "Rejected" && !reason) throw new LegalReviewError("A rejection reason is required.", 422);
   const bundle = parseEsignBundle(record.esign_envelope);
   audit(bundle, principal, "finance_decision", `${input.status}: ${reason}`);
-<<<<<<< HEAD
   const approvedOn = formatERPNextDatetime(new Date())!;
   const saved = await saveVerified(cfg, record, {
     finance_status: input.status, finance_approved_by: actorId(principal), finance_approved_on: approvedOn,
-=======
-  return saveVerified(cfg, record, {
-    finance_status: input.status, finance_approved_by: actorId(principal), finance_approved_on: formatERPNextDatetime(new Date()),
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     finance_comments: input.comments || "", finance_rejection_reason: input.status === "Rejected" ? reason : "",
     workflow_state: input.status === "Approved" ? "Completed" : "Rejected",
     current_owner: input.status === "Approved" ? LDR_OWNERS.PROCUREMENT_TEAM : LDR_OWNERS.NONE,
     next_approver: input.status === "Approved" ? LDR_OWNERS.PROCUREMENT_TEAM : LDR_OWNERS.NONE,
     esign_envelope: JSON.stringify(bundle),
   });
-<<<<<<< HEAD
   await syncRfqAfterFinanceDecide(cfg, saved.rfq_name, input.status, actorId(principal), approvedOn, input.comments, reason);
   return saved;
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 }
 
 export async function resubmitFinanceReview(name: string, _by: string, note: string | undefined, principal: AccessPrincipal) {
   const { cfg, record } = await loadReview(name, principal);
   if (record.review_status !== "Approved" || record.finance_status !== "Rejected") throw new LegalReviewError("Only finance-rejected reviews can be resubmitted.", 409);
-<<<<<<< HEAD
   const saved = await saveVerified(cfg, record, {
-=======
-  return saveVerified(cfg, record, {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     finance_status: "Pending", finance_approved_by: "", finance_approved_on: "",
     finance_comments: `Resubmitted by ${actorId(principal)}: ${note || ""}`, finance_rejection_reason: "",
     workflow_state: "Finance Review", current_owner: LDR_OWNERS.FINANCE, next_approver: LDR_OWNERS.FINANCE,
   });
-<<<<<<< HEAD
   await syncRfqAfterFinanceResubmit(cfg, saved.rfq_name);
   return saved;
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 }
 
 export async function updateLegalDocumentFlags(name: string, updates: Record<string, unknown>, principal: AccessPrincipal) {
@@ -1486,7 +1380,6 @@ export async function updateLegalDocumentFlags(name: string, updates: Record<str
         throw new LegalReviewError("A signature has started for this version; request a revision to change verification.", 409);
       }
       if (value === 1) {
-<<<<<<< HEAD
         if (ENFORCE_LEGAL_DOCUMENT_EXPIRY && record.valid_till) {
           const trimmed = String(record.valid_till).trim();
           const exp = /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
@@ -1496,8 +1389,6 @@ export async function updateLegalDocumentFlags(name: string, updates: Record<str
             throw new LegalReviewError(`Cannot verify expired document: This document expired on ${record.valid_till}.`, 422);
           }
         }
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         const pdf = await currentPdf(cfg, record, principal, key);
         const env = bundle.documents[key];
         if (!env?.viewedAt || env.viewedBy !== actorId(principal) || env.documentHash !== pdf.hash) {
@@ -1524,7 +1415,6 @@ export async function beginLegalSignature(name: string, key: LegalDocKey, princi
   requireActorRoles(principal, ["legal"]);
   const { cfg, record } = await loadReview(name, principal);
   if (!canStartLegalSignature(record, key)) {
-<<<<<<< HEAD
     if (REQUIRE_ALL_DOCS_VERIFIED_BEFORE_SIGN && !areRequiredDocumentsVerified(record)) {
       throw new LegalReviewError("Verify all required legal documents before e-signature.", 409);
     }
@@ -1534,14 +1424,6 @@ export async function beginLegalSignature(name: string, key: LegalDocKey, princi
     throw new LegalReviewError("Prerequisites for e-signature are not met.", 409);
   }
   const bundle = await verifiedPdfsForSignature(cfg, record, principal, false, key);
-=======
-    if (!areRequiredDocumentsVerified(record)) {
-      throw new LegalReviewError("Verify all required legal documents before e-signature.", 409);
-    }
-    throw new LegalReviewError("Prerequisites for e-signature are not met.", 409);
-  }
-  const bundle = await verifiedPdfsForSignature(cfg, record, principal);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const env = bundle.documents[key]!;
   if (env.signatureRequest && env.signatureRequest.sourceHash === env.documentHash) {
     if (env.signatureRequest.signerId !== actorId(principal)) throw new LegalReviewError("A different signer owns this signature request.", 409);
@@ -1570,15 +1452,9 @@ async function completeSignature(name: string, key: LegalDocKey, requestId: stri
   const bundleCheck = parseEsignBundle(record.esign_envelope);
   const existingEnv = bundleCheck.documents[key];
   if (existingEnv?.signatureRequest?.id === requestId &&
-<<<<<<< HEAD
     existingEnv.signatureRequest.completedAt &&
     existingEnv.signedFileUrl &&
     existingEnv.signatures.length) {
-=======
-      existingEnv.signatureRequest.completedAt &&
-      existingEnv.signedFileUrl &&
-      existingEnv.signatures.length) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     if (existingEnv.signatureRequest.signerId !== actorId(principal)) {
       throw new LegalReviewError("A different signer owns this signature request.", 409);
     }
@@ -1589,7 +1465,6 @@ async function completeSignature(name: string, key: LegalDocKey, requestId: stri
     return record;
   }
   if (!canStartLegalSignature(record, key)) {
-<<<<<<< HEAD
     if (REQUIRE_ALL_DOCS_VERIFIED_BEFORE_SIGN && !areRequiredDocumentsVerified(record)) {
       throw new LegalReviewError("Verify all required legal documents before e-signature.", 409);
     }
@@ -1599,23 +1474,11 @@ async function completeSignature(name: string, key: LegalDocKey, requestId: stri
     throw new LegalReviewError("Prerequisites for e-signature are not met.", 409);
   }
   const bundle = await verifiedPdfsForSignature(cfg, record, principal, false, key);
-=======
-    if (!areRequiredDocumentsVerified(record)) {
-      throw new LegalReviewError("Verify all required legal documents before e-signature.", 409);
-    }
-    throw new LegalReviewError("Prerequisites for e-signature are not met.", 409);
-  }
-  const bundle = await verifiedPdfsForSignature(cfg, record, principal);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const env = bundle.documents[key]!;
   const request = env.signatureRequest;
   const expectedHash = env.documentHash;
   if (!request || request.id !== requestId || request.signerId !== actorId(principal) ||
-<<<<<<< HEAD
     request.sourceHash !== expectedHash) {
-=======
-      request.sourceHash !== expectedHash) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     throw new LegalReviewError("Signature request does not match the verified version and signer.", 409);
   }
   if (request.completedAt && env.signedFileUrl && env.signatures.length) return record;
@@ -1625,13 +1488,8 @@ async function completeSignature(name: string, key: LegalDocKey, requestId: stri
   const pdf = await currentPdf(cfg, record, principal, key);
   const p = signature?.placement;
   if (typeof signature?.typedName !== "string" || !signature.typedName.trim() || signature.typedName.length > 120 ||
-<<<<<<< HEAD
     !p || !Number.isInteger(p.page) || p.page < 1 || p.page > pdf.pages ||
     ![p.xNorm, p.yNorm, p.widthNorm, p.heightNorm].every(n => Number.isFinite(n) && n > 0 && n <= 1)) {
-=======
-      !p || !Number.isInteger(p.page) || p.page < 1 || p.page > pdf.pages ||
-      ![p.xNorm, p.yNorm, p.widthNorm, p.heightNorm].every(n => Number.isFinite(n) && n > 0 && n <= 1)) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     throw new LegalReviewError("Invalid typed signature or placement.", 422);
   }
   // Persist canonical signer/time/placement before creating an artifact. Retries
@@ -1647,7 +1505,6 @@ async function completeSignature(name: string, key: LegalDocKey, requestId: stri
   const reserved = await saveVerified(cfg, record, { esign_envelope: JSON.stringify(bundle), esign_status: "unsigned" });
   let uploadOutcomeUnknown = false;
   try {
-<<<<<<< HEAD
     const signed = await burnTypedSignatureIntoPdf(new Uint8Array(pdf.bytes).buffer, canonical.typedName, "Legal Reviewer", new Date(canonical.signedAt), canonical.placement);
     const signedHash = digest(signed);
     const fileName = `legal-${request.id}.pdf`;
@@ -1703,70 +1560,6 @@ async function completeSignature(name: string, key: LegalDocKey, requestId: stri
       esign_signed_by: actorId(principal), esign_signed_on: formatERPNextDatetime(canonical.signedAt),
     });
     return saved;
-=======
-  const signed = await burnTypedSignatureIntoPdf(new Uint8Array(pdf.bytes).buffer, canonical.typedName, "Legal Reviewer", new Date(canonical.signedAt), canonical.placement);
-  const signedHash = digest(signed);
-  const fileName = `legal-${request.id}.pdf`;
-  const params = new URLSearchParams({
-    filters: JSON.stringify([["attached_to_doctype", "=", DOCTYPE], ["attached_to_name", "=", name], ["file_name", "=", fileName]]),
-    fields: JSON.stringify(["name", "file_url", "is_private"]), limit_page_length: "2",
-  });
-  const existing = await erpFetch<Array<{ name: string; file_url: string; is_private: number }>>(cfg, `resource/File?${params}`);
-  if (existing.length > 1) throw new LegalReviewError("Multiple artifacts exist for this signature request; manual verification required.", 409);
-  let signedFile = existing[0];
-  if (!signedFile) {
-    const form = new FormData();
-    form.append("file", new Blob([new Uint8Array(signed)], { type: "application/pdf" }), fileName);
-    form.append("is_private", "1"); form.append("doctype", DOCTYPE); form.append("docname", name);
-    uploadOutcomeUnknown = true;
-    const response = await fetch(`${cfg.baseUrl}/api/method/upload_file`, {
-      method: "POST", headers: { Authorization: `token ${cfg.key}:${cfg.secret}` }, body: form,
-    });
-    if (!response.ok) {
-      // A gateway/server timeout may have committed an upload upstream.
-      uploadOutcomeUnknown = response.status >= 500;
-      throw new LegalReviewError("Unable to confirm the signed PDF upload. Refresh before retrying.", 502);
-    }
-    const payload = await response.json() as { message?: { name: string; file_url: string; is_private: number } };
-    if (!payload.message?.name) throw new LegalReviewError("Signed PDF upload was not confirmed.", 502);
-    signedFile = payload.message;
-    uploadOutcomeUnknown = false;
-  }
-  const savedFile = await erpFetch<Record<string, unknown>>(cfg, resource("File", signedFile.name));
-  if (Number(savedFile.is_private) !== 1 || savedFile.attached_to_doctype !== DOCTYPE || savedFile.attached_to_name !== name) {
-    throw new LegalReviewError("The signed artifact is not a private attachment of this review.", 409);
-  }
-  const verifiedBytes = await fetchErpFile({
-    baseUrl: cfg.baseUrl, apiKey: cfg.key, apiSecret: cfg.secret, filePath: String(savedFile.file_url), fileId: signedFile.name,
-    authorizeFile: async file => {
-      if (file.attached_to_doctype !== DOCTYPE || file.attached_to_name !== name || !file.is_private) throw new LegalReviewError("Invalid signature artifact.", 403);
-    },
-  });
-  if (!verifiedBytes.ok || digest(verifiedBytes.buffer) !== signedHash) throw new LegalReviewError("The signed artifact failed integrity verification.", 409);
-  // Re-check source and workflow after upload, before recording execution.
-  const fresh = await getByName(cfg, name);
-  if (fresh.modified !== reserved.modified) throw new LegalReviewError("The review changed while signing. Refresh before retrying.", 409);
-  await verifiedPdfsForSignature(cfg, fresh, principal);
-  canonical.status = "locked"; env.status = "locked"; env.locked = true;
-  env.signedFileUrl = String(savedFile.file_url); env.signedFileHash = signedHash; env.signedFileId = signedFile.name;
-  env.signatureMethod = "typed_pdf"; request.completedAt = now();
-  env.auditTrail.push({ id: randomUUID(), action: "signature_created", user: actorId(principal), at: now(), detail: `Completed request ${request.id}; source ${request.sourceHash}; signed ${signedHash}` });
-  const complete = attachedKeys(record).every(docKey => bundle.documents[docKey]?.signatureRequest?.completedAt);
-  if (complete) await assertExecutedIntegrity(cfg, { ...fresh, esign_envelope: JSON.stringify(bundle) }, principal);
-  const saved = await saveVerified(cfg, fresh, {
-    esign_envelope: JSON.stringify(bundle), esign_status: complete ? "signed" : "unsigned",
-    esign_document_hash: pdf.hash, esign_signed_file_url: env.signedFileUrl,
-    esign_signed_by: actorId(principal), esign_signed_on: formatERPNextDatetime(canonical.signedAt),
-    ...(complete ? {
-      review_status: "Approved", approved_by: actorId(principal), approved_on: formatERPNextDatetime(new Date()),
-      finance_status: "Pending", finance_approved_by: "", finance_approved_on: "",
-      finance_comments: "", finance_rejection_reason: "", workflow_state: "Finance Review",
-      current_owner: LDR_OWNERS.FINANCE, next_approver: LDR_OWNERS.FINANCE,
-    } : {}),
-  });
-  if (complete) await syncRfqAfterLegalApprove(cfg, saved.rfq_name, actorId(principal), saved.approved_on!);
-  return saved;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   } catch (error) {
     // Known failures can be retried with the same request/artifact. An unknown
     // upload outcome stays reserved: never risk producing a second signed file.

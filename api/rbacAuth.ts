@@ -19,10 +19,7 @@ export type AppRole =
   | "department"
   | "manufacturing"
   | "executive"
-<<<<<<< HEAD
   | "crm_manager"
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   | "engineer"
   | "engineering"
   | "operations"
@@ -93,14 +90,11 @@ const ERPNEXT_ROLE_MAP: Record<string, AppRole> = {
   "legal manager": "legal",
   "Legal Reviewer": "legal",
   "Legal User": "legal",
-<<<<<<< HEAD
   "CRM Manager": "crm_manager",
   "crm manager": "crm_manager",
   "CRM User": "crm_manager",
   "Sales Manager": "crm_manager",
   "Sales User": "crm_manager",
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   "Department User": "department",
   "Manufacturing Manager": "manufacturing",
   "Production Manager": "manufacturing",
@@ -223,10 +217,6 @@ export function resolveServerRole(user: {
 
   if (Array.isArray(user.erpnext_roles)) {
     const priority: AppRole[] = [
-<<<<<<< HEAD
-=======
-      "admin",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       "legal",
       "finance",
       "program_manager",
@@ -271,11 +261,8 @@ export function resolveServerRole(user: {
     "finance.executive@netlink.com": "finance_executive",
     "warehouse@netlink.com": "warehouse",
     "legal@netlink.com": "legal",
-<<<<<<< HEAD
     "crm@netlink.com": "crm_manager",
     "crm.manager@netlink.com": "crm_manager",
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     "department@netlink.com": "department",
     "department.head@netlink.com": "department",
     "executive@netlink.com": "executive",
@@ -604,17 +591,10 @@ export function enforceEcrMutationRbac(
       throw new RbacError("Only an administrator can delete an ECR.", 403);
     }
     requireRoles(principal, ["engineer", "procurement_team", "procurement"]);
-<<<<<<< HEAD
     const businessCaseAttachmentUpdate = currentDocument?.ecr_workflow_version === "extended_v1" &&
       currentStatus === "Technical Approved" &&
       Object.keys(payload).every((field) => ["supporting_documents", "access_token"].includes(field));
     if (principal.role === "engineer" && !businessCaseAttachmentUpdate && !["Draft", "Sent Back", "Needs Revision"].includes(currentStatus || "")) {
-=======
-      const businessCaseAttachmentUpdate = currentDocument?.ecr_workflow_version === "extended_v1" &&
-        currentStatus === "Technical Approved" &&
-        Object.keys(payload).every((field) => ["supporting_documents", "access_token"].includes(field));
-      if (principal.role === "engineer" && !businessCaseAttachmentUpdate && !["Draft", "Sent Back", "Needs Revision"].includes(currentStatus || "")) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       throw new RbacError("Engineers can edit only Draft or Sent Back ECRs.", 403);
     }
     if (principal.role === "engineer") {

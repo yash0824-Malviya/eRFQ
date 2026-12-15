@@ -74,7 +74,6 @@ import {
 } from "./proxyRequestGuard.js";
 import { buildEngineerEcrReadScope } from "./ecrReadScope.js";
 import { assertRfqPurchaseOrderRequest, listPurchaseOrderLegalReviews } from "./rfqPurchaseOrderGuard.js";
-<<<<<<< HEAD
 import { assertPurchaseReceiptWrite } from "./grnGuard.js";
 import { normalizeRfqContractRequirementRequest, RfqContractRequirementError } from "./rfqContractRequirementGuard.js";
 import { assertRfqClmBranchRequest } from "./rfqClmBranchGuard.js";
@@ -89,11 +88,6 @@ import {
   setInflightMaterialRequestPromise,
   type CachedMaterialRequestCreation,
 } from "./materialRequestIdempotencyGuard.js";
-=======
-import { normalizeRfqContractRequirementRequest, RfqContractRequirementError } from "./rfqContractRequirementGuard.js";
-import { assertRfqClmBranchRequest } from "./rfqClmBranchGuard.js";
-import { assertSupplierAwardEligible, assertSupplierSelectionRequest } from "./supplierAwardEligibilityGuard.js";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
 async function assertRfqContractReady(rfqName: string, options?: { allowHistoricalOrder?: boolean }): Promise<void> {
   const [{ assertRfqClmReadyForProcurement }, { createClmDependencies }] = await Promise.all([
@@ -593,7 +587,6 @@ export default async function handler(
     // Frappe mutation RPCs can carry doc/query arguments with GET. Resolve their
     // identity before the RFQ gate too, including existing query-token callers.
     if (!principal && normalizedPath.startsWith("method/") &&
-<<<<<<< HEAD
       !isReadOnlyGenericDocumentMethod(normalizedPath) &&
       requestDoctypesFromBodyOrQuery(req.body, req.query).some(doctype => ["Purchase Order", "Reverse Bidding", "Request for Quotation"].includes(doctype))) {
       principal = requireAnyAuth(req.headers as Record<string, unknown>, requestPayload, requestQuery);
@@ -605,13 +598,6 @@ export default async function handler(
         body: req.body,
         loadDocument: (doctype, name) => readErpResource<Record<string, unknown>>(doctype, name),
       });
-=======
-        !isReadOnlyGenericDocumentMethod(normalizedPath) &&
-        requestDoctypesFromBodyOrQuery(req.body, req.query).some(doctype => ["Purchase Order", "Reverse Bidding", "Request for Quotation"].includes(doctype))) {
-      principal = requireAnyAuth(req.headers as Record<string, unknown>, requestPayload, requestQuery);
-    }
-    if (principal) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       await assertRfqPurchaseOrderRequest({ apiPath: normalizedPath, method, principal, body: req.body, query: requestQuery }, {
         loadDocument: (doctype, name) => readErpResource<Record<string, unknown>>(doctype, name),
         listReviews: listPurchaseOrderLegalReviews,

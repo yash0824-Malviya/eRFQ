@@ -437,7 +437,6 @@ export function extractSourceDepartmentMrName(mr: {
   return undefined;
 }
 
-<<<<<<< HEAD
 /**
  * Shortfall Purchase MR spawned from a Warehouse Review of a Department MR.
  * Extracted from `Purchase MR for shortfall: <MR-NAME>` in warehouse remarks.
@@ -451,8 +450,6 @@ export function extractLinkedShortfallPurchaseMrName(mr: {
   return m?.[1]?.trim() || undefined;
 }
 
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 export function getMaterialRequestBusinessStatus(
   doc: MaterialRequestWorkflowRecord,
 ): MaterialRequestWorkflowStatus {
@@ -711,15 +708,9 @@ export async function fetchMaterialRequestWorkflow(
     const hydratedItems = skipHydrate
       ? (doc.items ?? [])
       : await hydrateMaterialRequestItemsWithAttachments(
-<<<<<<< HEAD
-        doc.name,
-        doc.items ?? [],
-      );
-=======
           doc.name,
           doc.items ?? [],
         );
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     const record = {
       ...doc,
       items: hydratedItems,
@@ -1203,11 +1194,7 @@ async function performMaterialRequestSubmission(
     throw new Error(`ERPNext did not return ${MR_WORKFLOW_FIELD}. Check the Material Request field configuration and permissions.`);
   }
   if (fresh.name !== name || !fresh.company || !fresh.items?.length ||
-<<<<<<< HEAD
-    fresh.items.some((item) => !item.item_code || !Number.isFinite(Number(item.qty)) || Number(item.qty) <= 0)) {
-=======
       fresh.items.some((item) => !item.item_code || !Number.isFinite(Number(item.qty)) || Number(item.qty) <= 0)) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     throw new Error(`Material Request ${name} requires a company and valid item quantities before submission.`);
   }
 
@@ -1224,8 +1211,6 @@ async function performMaterialRequestSubmission(
   });
 
   if (docstatus === 0) {
-<<<<<<< HEAD
-=======
     const hasMissingWarehouse = (fresh.items || []).some(
       (item) => !item.warehouse?.trim(),
     );
@@ -1242,16 +1227,12 @@ async function performMaterialRequestSubmission(
       };
     });
 
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     // This site's Frappe Workflow is inactive. BidSphere's warehouse queue and
     // stock issue require native submission; submit the full ERP document and
     // business field in ONE Frappe transaction, preserving all existing items.
     await submitMaterialRequestDocument({
       ...fresh,
-<<<<<<< HEAD
-=======
       items: validatedItems,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       [MR_WORKFLOW_FIELD]: toErpBidsphereStatus(targetStatus),
     });
   } else {

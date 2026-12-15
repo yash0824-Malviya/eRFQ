@@ -217,12 +217,9 @@ function uniqueKeys(...values: Array<string | undefined | null>): string[] {
 
 /**
  * Resolve AI score + rank for every Submitted supplier (has a quote).
-<<<<<<< HEAD
-=======
  * Pending suppliers are omitted (UI shows "—").
  * Display the saved evaluation's score and rank for its exact quotation.
  * Missing evaluations remain unavailable; this display does not score suppliers.
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
  */
 export function buildSubmittedSupplierScores(opts: {
   suppliers: RFQSupplier[];
@@ -243,10 +240,7 @@ export function buildSubmittedSupplierScores(opts: {
   const result = new Map<string, DisplayScore>();
 
   const runs = new Set(analysisRows.map((row) => row.evaluation_run_id).filter(Boolean));
-<<<<<<< HEAD
-=======
   // Without an envelope run ID, mixed runs cannot identify a current result.
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   if (runs.size > 1) return result;
   const currentRun = [...runs][0];
   const eligibleRows = analysisRows.filter((row) =>
@@ -281,15 +275,10 @@ export function buildSubmittedSupplierScores(opts: {
     const row = matches[0];
     const overall = row?.score?.overall;
     if (typeof overall !== "number" || !Number.isFinite(overall) || overall < 0 || overall > 100 ||
-<<<<<<< HEAD
       !Number.isInteger(row.rank) || row.rank < 1) continue;
-    const entry = { score: overall, rank: row.rank, evaluation: row };
-=======
-        !Number.isInteger(row.rank) || row.rank < 1) continue;
     const entry = { score: overall, rank: row.rank, evaluation: row };
     // Prefix exact document identities so case/punctuation/name aliases cannot
     // collide with a Supplier or Supplier Quotation ID.
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     if (quote.sqName) result.set(`quotation:${quote.sqName}`, entry);
     if (quote.supplier) result.set(`supplier:${quote.supplier}`, entry);
     if (supplier.supplier === quote.supplier) result.set(`supplier:${supplier.supplier}`, entry);
@@ -500,103 +489,6 @@ function decisionBullets(opts: {
 
 /* ── Clean RFQ Items Table ───────────────────────────────────────────────── */
 
-<<<<<<< HEAD
-=======
-const WorkflowBar = memo(function WorkflowBar({
-  steps,
-}: {
-  steps: RfqWorkflowStep[];
-}) {
-  const visibleSteps = steps.filter((step) => step.id !== "clm");
-  return (
-    <div className={`${card} p-4`}>
-      <h2 className={`${sectionTitle} mb-4`}>Procurement Status</h2>
-      <ol className="hidden w-full md:flex md:items-start">
-        {visibleSteps.map((step, i) => (
-          <li key={step.id} className="flex min-w-0 flex-1 items-start">
-            <div
-              className="flex w-full flex-col items-center px-0.5 text-center"
-              title={step.meta}
-            >
-              <span
-                className={`flex h-7 w-7 items-center justify-center rounded-full border text-[11px] font-semibold ${
-                  step.rejected
-                    ? "border-[var(--rfq-danger)] bg-[var(--rfq-danger)] text-white"
-                    : step.done
-                      ? "border-[var(--rfq-success)] bg-[var(--rfq-success)] text-white"
-                      : step.active
-                        ? "border-[var(--rfq-accent)] bg-[var(--rfq-accent)] text-white"
-                        : "border-[var(--rfq-border)] bg-[var(--rfq-surface)] text-[var(--rfq-text-faint)]"
-                }`}
-              >
-                {step.rejected ? (
-                  <Ban className="h-3.5 w-3.5" />
-                ) : step.done ? (
-                  <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                ) : (
-                  i + 1
-                )}
-              </span>
-              <span
-                className={`mt-2 line-clamp-2 text-[11px] font-semibold leading-tight ${
-                  step.active
-                    ? "text-[var(--rfq-accent)]"
-                    : step.done
-                      ? "text-[var(--rfq-text)]"
-                      : "text-[var(--rfq-text-soft)]"
-                }`}
-              >
-                {step.label}
-              </span>
-            </div>
-            {i < visibleSteps.length - 1 && (
-              <span
-                aria-hidden
-                className={`mt-3.5 h-0.5 min-w-[8px] flex-1 ${
-                  step.done
-                    ? "bg-[var(--rfq-success)]"
-                    : "bg-[var(--rfq-border)]"
-                }`}
-              />
-            )}
-          </li>
-        ))}
-      </ol>
-      <ol className="space-y-2 md:hidden">
-        {visibleSteps.map((step) => (
-          <li key={step.id} className="flex items-start gap-2">
-            <span
-              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                step.rejected
-                  ? "bg-[var(--rfq-danger)] text-white"
-                  : step.done
-                    ? "bg-[var(--rfq-success)] text-white"
-                    : step.active
-                      ? "bg-[var(--rfq-accent)] text-white"
-                      : "bg-[var(--rfq-border)] text-[var(--rfq-text-faint)]"
-              }`}
-            >
-              {step.done && !step.rejected ? (
-                <Check className="h-3 w-3" strokeWidth={3} />
-              ) : null}
-            </span>
-            <div>
-              <div className="text-[13px] font-semibold text-[var(--rfq-text)]">
-                {step.label}
-              </div>
-              <div className="text-[12px] text-[var(--rfq-text-soft)]">
-                {step.meta}
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-});
-
-/** Read-only Target Pricing + quantity trail — configured at RFQ creation. */
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 function ItemsWithTargetPrice({ rfq }: { rfq: RFQ }) {
   const items = rfq.items ?? [];
   const totalEstimatedAmount = items.reduce((acc, it) => {
@@ -795,12 +687,8 @@ export default function RFQDetailEnterpriseLayout(
     onRaiseBudgetRequest,
   } = props;
 
-<<<<<<< HEAD
   const awaitingCount =
     propAwaitingCount ?? Math.max(0, supplierCount - respondedCount);
-
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const hasSubmittedPrices = Array.from(localQuotes.values()).some((quote) =>
     isSubmittedQuoteAmount(quote.total),
   );
@@ -855,12 +743,7 @@ export default function RFQDetailEnterpriseLayout(
   const focusSavings = isSubmittedQuoteAmount(focusAnalysis?.grand_total)
     ? Math.max(0, highestSubmittedQuote - focusAnalysis.grand_total) : 0;
 
-<<<<<<< HEAD
   const confidence = focusScore ? Math.round(focusScore.score) : 0;
-=======
-  const confidence =
-    focusScore ? Math.round(focusScore.score) : 0;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const bullets = useMemo(
     () =>
@@ -874,10 +757,6 @@ export default function RFQDetailEnterpriseLayout(
         financeOk: workflow.financeApproved,
         rank: focusScore?.rank ?? focusAnalysis?.rank,
         strengths: focusDecision?.strengths,
-<<<<<<< HEAD
-=======
-        reason: focusReason,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       }),
     [
       copilotHasAnalysis,
@@ -890,10 +769,6 @@ export default function RFQDetailEnterpriseLayout(
       focusScore,
       focusAnalysis,
       focusDecision,
-<<<<<<< HEAD
-=======
-      focusReason,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     ],
   );
 
@@ -1411,143 +1286,7 @@ export default function RFQDetailEnterpriseLayout(
 
         {/* ── Section C: Clean RFQ Items Table ── */}
         <section className={`${card} overflow-hidden`}>
-<<<<<<< HEAD
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 bg-neutral-50/50 px-4 py-2.5 sm:px-5">
-=======
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rfq-border)] px-4 py-3 md:px-5">
-            <h2 className={sectionTitle}>AI evaluation</h2>
-            <div className="flex flex-wrap gap-2">
-              {aiButtonMode === "finalized" || procurementFinalized
-                ? poExists &&
-                  poName &&
-                  poName !== "—" && (
-                    <Btn
-                      variant="primary"
-                      href={`/p2p/purchase-orders/${encodeURIComponent(poName)}`}
-                    >
-                      View Purchase Order
-                    </Btn>
-                  )
-                : aiButtonMode === "view_and_rerun" ? (
-                    <>
-                      <Btn variant="primary" onClick={onViewAnalysis}>
-                        <Sparkles className="h-3.5 w-3.5" />
-                        View report
-                      </Btn>
-                      {!isReadOnly && !isCompleted && (
-                        <Btn onClick={onReAnalyze} disabled={aiLoading}>
-                          Re-run
-                        </Btn>
-                      )}
-                    </>
-                  ) : (
-                    <Btn
-                      variant="primary"
-                      onClick={onPerformAnalysis}
-                      disabled={!aiReady || aiLoading || isReadOnly}
-                    >
-                      {aiLoading ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      ) : (
-                        <Sparkles className="h-3.5 w-3.5" />
-                      )}
-                      {aiLoading ? "Analyzing…" : "Run AI analysis"}
-                    </Btn>
-                  )}
-              {!isReadOnly && hasSelectedSupplier && !poExists && (
-                <Btn
-                  onClick={() => { if (focusEligibility?.awardEligible !== false) onCreatePO(); }}
-                  disabled={creatingPO || !canCreatePO || focusEligibility?.awardEligible === false}
-                  title={focusEligibility?.awardIneligibilityReason}
-                >
-                  {creatingPO ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <ShoppingCart className="h-3.5 w-3.5" />
-                  )}
-                  Generate PO
-                </Btn>
-              )}
-            </div>
-          </div>
-
-          <div className={`grid ${gap} p-4 md:grid-cols-3 md:p-5`}>
-            {/* (a) gauges */}
-            <div className="space-y-4">
-              <p className="text-[13px] font-semibold text-[var(--rfq-text)]">
-                {hasSelectedSupplier ? "Selected" : focusEligibility?.awardEligible === false ? "Top score" : "AI top-ranked"}
-              </p>
-              <p className="truncate text-[15px] font-semibold text-[var(--rfq-text)]">
-                {displaySupplier || "—"}
-              </p>
-              <GaugeBar
-                label="AI score"
-                valueLabel={focusScore ? `${confidence}/100` : "—"}
-                pct={focusScore ? confidence : 0}
-              />
-              <GaugeBar
-                label="Coverage"
-                valueLabel={`${respondedCount}/${supplierCount}`}
-                pct={coveragePct}
-              />
-              <Field label="Commercial rank" monoValue>
-                {focusScore?.rank ? `#${focusScore.rank}` : "—"}
-              </Field>
-            </div>
-
-            {/* (b) bordered stat list */}
-            <div className="rounded-[var(--rfq-radius-card)] border border-[var(--rfq-border)]">
-              {(
-                [
-                  ["Risk", focusRisk ?? "Unavailable", false],
-                  ["Verdict", focusAnalysis?.verdict ?? "Unavailable", false],
-                  [
-                    "Savings",
-                    focusSavings > 0
-                      ? formatCurrency(focusSavings)
-                      : "—",
-                    true,
-                  ],
-                  [
-                    "Lowest quote",
-                    hasSubmittedPrices ? formatCurrency(lowestQuote) : "—",
-                    true,
-                  ],
-                  [
-                    "Average quote",
-                    hasSubmittedPrices ? formatCurrency(avgQuote) : "—",
-                    true,
-                  ],
-                  ["Response rate", `${responseRate}%`, true],
-                  [
-                    "PO",
-                    poName && poName !== "—" ? poName : poStatus,
-                    Boolean(poName && poName !== "—"),
-                  ],
-                ] as const
-              ).map(([lbl, val, isMono], i, arr) => (
-                <div
-                  key={lbl}
-                  className={`flex items-center justify-between gap-3 px-3 py-2.5 ${
-                    i < arr.length - 1
-                      ? "border-b border-[var(--rfq-border)]"
-                      : ""
-                  }`}
-                >
-                  <span className={labelCls}>{lbl}</span>
-                  <span
-                    className={`text-right text-[13px] font-semibold text-[var(--rfq-text)] ${
-                      isMono ? mono : ""
-                    }`}
-                  >
-                    {val}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {/* (c) decision checklist */}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
             <div>
               <h2 className={sectionTitle}>RFQ Items</h2>
               <p className="text-[11px] text-neutral-500">
@@ -1703,20 +1442,12 @@ export default function RFQDetailEnterpriseLayout(
                   normKey(resolvedSelectedSupplier));
 
               const scoreEntry =
-<<<<<<< HEAD
                 (quote?.supplier === s.supplier
                   ? displayScores.get(`quotation:${quote.sqName}`)
                   : undefined) ?? displayScores.get(`supplier:${s.supplier}`);
 
               const score = hasQuote ? scoreEntry?.score ?? null : null;
               const rank = hasQuote ? scoreEntry?.rank ?? null : null;
-=======
-                (quote?.supplier === s.supplier ? displayScores.get(`quotation:${quote.sqName}`) : undefined) ??
-                displayScores.get(`supplier:${s.supplier}`);
-              const hasSubmittedQuote = Boolean(quote);
-              const score = hasSubmittedQuote ? scoreEntry?.score ?? null : null;
-              const rank = hasSubmittedQuote ? scoreEntry?.rank ?? null : null;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
               const deliveryDays = quote
                 ? [...quote.byItem.values()].find((v) => v.delivery_days)
                   ?.delivery_days
@@ -1747,7 +1478,6 @@ export default function RFQDetailEnterpriseLayout(
                       </div>
                     </div>
                     {isWinner ? (
-<<<<<<< HEAD
                       <Badge tone="teal">Selected Winner</Badge>
                     ) : hasQuote ? (
                       <Badge tone={quotationStatus === "Validated" ? "green" : "teal"}>
@@ -1757,15 +1487,6 @@ export default function RFQDetailEnterpriseLayout(
                       <Badge tone="amber">Declined</Badge>
                     ) : isPendingInvite ? (
                       <Badge tone="neutral">Invitation Pending</Badge>
-=======
-                      <Badge tone="teal">Selected</Badge>
-                    ) : quote ? (
-                      <Badge tone="green">Submitted ✓</Badge>
-                    ) : decline ? (
-                      <Badge tone="amber">No quote</Badge>
-                    ) : status === "Pending Invitation" ? (
-                      <Badge tone="blue">Pending Invitation</Badge>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                     ) : (
                       <Badge tone="blue">Invitation Sent</Badge>
                     )}
@@ -1816,19 +1537,12 @@ export default function RFQDetailEnterpriseLayout(
                       <Field label="Quote" monoValue>
                         {showAmounts
                           ? formatQuoteTotal(
-<<<<<<< HEAD
                             quote!.total,
                             quote!.priceStatus,
                           )
                           : hasQuote
                             ? "Protected"
                             : "—"}
-=======
-                              quote!.total,
-                              quote!.priceStatus,
-                            )
-                          : "—"}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                       </Field>
                       <Field label="Delivery" monoValue>
                         {showAmounts && deliveryDays

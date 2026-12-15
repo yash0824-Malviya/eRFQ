@@ -101,27 +101,21 @@ export default function RFQListPage() {
 
   const LIST_STALE_TIME = 5 * 60_000;
 
-<<<<<<< HEAD
+  const validUrlStatus: RfqStatusFilter =
+    urlStatus && (RFQ_STATUS_OPTIONS as readonly string[]).includes(urlStatus)
+      ? urlStatus
+      : "";
+
   const [filtersState, setFiltersState] = useState<RfqListFilterState>(() => ({
     ...EMPTY_RFQ_FILTERS,
-    status: urlStatus || "",
+    status: validUrlStatus,
   }));
 
   useEffect(() => {
-    if (urlStatus && urlStatus !== filtersState.status) {
-      setFiltersState((prev) => ({ ...prev, status: urlStatus }));
+    if (validUrlStatus && validUrlStatus !== filtersState.status) {
+      setFiltersState((prev) => ({ ...prev, status: validUrlStatus }));
     }
-  }, [urlStatus]);
-
-=======
-  const [filtersState, setFiltersState] = useState<RfqListFilterState>(() => {
-    const statusParam = searchParams.get("status");
-    if (statusParam && (RFQ_STATUS_OPTIONS as readonly string[]).includes(statusParam)) {
-      return { ...EMPTY_RFQ_FILTERS, status: statusParam as RfqStatusFilter };
-    }
-    return EMPTY_RFQ_FILTERS;
-  });
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
+  }, [validUrlStatus]);
   const debouncedSearch = useDebounce(filtersState.search, 300);
 
   const allPoQuery = useQuery({
@@ -280,11 +274,7 @@ export default function RFQListPage() {
     return listRows.map<RFQRow>((rfq) => {
       const quote_count = quoteCounts?.get(rfq.name) ?? 0;
       const supplier_count = supplierCounts?.get(rfq.name) ?? 0;
-<<<<<<< HEAD
       const has_po = (poSet ?? allPoQuery.data)?.has(rfq.name) ?? false;
-=======
-      const has_po = poSet?.has(rfq.name) ?? false;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       const legalDoc = legalDocsMap.get(rfq.name) ?? null;
       const display_status = resolveRfqEnterpriseListStatus({
         erpStatus: rfq.status,
@@ -301,11 +291,7 @@ export default function RFQListPage() {
         display_status,
       };
     });
-<<<<<<< HEAD
   }, [listRows, quotesQuery.data, suppliersQuery.data, linkedPOsQuery.data, allPoQuery.data, legalDocsMap]);
-=======
-  }, [listRows, quotesQuery.data, suppliersQuery.data, linkedPOsQuery.data, legalDocsMap]);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
@@ -338,12 +324,8 @@ export default function RFQListPage() {
         return (
           row.display_status === "Completed" ||
           row.status === "Completed" ||
-<<<<<<< HEAD
           row.status === "Closed" ||
           row.has_po
-=======
-          row.status === "Closed"
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         );
       }
       if (target === "Purchase Order") {
@@ -357,7 +339,6 @@ export default function RFQListPage() {
     });
   }, [sortedRows, filtersState.status]);
 
-<<<<<<< HEAD
   const latestRfqActivityQuery = useQuery({
     queryKey: ["rfq-latest-activity"],
     queryFn: async () => {
@@ -375,9 +356,6 @@ export default function RFQListPage() {
     staleTime: LIST_STALE_TIME,
     refetchOnWindowFocus: false,
   });
-
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const lastUpdatedLabel = useMemo(() => {
     const globalLatest = latestRfqActivityQuery.data;
     if (globalLatest) return formatDate(globalLatest, "d MMM yyyy");
@@ -386,11 +364,7 @@ export default function RFQListPage() {
       if (row.modified && row.modified > latest) latest = row.modified;
     }
     return latest ? formatDate(latest, "d MMM yyyy") : null;
-<<<<<<< HEAD
   }, [latestRfqActivityQuery.data, displayRows]);
-=======
-  }, [displayRows]);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const serialBase = (Math.max(1, page) - 1) * pageSize;
 

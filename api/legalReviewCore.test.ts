@@ -4,11 +4,7 @@ import { PDFDocument } from "pdf-lib";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import handler from "./legal-review";
 import { issueInternalAccessToken, type AppRole } from "./rbacAuth";
-<<<<<<< HEAD
 import { LEGAL_CHECKPOINT_IDS, canStartLegalSignature, parseEsignBundle, ENFORCE_LEGAL_DOCUMENT_EXPIRY, REQUIRE_ALL_DOCS_VERIFIED_BEFORE_SIGN } from "../src/types/legalEsign";
-=======
-import { LEGAL_CHECKPOINT_IDS, canStartLegalSignature, parseEsignBundle } from "../src/types/legalEsign";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import { assertSafeProxyBody } from "./proxyRequestGuard";
 import { assertLegalReviewReadyForPurchaseOrder, type LegalSignatureEligibilityResult } from "./legalReviewCore";
 
@@ -71,7 +67,6 @@ const signature = {
 function holdForProcurementTeam() {
   const decision = { decision: "Yes", request: "CR-TEST", supplier: "Fixture Supplier", quotation: "SQ-TEST", award: "LDR-TEST", legal_review: "LDR-TEST" };
   rfq.contract_required = "Yes"; rfq.custom_approval_data = JSON.stringify({ contract_decision: decision });
-<<<<<<< HEAD
   clmRequest = {
     name: "CR-TEST", custom_rfq: "RFQ-TEST", custom_supplier_quotation: "SQ-TEST", supplier: "Fixture Supplier", request_status: "Draft", custom_clm_data: JSON.stringify({
       schema: 1, rfq_source: { rfq: "RFQ-TEST", quotation: "SQ-TEST", supplier: "Fixture Supplier", award: "LDR-TEST", legal_review: "LDR-TEST" },
@@ -80,14 +75,6 @@ function holdForProcurementTeam() {
       audit: [{ action: "procurement_team_assigned", role: "procurement_team", new_status: "Pending Procurement Team", by: "procurement_team@example.test", at: "2026-09-23 10:00:00" }],
     })
   };
-=======
-  clmRequest = { name: "CR-TEST", custom_rfq: "RFQ-TEST", custom_supplier_quotation: "SQ-TEST", supplier: "Fixture Supplier", request_status: "Draft", custom_clm_data: JSON.stringify({
-    schema: 1, rfq_source: { rfq: "RFQ-TEST", quotation: "SQ-TEST", supplier: "Fixture Supplier", award: "LDR-TEST", legal_review: "LDR-TEST" },
-    rfq_request_workflow: { version: 1, phase: "procurement_team", assigned_role: "procurement_team" },
-    approvals: [{ id: "TEAM", role: "procurement_team", stage: 0, status: "Pending" }],
-    audit: [{ action: "procurement_team_assigned", role: "procurement_team", new_status: "Pending Procurement Team", by: "procurement_team@example.test", at: "2026-09-23 10:00:00" }],
-  }) };
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   return decision;
 }
 
@@ -97,7 +84,6 @@ describe("backend-owned legal review and exact-version signature workflow", () =
     vi.stubEnv("ERPNEXT_URL", "https://erp.test");
     vi.stubEnv("ERP_API_KEY", "fixture-key"); vi.stubEnv("ERP_API_SECRET", "fixture-secret");
     revision = 1; dropField = ""; failUpload = false; ambiguousUpload = false; uploadCount = 0;
-<<<<<<< HEAD
     review = {
       name: "LDR-TEST", sq_name: "SQ-TEST", rfq_name: "RFQ-TEST", supplier: "Fixture Supplier", modified: "revision-1",
       owner: "Administrator", procurement_manager: "procurement@example.test",
@@ -116,20 +102,6 @@ describe("backend-owned legal review and exact-version signature workflow", () =
     bytes = new Map([[sourcePath, await makePdf("Isolated legal workflow fixture")]]);
     vi.spyOn(console, "info").mockImplementation(() => { });
     vi.spyOn(console, "error").mockImplementation(() => { });
-=======
-    review = { name: "LDR-TEST", sq_name: "SQ-TEST", rfq_name: "RFQ-TEST", supplier: "Fixture Supplier", modified: "revision-1",
-      owner: "Administrator", procurement_manager: "procurement@example.test",
-      terms_file_url: sourcePath, review_status: "Pending", workflow_state: "Pending Review", current_owner: "Legal Reviewer" };
-    quotation = { name: "SQ-TEST", owner: "Administrator", supplier: "Fixture Supplier", custom_terms__condition: sourcePath,
-      items: [{ request_for_quotation: "RFQ-TEST" }] };
-    rfq = { name: "RFQ-TEST", status: "Open", docstatus: 1 };
-    clmRequest = undefined;
-    files = [{ name: "FILE-TEST", file_name: "fixture-contract.pdf", file_url: sourcePath, is_private: 1,
-      attached_to_doctype: "Supplier Quotation", attached_to_name: "SQ-TEST", attached_to_field: "custom_terms__condition" }];
-    bytes = new Map([[sourcePath, await makePdf("Isolated legal workflow fixture")]]);
-    vi.spyOn(console, "info").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
       const url = new URL(String(input));
       const route = decodeURIComponent(url.pathname);
@@ -163,15 +135,10 @@ describe("backend-owned legal review and exact-version signature workflow", () =
         const form = init!.body as FormData;
         const content = form.get("file") as File;
         const path = `/private/files/${content.name}`;
-<<<<<<< HEAD
         const file = {
           name: `SIGNED-${uploadCount}`, file_name: content.name, file_url: path, is_private: 1,
           attached_to_doctype: form.get("doctype"), attached_to_name: form.get("docname")
         };
-=======
-        const file = { name: `SIGNED-${uploadCount}`, file_name: content.name, file_url: path, is_private: 1,
-          attached_to_doctype: form.get("doctype"), attached_to_name: form.get("docname") };
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         files.push(file); bytes.set(path, new Uint8Array(await content.arrayBuffer()));
         return new Response(JSON.stringify({ message: file }), { headers: { "Content-Type": "application/json" } });
       }
@@ -215,11 +182,8 @@ describe("backend-owned legal review and exact-version signature workflow", () =
     await reviewAndVerify();
     const requestId = await startSignature();
     expect((await call("complete-signature", { documentKey: "terms", requestId, signature })).code).toBe(200);
-<<<<<<< HEAD
     // Explicit Legal Review approval submits to Finance Review
     expect((await call("approve", { comments: "Terms approved" })).code).toBe(200);
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     expect((await call("finance-approve", { comments: "Budget confirmed" }, "finance")).code).toBe(200);
     expect(review.workflow_state).toBe("Completed");
   });
@@ -265,28 +229,17 @@ describe("backend-owned legal review and exact-version signature workflow", () =
     const requestId = await startSignature();
     const signed = await call("complete-signature", { documentKey: "terms", requestId, signature });
     expect(signed.code).toBe(200);
-<<<<<<< HEAD
     // Signature completion marks esign_status signed without auto-approving or bypassing Legal submission
     expect(signed.record).toMatchObject({ esign_status: "signed", review_status: "Pending", current_owner: "Legal Reviewer" });
     expect((await call("get")).record).toMatchObject({ review_status: "Pending", esign_status: "signed" });
     const team = { typ: "internal" as const, role: "procurement_team" as const, email: "team@example.test", sub: "team@example.test", iat: 1, exp: 9999999999999 };
     await expect(assertLegalReviewReadyForPurchaseOrder("LDR-TEST", team)).rejects.toBeTruthy();
     // Legal Manager submits review with comments to advance to Finance Review
-=======
-    expect(signed.record).toMatchObject({ esign_status: "signed", review_status: "Approved", finance_status: "Pending", workflow_state: "Finance Review", current_owner: "Finance Manager" });
-    expect((await call("get")).record).toMatchObject({ workflow_state: "Finance Review", esign_status: "signed" });
-    const team = { typ: "internal" as const, role: "procurement_team" as const, email: "team@example.test", sub: "team@example.test", iat: 1, exp: 9999999999999 };
-    await expect(assertLegalReviewReadyForPurchaseOrder("LDR-TEST", team)).rejects.toBeTruthy();
-    // A legacy final-approve click is idempotent; it does not bypass Finance.
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     const approved = await call("approve", { comments: "Reviewed fixture version", reviewedBy: "spoofed@example.test" });
     expect(approved.code).toBe(200);
     expect(approved.record?.approved_by).toBe("legal@example.test");
     expect(approved.record?.workflow_state).toBe("Finance Review");
-<<<<<<< HEAD
     expect(approved.record?.current_owner).toBe("Finance Manager");
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     const finance = await call("finance-approve", { comments: "Verified fixture budget" }, "finance");
     expect(finance.code).toBe(200);
     expect(finance.record).toMatchObject({ finance_status: "Approved", workflow_state: "Completed", current_owner: "Procurement Team" });
@@ -385,7 +338,6 @@ describe("backend-owned legal review and exact-version signature workflow", () =
       bytes.set(path, await makePdf(`${key} fixture`));
     }
     review.finance_status = "Pending";
-<<<<<<< HEAD
     if (REQUIRE_ALL_DOCS_VERIFIED_BEFORE_SIGN) {
       for (const key of ["terms", "warranty", "insurance"] as const) {
         const eligibility = await call("signature-eligibility");
@@ -469,30 +421,6 @@ describe("backend-owned legal review and exact-version signature workflow", () =
     expect(review.esign_status).toBe("signed");
     expect((await call("approve", { comments: "Legal Approved 3 docs" })).code).toBe(200);
     expect(review.workflow_state).toBe("Finance Review");
-=======
-    for (const key of ["terms", "warranty", "insurance"] as const) {
-      const eligibility = await call("signature-eligibility");
-      expect(eligibility.code).toBe(200);
-      expect(eligibility.eligible).toBe(false);
-      expect(eligibility.pendingDocumentKeys).toContain(key);
-      expect((await call("begin-signature", { documentKey: "terms" })).code).toBe(409);
-      const path = String(review[`${key}_file_url`]);
-      expect((await call("document-viewed", { documentKey: key, hash: hash(bytes.get(path)!) })).code).toBe(200);
-      expect((await call("update-flags", { updates: { [`${key}_approved`]: 1 } })).code).toBe(200);
-    }
-    const eligibility = await call("signature-eligibility");
-    expect(eligibility).toMatchObject({ code: 200, eligible: true, pendingDocumentKeys: [], canSignDocumentKeys: ["terms", "warranty", "insurance"] });
-    expect((await call("get")).record?.required_document_keys).toEqual(["terms", "warranty", "insurance"]);
-    for (const key of ["terms", "warranty", "insurance"] as const) {
-      const started = await call("begin-signature", { documentKey: key });
-      expect(started.code).toBe(200);
-      const requestId = parseEsignBundle(started.record?.esign_envelope).documents[key]!.signatureRequest!.id;
-      const signed = await call("complete-signature", { documentKey: key, requestId, signature });
-      expect(signed.code).toBe(200);
-      expect(review.workflow_state).toBe(key === "insurance" ? "Finance Review" : "Pending Review");
-    }
-    expect(review.esign_status).toBe("signed");
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     expect(review.finance_status).toBe("Pending");
   });
   it("preflight and begin share RFQ-state checks despite complete documents and Finance pending", async () => {
@@ -591,11 +519,8 @@ describe("backend-owned legal review and exact-version signature workflow", () =
     await reviewAndVerify();
     const requestId = await startSignature();
     expect((await call("complete-signature", { documentKey: "terms", requestId, signature })).code).toBe(200);
-<<<<<<< HEAD
     // Explicit Legal Review submit advances to Finance Review
     expect((await call("approve", { comments: "Legal Approved" })).code).toBe(200);
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     const env = parseEsignBundle(review.esign_envelope).documents.terms!;
     const first = await call("verify-integrity") as unknown as { code: number; documents: Array<{ status: string; documentHash: string }> };
     expect(first.code).toBe(200);
@@ -613,18 +538,14 @@ describe("backend-owned legal review and exact-version signature workflow", () =
     await reviewAndVerify();
     const requestId = await startSignature();
     expect((await call("complete-signature", { documentKey: "terms", requestId, signature })).code).toBe(200);
-<<<<<<< HEAD
     // Explicit Legal Review submit advances to Finance Review
     expect((await call("approve", { comments: "Legal Approved" })).code).toBe(200);
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     const stored = review.esign_envelope;
     bytes.set(sourcePath, await makePdf("Changed source after execution"));
     expect((await call("finance-approve", {}, "finance")).code).toBe(409);
     expect(review.esign_envelope).toBe(stored);
     expect(review.finance_status).toBe("Pending");
   });
-<<<<<<< HEAD
   it("allows instrument verification and e-signature when expiry enforcement is disabled (feature flag)", async () => {
     review.valid_till = "2026-10-22";
     expect((await call("document-viewed", { documentKey: "terms", hash: hash(bytes.get(sourcePath)!) })).code).toBe(200);
@@ -650,8 +571,6 @@ describe("backend-owned legal review and exact-version signature workflow", () =
       expect(eligibility.canSignDocumentKeys).toEqual([]);
     }
   });
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   it.each([
     { apiPath: "resource/Legal%20Document%20Review/LDR-TEST", body: { review_status: "Approved" } },
     { apiPath: "method/frappe.client.set_value", body: { doctype: "Legal Document Review", fieldname: "esign_status", value: "signed" } },

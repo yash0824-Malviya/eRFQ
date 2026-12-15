@@ -12,7 +12,6 @@ import {
   ChevronRight,
   Clock,
   DollarSign,
-  Eye,
   FileText,
   Gavel,
   HelpCircle,
@@ -75,10 +74,6 @@ import {
   isLegalReviewExecuted,
   isFinanceApproved,
   isLegalApproved,
-<<<<<<< HEAD
-=======
-  canFinalLegalApprove,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   type LegalDocKey,
 } from "../../types/legalEsign";
 
@@ -225,10 +220,7 @@ export default function LegalReviewDetailPage() {
 
   const [loadedLegalDocs, setLoadedLegalDocs] = useState<LegalDocumentSet | null>(null);
   const reviewLoadGeneration = useRef(0);
-<<<<<<< HEAD
   const verifyingRef = useRef<Record<string, boolean>>({});
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const setLegalDocs = useCallback((next: LegalDocumentSet | null) => {
     setLoadedLegalDocs(current => {
       // Do not let an older in-flight read overwrite a persisted verification.
@@ -252,36 +244,19 @@ export default function LegalReviewDetailPage() {
   const eligibilitySnapshot = signatureEligibility.data?.record && signatureEligibility.data.record.name === loadedLegalDocs?.name &&
     !(loadedLegalDocs?.modified && signatureEligibility.data.record.modified && signatureEligibility.data.record.modified < loadedLegalDocs.modified)
     ? signatureEligibility.data : undefined;
-<<<<<<< HEAD
   const legalDocs = (loadedLegalDocs && eligibilitySnapshot?.record?.modified && loadedLegalDocs.modified && eligibilitySnapshot.record.modified > loadedLegalDocs.modified)
     ? eligibilitySnapshot.record
     : (loadedLegalDocs ?? eligibilitySnapshot?.record ?? null);
-=======
-  const legalDocs = eligibilitySnapshot?.record ?? loadedLegalDocs;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const eligibilityFresh = Boolean(isAuthorizedLegalSigner && signatureEligibility.isSuccess &&
     !signatureEligibility.isFetching && !signatureEligibility.isError && eligibilitySnapshot);
   const esignBundle = useMemo(() => resolveEsignBundle(legalDocs?.name, legalDocs?.esign_envelope), [legalDocs?.name, legalDocs?.esign_envelope]);
   const [viewerDocKey, setViewerDocKey] = useState<LegalDocKey | null>(null);
-<<<<<<< HEAD
-=======
-  const [showReviewRequiredWarning, setShowReviewRequiredWarning] = useState(false);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({
     summary: true,
     supplier: true,
     classification: true,
-<<<<<<< HEAD
     documents: true,
     checklist: true,
-=======
-    checklist: true,
-    documents: true,
-    exceptions: true,
-    notes: true,
-    ai: false,
-    timeline: false,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     actions: true,
     timeline: true,
   });
@@ -427,7 +402,6 @@ export default function LegalReviewDetailPage() {
     const lookupSq = sqName ?? selectedSQName;
     if (!lookupSq) return;
     const generation = reviewLoadGeneration.current;
-<<<<<<< HEAD
     let docs: LegalDocumentSet | null = null;
     if (loadedLegalDocs?.name) {
       try {
@@ -438,9 +412,6 @@ export default function LegalReviewDetailPage() {
     } else {
       docs = await getLegalDocs(lookupSq);
     }
-=======
-    const docs = await getLegalDocs(lookupSq);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     if (generation !== reviewLoadGeneration.current) return;
     if (docs) {
       setLegalDocs(docs);
@@ -452,27 +423,17 @@ export default function LegalReviewDetailPage() {
       queryClient.invalidateQueries({ queryKey: ["legal-document-reviews"] }),
       queryClient.invalidateQueries({ queryKey: ["legal-signature-eligibility"] }),
     ]);
-<<<<<<< HEAD
   }, [sqName, selectedSQName, decodedId, queryClient, setLegalDocs, loadedLegalDocs?.name]);
-=======
-  }, [sqName, selectedSQName, decodedId, queryClient, setLegalDocs]);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const handleApproveToggle = useCallback(
     async (field: "terms" | "warranty" | "insurance", checked: boolean, docExpiryDate?: string | null) => {
       if (!legalDocs?.name) return;
-<<<<<<< HEAD
       if (verifyingRef.current[field]) return;
 
       if (checked && isDocExpired(docExpiryDate)) {
         toast.error(`Cannot verify expired document: This document expired on ${docExpiryDate}.`, {
           id: `verify-expired-${field}`,
         });
-=======
-      if (checked && !esignBundle?.documents[field]?.viewedAt) {
-        setShowReviewRequiredWarning(true);
-        toast.error("Open and review the current PDF before marking it reviewed.");
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         return;
       }
       const isViewed = Boolean(
@@ -495,7 +456,6 @@ export default function LegalReviewDetailPage() {
         if (generation !== reviewLoadGeneration.current) return;
         setLegalDocs(updated);
         await refreshLegalDocs();
-<<<<<<< HEAD
         await signatureEligibility.refetch();
         toast.dismiss(`verify-expired-${field}`);
         toast.dismiss(`verify-viewed-${field}`);
@@ -508,13 +468,6 @@ export default function LegalReviewDetailPage() {
       }
     },
     [legalDocs, esignBundle, refreshLegalDocs, setLegalDocs, signatureEligibility]
-=======
-      } catch {
-        toast.error("Could not update approval status");
-      }
-    },
-    [legalDocs, esignBundle, refreshLegalDocs, setLegalDocs]
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   );
 
   const attachedDocKeys = useMemo(() => {
@@ -522,7 +475,6 @@ export default function LegalReviewDetailPage() {
   }, [eligibilitySnapshot, legalDocs]);
 
   const verifiedDocKeys = useMemo(() => {
-<<<<<<< HEAD
     const fromRecord = attachedDocKeys.filter((k) => isLegalDocumentVerified(legalDocs, k));
     if (eligibilitySnapshot?.verifiedDocumentKeys) {
       const union = new Set([...eligibilitySnapshot.verifiedDocumentKeys, ...fromRecord]);
@@ -534,24 +486,11 @@ export default function LegalReviewDetailPage() {
   const pendingDocKeys = useMemo(() => {
     return attachedDocKeys.filter(key => !verifiedDocKeys.includes(key));
   }, [attachedDocKeys, verifiedDocKeys]);
-=======
-    return eligibilitySnapshot?.verifiedDocumentKeys ?? attachedDocKeys.filter((k) => isLegalDocumentVerified(legalDocs, k));
-  }, [eligibilitySnapshot, attachedDocKeys, legalDocs]);
-
-  const pendingDocKeys = eligibilitySnapshot?.pendingDocumentKeys ?? attachedDocKeys.filter(key => !verifiedDocKeys.includes(key));
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const allInstrumentsVerified = useMemo(() => {
     return attachedDocKeys.length > 0 && pendingDocKeys.length === 0;
   }, [attachedDocKeys.length, pendingDocKeys.length]);
 
-<<<<<<< HEAD
-=======
-  const documentsReviewed = useMemo(() => {
-    return attachedDocKeys.length > 0 && attachedDocKeys.every(key => legalDocs?.[`${key}_approved`] && esignBundle?.documents[key]?.viewedAt);
-  }, [attachedDocKeys, legalDocs, esignBundle]);
-
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const financeApproved = useMemo(() => {
     return isFinanceApproved(legalDocs);
   }, [legalDocs]);
@@ -610,7 +549,6 @@ export default function LegalReviewDetailPage() {
   const [checklistDraft, setChecklistDraft] = useState<{ source: string; items: CheckpointItem[] } | null>(null);
   const [savingChecklist, setSavingChecklist] = useState(false);
   const checklistSource = `${legalDocs?.name || ""}:${legalDocs?.esign_envelope || ""}`;
-<<<<<<< HEAD
   const savedCheckpoints = useMemo(() => {
     const saved = resolveEsignBundle(legalDocs?.name, legalDocs?.esign_envelope).reviewChecklist;
     return INITIAL_CHECKPOINTS.map(item => ({ ...item, ...saved?.find(row => row.id === item.id) } as CheckpointItem));
@@ -619,33 +557,21 @@ export default function LegalReviewDetailPage() {
     if (checklistDraft?.source === checklistSource) return checklistDraft.items;
     return savedCheckpoints;
   }, [checklistDraft, checklistSource, savedCheckpoints]);
-=======
-  const checkpoints = useMemo(() => {
-    if (checklistDraft?.source === checklistSource) return checklistDraft.items;
-    const saved = resolveEsignBundle(legalDocs?.name, legalDocs?.esign_envelope).reviewChecklist;
-    return INITIAL_CHECKPOINTS.map(item => ({ ...item, ...saved?.find(row => row.id === item.id) } as CheckpointItem));
-  }, [checklistDraft, checklistSource, legalDocs?.name, legalDocs?.esign_envelope]);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const setCheckpoints = useCallback((items: CheckpointItem[]) => {
     setChecklistDraft({ source: checklistSource, items });
   }, [checklistSource]);
 
   const persistChecklist = useCallback(async (items: CheckpointItem[]) => {
-<<<<<<< HEAD
     if (savingChecklist) return;
     if (!legalDocs?.name) throw new Error("No Legal Review record found.");
     const stageCheck = isRecordAwaitingLegalReview(legalDocs);
     if (!stageCheck.awaiting) {
       throw new Error(stageCheck.reason || "This record is not awaiting Legal Review.");
     }
-=======
-    if (!legalDocs?.name) throw new Error("No Legal Review record found.");
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     setSavingChecklist(true);
     try {
       const updated = await saveLegalChecklist(legalDocs.name, items);
       setLegalDocs(updated);
-<<<<<<< HEAD
       setChecklistDraft(null);
       await refreshLegalDocs();
     } finally { setSavingChecklist(false); }
@@ -655,10 +581,6 @@ export default function LegalReviewDetailPage() {
   const isAwaitingLegal = stageStatus.awaiting;
   const isAuthorizedLegal = ["legal", "admin"].includes(user?.role || "");
   const isReviewSubmitted = savingChecklist || !isAwaitingLegal || !isAuthorizedLegal;
-=======
-    } finally { setSavingChecklist(false); }
-  }, [legalDocs?.name, setLegalDocs]);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   // Active item opened in Review Modal
   const [activeReviewItem, setActiveReviewItem] = useState<CheckpointItem | null>(null);
@@ -679,15 +601,12 @@ export default function LegalReviewDetailPage() {
   });
 
   const handleOpenReviewModal = useCallback((item: CheckpointItem) => {
-<<<<<<< HEAD
     if (!isAwaitingLegal) {
       toast.error(stageStatus.reason || "This record is not awaiting Legal Review.", {
         id: "legal-checklist-save",
       });
       return;
     }
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     setActiveReviewItem(item);
     setReviewModalStatus(item.status);
     setReviewModalRemarks(item.remarks || "");
@@ -706,7 +625,6 @@ export default function LegalReviewDetailPage() {
         dueDate: "",
       }
     );
-<<<<<<< HEAD
   }, [isAwaitingLegal, stageStatus.reason]);
 
   const handleSaveReviewModal = useCallback(async () => {
@@ -724,26 +642,13 @@ export default function LegalReviewDetailPage() {
       toast.error("Please provide an Exception Description.", {
         id: "legal-checklist-save",
       });
-=======
-  }, []);
-
-  const handleSaveReviewModal = useCallback(async () => {
-    if (!activeReviewItem) return;
-
-    if (reviewModalStatus === "Exception" && !reviewModalException.description.trim()) {
-      toast.error("Please provide an Exception Description.");
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       return;
     }
 
     if (reviewModalStatus === "Requires Clarification" && !reviewModalClarification.inquiry.trim()) {
-<<<<<<< HEAD
       toast.error("Please specify the Clarification Inquiry.", {
         id: "legal-checklist-save",
       });
-=======
-      toast.error("Please specify the Clarification Inquiry.");
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       return;
     }
 
@@ -769,7 +674,6 @@ export default function LegalReviewDetailPage() {
       };
     });
 
-<<<<<<< HEAD
     try {
       await persistChecklist(updatedCheckpoints);
       toast.success(`Updated "${activeReviewItem.point}" to ${reviewModalStatus}`, {
@@ -782,10 +686,6 @@ export default function LegalReviewDetailPage() {
       });
       return;
     }
-=======
-    try { await persistChecklist(updatedCheckpoints); }
-    catch (err) { toast.error(err instanceof Error ? err.message : "Checklist could not be saved."); return; }
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
     // If an exception was saved, automatically sync to conditionsExceptions field for visibility
     if (reviewModalStatus === "Exception" && reviewModalException.description.trim()) {
@@ -796,20 +696,12 @@ export default function LegalReviewDetailPage() {
         return `${prev}\n${exceptionNote}`;
       });
     }
-<<<<<<< HEAD
   }, [
     activeReviewItem,
     savingChecklist,
     isAwaitingLegal,
     isReviewSubmitted,
     stageStatus.reason,
-=======
-
-    toast.success(`Updated "${activeReviewItem.point}" to ${reviewModalStatus}`);
-    setActiveReviewItem(null);
-  }, [
-    activeReviewItem,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     reviewModalStatus,
     reviewModalRemarks,
     reviewModalException,
@@ -819,7 +711,6 @@ export default function LegalReviewDetailPage() {
     persistChecklist,
   ]);
 
-<<<<<<< HEAD
   const signedDocKeys = useMemo(() => {
     return attachedDocKeys.filter((k) => hasDocSignature(esignBundle, k));
   }, [attachedDocKeys, esignBundle]);
@@ -848,84 +739,13 @@ export default function LegalReviewDetailPage() {
       )
     );
   }, [consolidatedCheckpoints]);
-=======
-  const handleInlineStatusChange = useCallback(
-    async (id: string, newStatus: ChecklistStatus) => {
-      const reviewerName = user?.name || user?.email || "Legal Manager";
-      const nowIso = new Date().toLocaleString("en-US", {
-        month: "short",
-        day: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-
-      const updated = checkpoints.map((chk) => {
-        if (chk.id !== id) return chk;
-        return {
-          ...chk,
-          status: newStatus,
-          reviewedBy: reviewerName,
-          reviewedAt: nowIso,
-        };
-      });
-
-      try {
-        await persistChecklist(updated);
-        toast.success(`Checkpoint updated to ${newStatus}`);
-      } catch (err) { toast.error(err instanceof Error ? err.message : "Checklist could not be saved."); }
-    },
-    [checkpoints, persistChecklist, user]
-  );
-
-  const handleInlineRemarksChange = useCallback(
-    (id: string, newRemarks: string) => {
-      const updated = checkpoints.map((chk) => (chk.id === id ? { ...chk, remarks: newRemarks } : chk));
-      setCheckpoints(updated);
-    },
-    [checkpoints, setCheckpoints]
-  );
-
-  // Checklist Progress Metrics
-  const completedCount = useMemo(() => {
-    return checkpoints.filter((c) => c.status === "Compliant" || c.status === "Not Applicable").length;
-  }, [checkpoints]);
-
-  const pendingCount = useMemo(() => {
-    return checkpoints.filter((c) => c.status === "Pending").length;
-  }, [checkpoints]);
-
-  const compliantCount = useMemo(() => {
-    return checkpoints.filter((c) => c.status === "Compliant").length;
-  }, [checkpoints]);
-
-  const exceptionsCount = useMemo(() => {
-    return checkpoints.filter((c) => c.status === "Exception" || c.status === "Non-Compliant").length;
-  }, [checkpoints]);
-
-  const clarificationCount = useMemo(() => {
-    return checkpoints.filter((c) => c.status === "Requires Clarification").length;
-  }, [checkpoints]);
-
-  // Completion rule: All 8 checkpoints must be Compliant or Not Applicable
-  const isChecklistFullyApproved = useMemo(() => {
-    return checkpoints.length > 0 && checkpoints.every((c) => c.status === "Compliant" || c.status === "Not Applicable");
-  }, [checkpoints]);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const toggleSection = useCallback((key: string) => {
     setExpandedSections((prev) => ({ ...prev, [key]: !prev[key] }));
   }, []);
 
-<<<<<<< HEAD
   /* ── Submission state — derived with exact parity to backend requireLegalStage. ── */
   const submitted = isReviewSubmitted;
-=======
-  /* ── Submission state — derived entirely from the ERPNext DocType.
-   * `review_status` IS the single source of truth: "Pending" means the
-   * decision hasn't been made yet; anything else means it's final. ── */
-  const submitted = savingChecklist || legalDocs?.review_status !== "Pending" || legalDocs?.current_owner === "Procurement" || !["legal", "admin"].includes(user?.role || "");
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const [submitting, setSubmitting] = useState(false);
 
@@ -939,17 +759,6 @@ export default function LegalReviewDetailPage() {
     return isLegalReviewExecuted(legalDocs);
   }, [legalDocs]);
 
-<<<<<<< HEAD
-=======
-  const canApprove = useMemo(() => {
-    return Boolean(
-      isAuthorizedLegalSigner &&
-      !submitted &&
-      canFinalLegalApprove(legalDocs)
-    );
-  }, [isAuthorizedLegalSigner, submitted, legalDocs]);
-
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const esignDisabledReason = useMemo(() => {
     if (!isAuthorizedLegalSigner) {
       return "You do not have permission to sign this document.";
@@ -957,11 +766,7 @@ export default function LegalReviewDetailPage() {
     if (signatureEligibility.isError) return "Unable to refresh signing eligibility. Refresh status before signing.";
     if (!eligibilityFresh) return "Refreshing signing eligibility from ERPNext…";
     if (savingChecklist) return "Wait for the current review update to finish.";
-<<<<<<< HEAD
     if (REQUIRE_ALL_DOCS_VERIFIED_BEFORE_SIGN && !allInstrumentsVerified) {
-=======
-    if (!allInstrumentsVerified) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       return "Verify all required supplier documents before signing.";
     }
     if (hasSignatures) return "Document has already been signed.";
@@ -969,7 +774,6 @@ export default function LegalReviewDetailPage() {
     return undefined;
   }, [isAuthorizedLegalSigner, signatureEligibility.isError, eligibilitySnapshot, eligibilityFresh, savingChecklist, allInstrumentsVerified, hasSignatures]);
 
-<<<<<<< HEAD
   /* ── External Sign Trigger for PDF Viewer ── */
   const [signTrigger, setSignTrigger] = useState<{ key: LegalDocKey; ts: number } | null>(null);
 
@@ -1100,39 +904,6 @@ export default function LegalReviewDetailPage() {
     user?.name,
     queryClient,
   ]);
-=======
-  useEffect(() => {
-    if (!legalDocs) return;
-    // Safe diagnostics: logs status metadata without credentials
-    // eslint-disable-next-line no-console
-    console.groupCollapsed(`[LegalGating] Status audit for ${legalDocs.name || decodedId}`);
-    // eslint-disable-next-line no-console
-    console.log("finance_status:", legalDocs.finance_status || "(empty)");
-    // eslint-disable-next-line no-console
-    console.log("legal_status:", legalDocs.review_status || "(empty)");
-    // eslint-disable-next-line no-console
-    console.log("workflow_state:", legalDocs.workflow_state || "(empty)");
-    // eslint-disable-next-line no-console
-    console.log("status:", rfq?.status || "(empty)");
-    // eslint-disable-next-line no-console
-    console.log("verification_status:", {
-      verified_count: verifiedDocKeys.length,
-      required_count: attachedDocKeys.length,
-      all_verified: allInstrumentsVerified,
-      terms_approved: legalDocs.terms_approved,
-      warranty_approved: legalDocs.warranty_approved,
-      insurance_approved: legalDocs.insurance_approved,
-    });
-    // eslint-disable-next-line no-console
-    console.log("signature_status:", {
-      canEsign,
-      hasSignatures,
-      esign_envelope_present: Boolean(legalDocs.esign_envelope),
-    });
-    // eslint-disable-next-line no-console
-    console.groupEnd();
-  }, [legalDocs, rfq, financeApproved, legalApproved, allInstrumentsVerified, verifiedDocKeys, attachedDocKeys, canEsign, hasSignatures, decodedId]);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   useEffect(() => {
     if (!legalDocs) return;

@@ -42,10 +42,7 @@ import { buildEvaluationSummary, getEvaluationRisk, projectSupplierDecision } fr
 import type { ReverseBiddingQuotationSelection } from "../types/reverseBidding";
 import { reverseBiddingSelectionForRow, selectedReverseBiddingQuotations } from "../utils/reverseBiddingSelection";
 import { getSupplierAwardEligibility } from "../utils/supplierAwardEligibility";
-<<<<<<< HEAD
 import type { AIEvaluationErrorDetails } from "../types/aiEvaluationErrors";
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
 export { ANALYSIS_STEPS };
 
@@ -88,10 +85,7 @@ interface Props {
   loadingStep: number;
   result: AIRecommendation | null;
   error: string | null;
-<<<<<<< HEAD
   errorDetails?: AIEvaluationErrorDetails | null;
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   quoteAmount: number | null;
   quotationCount: number;
   /** Total invited/eligible suppliers count for response rate calculations. */
@@ -141,10 +135,7 @@ const VERDICT_STYLES: Record<SupplierVerdict, { bg: string; text: string }> = {
   EXPENSIVE: { bg: "bg-warning-100", text: "text-warning-600" },
   AVOID: { bg: "bg-danger-100", text: "text-danger-600" },
   "QUOTE INCOMPLETE": { bg: "bg-amber-100", text: "text-amber-700" },
-<<<<<<< HEAD
-=======
   "HIGH RISK / REVIEW": { bg: "bg-rose-100", text: "text-rose-700" },
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   "NOT EVALUATED": { bg: "bg-neutral-100", text: "text-neutral-600" },
 };
 
@@ -1050,11 +1041,8 @@ export function RecommendationResultsScreen({
   bidSelected,
   onToggleBid,
   maxSelectableSuppliers,
-<<<<<<< HEAD
   totalSuppliersCount,
   analysedAt,
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 }: {
   result: AIRecommendation;
   ranked: SupplierAnalysisRow[];
@@ -1067,11 +1055,8 @@ export function RecommendationResultsScreen({
   bidSelected?: Set<string>;
   onToggleBid?: (name: string) => void;
   maxSelectableSuppliers?: number;
-<<<<<<< HEAD
   totalSuppliersCount?: number;
   analysedAt?: string;
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 }) {
   const hasValidPrice = isSubmittedQuoteAmount(recommendedRow.grand_total);
   const overallScore = hasScore(recommendedRow.score?.overall) ? clampScore(recommendedRow.score.overall) : null;
@@ -1086,8 +1071,6 @@ export function RecommendationResultsScreen({
   const weights = (result as AIRecommendation & { evaluation_weights?: Record<string, number> }).evaluation_weights;
   const weightLabel = (key: string) => typeof weights?.[key] === "number" ? `${weights[key]}%` : undefined;
   const executiveSummary = buildEvaluationSummary(ranked);
-<<<<<<< HEAD
-
   const submittedTotals = result.supplier_analysis
     .map((s) => s.grand_total)
     .filter(isSubmittedQuoteAmount);
@@ -1107,8 +1090,6 @@ export function RecommendationResultsScreen({
         minute: "2-digit",
       })
     : null;
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   return (
     <div className="space-y-6">
@@ -1138,14 +1119,11 @@ export function RecommendationResultsScreen({
                 {eligibility.awardEligible && hasValidPrice ? <Award className="h-3 w-3" /> : <BarChart3 className="h-3 w-3" />}
                 {eligibility.awardEligible && hasValidPrice ? "AI TOP-RANKED" : overallScore !== null ? "TOP SCORE" : "EVALUATION UNAVAILABLE"}
               </span>
-<<<<<<< HEAD
               {formattedAnalysedAt && (
                 <span className="text-[11px] text-neutral-500 font-medium ml-auto">
                   Evaluated {formattedAnalysedAt}
                 </span>
               )}
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
             </div>
             <h3 className="mt-2 text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
               {recommendedRow.name}
@@ -1231,7 +1209,6 @@ export function RecommendationResultsScreen({
         />
       </div>
 
-<<<<<<< HEAD
       {/* Commercial & Quotation Intelligence benchmark banner */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 rounded-xl border border-neutral-200 bg-neutral-50/70 p-3.5 shadow-2xs">
         <div>
@@ -1265,9 +1242,6 @@ export function RecommendationResultsScreen({
           </div>
         </div>
       </div>
-
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       {/* Evaluation Breakdown */}
       <div>
         <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-neutral-500">
@@ -1982,13 +1956,9 @@ export default function AIAnalysisModal({
         ? "Detailed Comparison"
         : chosenSupplier
           ? "Market Re-Analysis"
-<<<<<<< HEAD
           : result
             ? "Recommendation Results"
             : "AI Procurement Analysis";
-=======
-          : "Recommendation Results";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const modalSubtitle = loading
     ? "Evaluating supplier quotations and generating recommendations"
@@ -1998,15 +1968,11 @@ export default function AIAnalysisModal({
         ? "Side-by-side supplier evaluation and rankings"
         : chosenSupplier
           ? "Comparing current market data against selected supplier"
-<<<<<<< HEAD
           : result
             ? "Supplier evaluation report"
             : error
               ? "Analysis notice & diagnostics"
               : "Ready to analyze supplier quotations";
-=======
-          : "Supplier evaluation report";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const modalNode = (
     <div
@@ -2148,7 +2114,6 @@ export default function AIAnalysisModal({
                     <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-600 to-primary-800 shadow-md shadow-primary-500/25">
                       <Sparkles className="h-5 w-5 text-white" />
                     </div>
-<<<<<<< HEAD
                   </div>
                   <div className="mx-auto max-w-md space-y-2.5">
                     {ANALYSIS_STEPS.map((step, idx) => {
@@ -2268,164 +2233,9 @@ export default function AIAnalysisModal({
                             ? "Application Server Unreachable"
                             : "AI Evaluation Incomplete"}
                         </h3>
-=======
-                  </div>
-                  <div className="mx-auto max-w-md space-y-2.5">
-                    {ANALYSIS_STEPS.map((step, idx) => (
-                      <div
-                        key={step}
-                        className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-500 ${
-                          idx <= loadingStep
-                            ? "bg-primary-50 text-primary-900 ring-1 ring-primary-100"
-                            : "text-neutral-400"
-                        }`}
-                      >
-                        <span
-                          className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition-colors duration-500 ${
-                            idx <= loadingStep
-                              ? "bg-primary-600 text-white"
-                              : "bg-neutral-100 text-neutral-400"
-                          }`}
-                        >
-                          {idx <= loadingStep ? "✓" : ""}
-                        </span>
-                        {step}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {error && !loading && !result && (
-                <div className="py-10 text-center">
-                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary-50">
-                    <Sparkles className="h-6 w-6 text-primary-600" />
-                  </div>
-                  <p className="mx-auto max-w-md text-sm text-neutral-700">{error}</p>
-                  <button
-                    type="button"
-                    onClick={onRetry}
-                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-800"
-                  >
-                    <Sparkles className="h-4 w-4" />
-                    Retry Analysis
-                  </button>
-                </div>
-              )}
-
-              {result && !loading && selectedRow && (
-                <SupplierDetailPanel
-                  supplier={selectedRow}
-                  rank1={rank1}
-                  result={result}
-                  quoteAmount={quoteAmount}
-                  creatingPO={creatingPO}
-                  canSelect={!poAlreadyExists && !!onSelectSupplier}
-                  chosenSupplier={chosenSupplier}
-                  onBack={() => setSelectedSupplier(null)}
-                  onSelectSupplier={handleSelectSupplierClick}
-                  onCreatePO={onCreatePO}
-                  ctaLabel={ctaLabel}
-                  ctaLoadingLabel={ctaLoadingLabel}
-                  ctaDoneMessage={ctaDoneMessage}
-                />
-              )}
-
-              {result && !loading && !selectedSupplier && !recommendedRow && (
-                <div className="py-10 text-center text-sm text-neutral-700">
-                  <p>AI evaluation unavailable or incomplete for the current quotations.</p>
-                  <button type="button" onClick={onRetry} className="btn-primary mt-4">Retry Analysis</button>
-                </div>
-              )}
-
-              {result && !loading && !selectedSupplier && viewMode === "recommendation" && recommendedRow && (
-                <RecommendationResultsScreen
-                  result={result}
-                  ranked={ranked}
-                  recommendedRow={recommendedRow}
-                  quoteAmount={quoteAmount}
-                  chosenSupplier={chosenSupplier}
-                  onSelectSupplier={setSelectedSupplier}
-                  onViewComparison={openComparisonView}
-                  bidSelectable={reverseBiddingEnabled}
-                  bidSelected={bidSelection}
-                  onToggleBid={toggleBidSupplier}
-                  maxSelectableSuppliers={maxSelectableSuppliers}
-                />
-              )}
-
-              {result && !loading && !selectedSupplier && viewMode === "comparison" && (
-                <>
-                  {activeTab === "overview" && (
-                    <div className="space-y-6">
-                      {chosenSupplier && (
-                        <ReAnalysisComparisonBanner
-                          previousSupplier={chosenSupplier}
-                          result={result}
-                        />
-                      )}
-
-                      <div className="rounded-xl border border-primary-200 bg-primary-50 p-5">
-                        <p className="text-xs font-bold uppercase tracking-wider text-primary-700">
-                          {recommendedEligibility.awardEligible ? (chosenSupplier ? "Current AI top-ranked supplier" : "AI top-ranked supplier") : "Top score"}
-                        </p>
-                        <p className="mt-1 text-2xl font-bold text-neutral-900">
-                          {result.recommended_supplier}
-                        </p>
-                        <p className="mt-2 text-sm leading-relaxed text-neutral-700">
-                          {recommendedRow ? projectSupplierDecision(recommendedRow, true).recommendation_reason : "Evaluation unavailable."}
-                        </p>
-                        <div className="mt-4 flex flex-wrap gap-4">
-                          <div>
-                            <p className="text-[10px] uppercase text-neutral-500">Confidence</p>
-                            <p className="text-xl font-bold text-primary-700">
-                              {scoreLabel(result.confidence_score, "%")}
-                            </p>
-                          </div>
-                          <div>
-                            <p className="text-[10px] uppercase text-neutral-500">Quote Amount</p>
-                            <p className="text-xl font-bold text-neutral-900">
-                              {recommendedRow ? quoteTotalLabel(recommendedRow, quoteAmount) : "Unavailable"}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div>
-                        <p className="mb-3 text-xs font-bold uppercase tracking-wider text-neutral-500">
-                          Top 3 Suppliers — click to compare
-                        </p>
-                        <TopThreeComparison
-                          suppliers={ranked}
-                          onSelect={setSelectedSupplier}
-                        />
-                      </div>
-
-                      <div>
-                        <p className="mb-3 text-xs font-bold uppercase tracking-wider text-neutral-500">
-                          All Rankings
-                        </p>
-                        <div className="space-y-2">
-                          {ranked.map((s, idx) => (
-                            <SupplierRankCard
-                              key={supplierRowKey(s)}
-                              supplier={s}
-                              rankIndex={idx}
-                              isRecommended={!!recommendedRow && supplierRowKey(s) === supplierRowKey(recommendedRow)}
-                              compact
-                              selected={false}
-                              chosenSupplier={chosenSupplier}
-                              onSelect={() => setSelectedSupplier(supplierRowKey(s))}
-                              onChooseSupplier={!poAlreadyExists && onSelectSupplier ? handleSelectSupplierClick : undefined}
-                            />
-                          ))}
-                        </div>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                       </div>
                     </div>
-                  )}
 
-<<<<<<< HEAD
                     <p className="text-sm text-neutral-700 leading-relaxed">
                       {error}
                     </p>
@@ -2595,9 +2405,6 @@ export default function AIAnalysisModal({
                       </div>
                     </div>
                   )}
-
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                   {activeTab === "rankings" && (
                     <div className="space-y-3">
                       <p className="text-sm text-neutral-600">
@@ -2636,8 +2443,6 @@ export default function AIAnalysisModal({
                   )}
                 </>
               )}
-<<<<<<< HEAD
-
               {!loading && !result && !error && (
                 <div className="mx-auto max-w-lg py-8">
                   <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm text-center">
@@ -2719,36 +2524,6 @@ export default function AIAnalysisModal({
                             ? `${chosenSupplier} has been selected for this RFQ.`
                             : "A purchase order has already been created for this RFQ.")}
                       </div>
-=======
-            </div>
-
-            {/* STICKY FOOTER ACTION BAR */}
-            {result &&
-              !loading &&
-              !selectedSupplier &&
-              viewMode === "recommendation" &&
-              recommendedRow && (
-                <div className="shrink-0 border-t border-neutral-200 bg-neutral-50/95 px-6 py-4">
-                  <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <button
-                      type="button"
-                      onClick={openComparisonView}
-                      disabled={creatingPO}
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white px-5 text-sm font-semibold text-neutral-700 shadow-xs transition hover:bg-neutral-50 hover:text-neutral-900 disabled:opacity-60"
-                    >
-                      <GitCompare className="h-4 w-4" />
-                      View Detailed Comparison
-                    </button>
-
-                    {poAlreadyExists || chosenSupplier ? (
-                      <div className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-success-200 bg-success-50 px-5 text-sm font-semibold text-success-700">
-                        <CheckCircle2 className="h-4 w-4" />
-                        {ctaDoneMessage ??
-                          (chosenSupplier
-                            ? `${chosenSupplier} has been selected for this RFQ.`
-                            : "A purchase order has already been created for this RFQ.")}
-                      </div>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                     ) : (
                       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center">
                         {reverseBiddingEnabled && (

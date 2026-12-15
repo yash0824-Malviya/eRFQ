@@ -40,10 +40,7 @@ import {
 } from "./api/proxyRequestGuard.ts";
 import { buildEngineerEcrReadScope } from "./api/ecrReadScope.ts";
 import { assertRfqPurchaseOrderRequest, listPurchaseOrderLegalReviews } from "./api/rfqPurchaseOrderGuard.ts";
-<<<<<<< HEAD
 import { assertPurchaseReceiptWrite } from "./api/grnGuard.ts";
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import { assertSupplierAwardEligible, assertSupplierSelectionRequest } from "./api/supplierAwardEligibilityGuard.ts";
 import { isRfqDocumentMutation, normalizeRfqContractRequirementRequest } from "./api/rfqContractRequirementGuard.ts";
 import { assertRfqClmBranchRequest } from "./api/rfqClmBranchGuard.ts";
@@ -2523,11 +2520,6 @@ function fileProxyDevMiddleware(
             }
             return payload.data;
           };
-<<<<<<< HEAD
-          const rawFileId = query.get("file_id") || query.get("fileId");
-          let fileId = typeof rawFileId === "string" ? rawFileId : undefined;
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           if (rfpContext) {
             try {
               const file = await rfpAccess.resolveRfpResponseFile({
@@ -3180,7 +3172,6 @@ function payablesRbacDevMiddleware(): Plugin {
             });
           }
 
-<<<<<<< HEAD
           await assertPurchaseReceiptWrite({
             apiPath,
             method,
@@ -3188,8 +3179,6 @@ function payablesRbacDevMiddleware(): Plugin {
             loadDocument: loadErpDocument,
           });
 
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           await assertRfqPurchaseOrderRequest({ apiPath, method, principal, body, query: guardedQuery }, {
             loadDocument: loadErpDocument,
             listReviews: listPurchaseOrderLegalReviews,
@@ -4119,7 +4108,6 @@ function ecrWorkflowActionDevMiddleware(): Plugin {
   };
 }
 
-<<<<<<< HEAD
 function healthDevMiddleware(proxyTarget: string): Plugin {
   return {
     name: "health-dev-middleware",
@@ -4138,7 +4126,7 @@ function healthDevMiddleware(proxyTarget: string): Plugin {
         }
         const startTime = Date.now();
         let erpStatus: "connected" | "unreachable" = "unreachable";
-        let erpLatencyMs = -1;
+        let erpLatencyMs: number;
         try {
           const pingRes = await fetch(`${proxyTarget}/api/method/ping`, {
             headers: { Accept: "application/json" },
@@ -4173,19 +4161,13 @@ function healthDevMiddleware(proxyTarget: string): Plugin {
   };
 }
 
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 function aiClaudeDevMiddleware(): Plugin {
   return {
     name: "ai-claude-dev-middleware",
     configureServer(server) {
       server.middlewares.use(async (req: IncomingMessage, res: ServerResponse, next) => {
         const url = req.url ?? "";
-<<<<<<< HEAD
         const pathOnly = url.split("?")[0].replace(/\/+$/, "");
-=======
-        const pathOnly = url.split("?")[0];
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         if (pathOnly !== "/api/ai/claude" && pathOnly !== "/api/ai-claude") {
           next();
           return;
@@ -4202,21 +4184,20 @@ function aiClaudeDevMiddleware(): Plugin {
           return;
         }
         try {
-<<<<<<< HEAD
-=======
           // Keep Anthropic credentials in sync with latest .env in dev server
           const currentEnv = loadEnv(server.config.mode || "development", server.config.root || process.cwd(), "");
           if (currentEnv.ANTHROPIC_API_KEY) {
-            process.env.ANTHROPIC_API_KEY = currentEnv.ANTHROPIC_API_KEY;
+            process.env.ANTHROPIC_API_KEY = currentEnv.ANTHROPIC_API_KEY.trim();
           }
-          if (currentEnv.ANTHROPIC_MODEL) {
-            process.env.ANTHROPIC_MODEL = currentEnv.ANTHROPIC_MODEL;
+          if (currentEnv.AI_MODEL || currentEnv.ANTHROPIC_MODEL) {
+            const latestModel = (currentEnv.AI_MODEL || currentEnv.ANTHROPIC_MODEL).trim();
+            process.env.AI_MODEL = latestModel;
+            process.env.ANTHROPIC_MODEL = latestModel;
           }
           if (currentEnv.ANTHROPIC_WORKSPACE_ID !== undefined) {
-            process.env.ANTHROPIC_WORKSPACE_ID = currentEnv.ANTHROPIC_WORKSPACE_ID;
+            process.env.ANTHROPIC_WORKSPACE_ID = currentEnv.ANTHROPIC_WORKSPACE_ID.trim();
           }
 
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           const chunks: Buffer[] = [];
           for await (const chunk of req) chunks.push(chunk as Buffer);
           const raw = Buffer.concat(chunks).toString("utf8");
@@ -4231,7 +4212,6 @@ function aiClaudeDevMiddleware(): Plugin {
           res.end(JSON.stringify({ success: true, ...result }));
         } catch (err) {
           const message = err instanceof Error ? err.message : "Claude request failed.";
-<<<<<<< HEAD
           const category =
             err && typeof err === "object" && "category" in err && typeof (err as { category: unknown }).category === "string"
               ? (err as { category: string }).category
@@ -4261,18 +4241,6 @@ function aiClaudeDevMiddleware(): Plugin {
               technicalDetails,
             })
           );
-=======
-          const statusCode = err && typeof err === "object" && "statusCode" in err && typeof err.statusCode === "number"
-            ? err.statusCode
-            : 500;
-          res.statusCode = statusCode;
-          res.setHeader("Content-Type", "application/json");
-          res.end(JSON.stringify({
-            success: false,
-            message,
-            ...(err && typeof err === "object" && "errorType" in err ? { errorType: err.errorType } : {}),
-          }));
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         }
       });
     },
@@ -4309,7 +4277,6 @@ export default defineConfig(({ mode }) => {
     env.BIDSPHERE_SESSION_SECRET ||
     erpApiSecret ||
     "bidsphere-dev-session-secret";
-<<<<<<< HEAD
   const resolvedAnthropicKey = (
     env.ANTHROPIC_API_KEY ||
     process.env.ANTHROPIC_API_KEY ||
@@ -4333,20 +4300,6 @@ export default defineConfig(({ mode }) => {
     ""
   ).trim();
   process.env.ANTHROPIC_WORKSPACE_ID = resolvedAnthropicWorkspace;
-=======
-  process.env.ANTHROPIC_API_KEY =
-    env.ANTHROPIC_API_KEY ||
-    process.env.ANTHROPIC_API_KEY ||
-    "";
-  process.env.ANTHROPIC_MODEL =
-    env.ANTHROPIC_MODEL ||
-    process.env.ANTHROPIC_MODEL ||
-    "claude-sonnet-4-5-20250929";
-  process.env.ANTHROPIC_WORKSPACE_ID =
-    env.ANTHROPIC_WORKSPACE_ID ||
-    process.env.ANTHROPIC_WORKSPACE_ID ||
-    "";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const demoMfaEnabled =
     env.APP_ENV === "demo" ||
@@ -4474,14 +4427,9 @@ export default defineConfig(({ mode }) => {
           timeout: 30_000,
           proxyTimeout: 30_000,
           bypass: (req) => {
-<<<<<<< HEAD
             const path = (req.url ?? "").split("?")[0].replace(/\/+$/, "");
             if (
               path === "/api/health" ||
-=======
-            const path = (req.url ?? "").split("?")[0];
-            if (
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
               path === "/api/ai/claude" ||
               path === "/api/ai-claude" ||
               path.startsWith("/api/ai/claude/")

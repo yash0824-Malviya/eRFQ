@@ -121,7 +121,6 @@ function statusFilters(status: RfqStatusFilter, poRfqNames?: string[]): Filter[]
     case "Closed":
       return [["status", "=", "Closed"]];
     case "Completed":
-<<<<<<< HEAD
     case "Purchase Order":
       if (poRfqNames !== undefined) {
         return [
@@ -139,11 +138,6 @@ function statusFilters(status: RfqStatusFilter, poRfqNames?: string[]): Filter[]
           ["Ordered", "Closed", "Partially Ordered", "Awarded", "Completed"],
         ],
       ];
-=======
-      return [["status", "in", ["Ordered", "Closed", "Partially Ordered", "Completed"]]];
-    case "Purchase Order":
-      return [["status", "in", ["Ordered", "Closed", "Partially Ordered", "Awarded", "Submitted", "Open", "Replied"]]];
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     case "Supplier Invitation":
     case "Supplier Response":
     case "AI Analysis":

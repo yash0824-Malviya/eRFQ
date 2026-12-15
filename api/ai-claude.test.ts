@@ -1,9 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-<<<<<<< HEAD
 import handler, { handleClaudeRequest, resetAiGatewayLimitsForTest } from "./ai-claude";
-=======
-import handler, { handleClaudeRequest } from "./ai-claude";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import type { EvaluationContext } from "../src/utils/aiEvaluationScore";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
@@ -50,7 +46,6 @@ describe("Claude gateway evaluation diagnostics", () => {
   const fetchMock = vi.fn();
 
   beforeEach(() => {
-<<<<<<< HEAD
     resetAiGatewayLimitsForTest();
     vi.stubEnv("NODE_ENV", "development");
     vi.stubEnv("ANTHROPIC_API_KEY", "test-only-api-key");
@@ -59,15 +54,6 @@ describe("Claude gateway evaluation diagnostics", () => {
     vi.spyOn(console, "log").mockImplementation(() => undefined);
     fetchMock.mockResolvedValue(new Response(JSON.stringify({
       model: "claude-haiku-5-5",
-=======
-    vi.stubEnv("NODE_ENV", "development");
-    vi.stubEnv("ANTHROPIC_API_KEY", "test-only-api-key");
-    vi.stubEnv("ANTHROPIC_MODEL", "claude-haiku-4-5");
-    vi.stubGlobal("fetch", fetchMock);
-    vi.spyOn(console, "log").mockImplementation(() => undefined);
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({
-      model: "claude-haiku-4-5-20251001",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       stop_reason: "end_turn",
       content: [{ type: "text", text: rawText }],
       usage: { input_tokens: 50, output_tokens: 30 },
@@ -95,37 +81,23 @@ describe("Claude gateway evaluation diagnostics", () => {
     const actualPayload = JSON.parse(request.body);
     expect(url).toBe("https://api.anthropic.com/v1/messages");
     expect(actualPayload).toEqual({
-<<<<<<< HEAD
       model: "claude-haiku-5-5",
       max_tokens: 4096,
-=======
-      model: "claude-haiku-4-5",
-      max_tokens: 2048,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       temperature: 0,
       messages: [{ role: "user", content: "Evaluate SQ-A for SUP-A independently." }],
       system: "Return JSON.",
     });
     expect(result.text).toBe(rawText);
     expect(result.tokensUsed).toBe(80);
-<<<<<<< HEAD
     expect(result.requestedModel).toBe("claude-haiku-5-5");
     expect(result.model).toBe("claude-haiku-5-5");
-=======
-    expect(result.requestedModel).toBe("claude-haiku-4-5");
-    expect(result.model).toBe("claude-haiku-4-5-20251001");
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     expect(result.stopReason).toBe("end_turn");
     expect(result.evaluation_debug).toEqual({
       rfq_id: "RFQ-A",
       evaluation_run_id: "run-A",
       request: actualPayload,
       response: {
-<<<<<<< HEAD
         model: "claude-haiku-5-5",
-=======
-        model: "claude-haiku-4-5-20251001",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         stop_reason: "end_turn",
         usage: { input_tokens: 50, output_tokens: 30 },
         text: rawText,
@@ -166,11 +138,7 @@ describe("Claude gateway evaluation diagnostics", () => {
       messages: [{ role: "user", content: "Evaluate." }],
       evaluation_debug: { enabled: true, evaluation_run_id: "run-A" },
     });
-<<<<<<< HEAD
     expect(result.model).toBe("claude-haiku-5-5");
-=======
-    expect(result.model).toBe("claude-haiku-4-5");
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     expect(result.evaluation_debug?.response.model).toBeNull();
     expect(result.stopReason).toBeNull();
     expect(result.usage).toEqual({});
@@ -285,7 +253,6 @@ describe("Claude gateway evaluation diagnostics", () => {
       body: { prompt: "Evaluate.", rfq_id: "RFQ-A", evaluation_context: currentContext() },
     } as VercelRequest, response as unknown as VercelResponse);
     expect(response.status).toHaveBeenCalledWith(422);
-<<<<<<< HEAD
     expect(response.json).toHaveBeenCalledWith(
       expect.objectContaining({
         success: false,
@@ -309,22 +276,10 @@ describe("Claude gateway evaluation diagnostics", () => {
         { status: 404 },
       ),
     );
-=======
-    expect(response.json).toHaveBeenCalledWith({
-      success: false,
-      message: expect.stringContaining("AI evaluation incomplete"),
-    });
-    expect(fetchMock).toHaveBeenCalledOnce();
-  });
-
-  it("returns HTTP 401 when ANTHROPIC_API_KEY is missing", async () => {
-    vi.stubEnv("ANTHROPIC_API_KEY", "");
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     const response = {
       status: vi.fn().mockReturnThis(),
       json: vi.fn().mockReturnThis(),
     };
-<<<<<<< HEAD
     await handler(
       {
         method: "POST",
@@ -382,8 +337,13 @@ describe("Claude gateway evaluation diagnostics", () => {
       handleClaudeRequest({ prompt: "Four", request_type: "chat" }, { userKey: "user-2" }),
     ).rejects.toMatchObject({ statusCode: 429, retryable: false });
   });
-});
-=======
+
+  it("returns HTTP 401 when ANTHROPIC_API_KEY is missing", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
+    const response = {
+      status: vi.fn().mockReturnThis(),
+      json: vi.fn().mockReturnThis(),
+    };
     await handler({
       method: "POST",
       body: { prompt: "Test prompt" },
@@ -392,8 +352,9 @@ describe("Claude gateway evaluation diagnostics", () => {
     expect(response.status).toHaveBeenCalledWith(401);
     expect(response.json).toHaveBeenCalledWith(expect.objectContaining({
       success: false,
+      category: "AI_PROVIDER_AUTH_ERROR",
       message: expect.stringContaining("ANTHROPIC_API_KEY missing"),
-      errorType: "authentication_error",
+      retryable: false,
     }));
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -416,7 +377,8 @@ describe("Claude gateway evaluation diagnostics", () => {
     expect(response.status).toHaveBeenCalledWith(401);
     expect(response.json).toHaveBeenCalledWith(expect.objectContaining({
       success: false,
-      message: expect.stringContaining("Claude API authentication failed (401)"),
+      category: "AI_PROVIDER_AUTH_ERROR",
+      message: expect.stringContaining("Anthropic authentication failed"),
     }));
   });
 
@@ -438,29 +400,8 @@ describe("Claude gateway evaluation diagnostics", () => {
     expect(response.status).toHaveBeenCalledWith(429);
     expect(response.json).toHaveBeenCalledWith(expect.objectContaining({
       success: false,
-      message: expect.stringContaining("rate limit or quota exceeded (429)"),
-    }));
-  });
-
-  it("propagates HTTP 404 when model ID is invalid", async () => {
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({
-      type: "error",
-      error: { type: "not_found_error", message: "model not found" },
-    }), { status: 404, statusText: "Not Found" }));
-
-    const response = {
-      status: vi.fn().mockReturnThis(),
-      json: vi.fn().mockReturnThis(),
-    };
-    await handler({
-      method: "POST",
-      body: { prompt: "Test prompt" },
-    } as VercelRequest, response as unknown as VercelResponse);
-
-    expect(response.status).toHaveBeenCalledWith(404);
-    expect(response.json).toHaveBeenCalledWith(expect.objectContaining({
-      success: false,
-      message: expect.stringContaining("model or resource not found (404)"),
+      category: "AI_PROVIDER_RATE_LIMIT",
+      message: expect.stringContaining("rate limit exceeded (HTTP 429)"),
     }));
   });
 
@@ -500,10 +441,9 @@ describe("Claude gateway evaluation diagnostics", () => {
     expect(response.status).toHaveBeenCalledWith(400);
     expect(response.json).toHaveBeenCalledWith(expect.objectContaining({
       success: false,
+      category: "AI_PROVIDER_AUTH_ERROR",
       message: expect.stringContaining("Invalid ANTHROPIC_WORKSPACE_ID format"),
     }));
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
-
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18

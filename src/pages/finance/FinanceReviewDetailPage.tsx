@@ -363,7 +363,6 @@ export default function FinanceReviewDetailPage() {
 
   const canSubmit = (action: string) => {
     if (submitted) return false;
-<<<<<<< HEAD
     if (!isFinanceRole) return false;
     if (!legalApprovedForFinance) return false;
     if (!hasBudget) return false;
@@ -371,15 +370,6 @@ export default function FinanceReviewDetailPage() {
     // A rejection requires at least 5 characters for audit justification;
     // approval requires every checklist item — auto + manual — to pass.
     if (action === "reject") return actionReason.trim().length >= 5;
-=======
-    if (!FINANCE_APPROVER_ROLES.includes(user?.role ?? "")) return false;
-    if (!legalApprovedForFinance) return false;
-    if (!hasBudget) return false;
-    if (!actionReason.trim()) return false;
-    // A rejection requires at least 10 characters for audit justification;
-    // approval requires every checklist item — auto + manual — to pass.
-    if (action === "reject") return actionReason.trim().length >= 10;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     return checklistComplete;
   };
 
@@ -400,7 +390,6 @@ export default function FinanceReviewDetailPage() {
         .join("\n\n");
 
       try {
-<<<<<<< HEAD
         if (!isFinanceRole) {
           throw new Error("Only authorized Finance Managers can approve or reject this financial review.");
         }
@@ -410,9 +399,6 @@ export default function FinanceReviewDetailPage() {
         if (action === "reject" && !actionReason.trim()) {
           throw new Error("A rejection reason is required.");
         }
-=======
-        if (!legalApprovedForFinance) throw new Error("Legal e-signatures and current document integrity must be verified before Finance can decide.");
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         if (action === "approve" && budgetCheckQuery.data?.found && !budgetCheckQuery.data.withinBudget) {
           toast(BUDGET_EXCEEDED_WARNING, {
             icon: "⚠️",
@@ -438,11 +424,7 @@ export default function FinanceReviewDetailPage() {
         setSubmitting(null);
       }
     },
-<<<<<<< HEAD
     [decodedId, user?.email, isFinanceRole, reviewNotes, actionReason, budgetCheckQuery.data, legalDocQuery, queryClient, legalApprovedForFinance]
-=======
-    [decodedId, user?.email, reviewNotes, actionReason, budgetCheckQuery.data, legalDocQuery, queryClient, legalApprovedForFinance]
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   );
 
   /* ── Loading / error states ── */
@@ -579,7 +561,6 @@ export default function FinanceReviewDetailPage() {
         </div>
       )}
 
-<<<<<<< HEAD
       {/* ── Finance Review — Pending Approval Overview Card ── */}
       <div className="rounded-xl border border-neutral-200 bg-white p-5 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3.5 border-b border-neutral-100 gap-2">
@@ -711,9 +692,6 @@ export default function FinanceReviewDetailPage() {
           </div>
         </div>
       </div>
-
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       <div className="space-y-3">
         {/* ═══════════════ Section: RFQ Summary ═══════════════ */}
         <CollapsibleSection
@@ -892,22 +870,13 @@ export default function FinanceReviewDetailPage() {
                     {(aiAnalysis.risk_flags ?? []).map((flag, idx) => (
                       <div
                         key={idx}
-<<<<<<< HEAD
-                        className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-xs ${flag.severity === "high"
-                            ? "border-rose-200 bg-rose-50 text-rose-800"
-                            : flag.severity === "medium"
-                              ? "border-amber-200 bg-amber-50 text-amber-800"
-                              : "border-neutral-200 bg-neutral-50 text-neutral-700"
-                          }`}
-=======
                         className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-xs ${
                           flag.severity === "high"
                             ? "border-rose-200 bg-rose-50 text-rose-800"
                             : flag.severity === "medium"
-                            ? "border-amber-200 bg-amber-50 text-amber-800"
-                            : "border-neutral-200 bg-neutral-50 text-neutral-700"
+                              ? "border-amber-200 bg-amber-50 text-amber-800"
+                              : "border-neutral-200 bg-neutral-50 text-neutral-700"
                         }`}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                       >
                         <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
                         <span>{flag.message}</span>
@@ -953,7 +922,6 @@ export default function FinanceReviewDetailPage() {
 
         {/* ═══════════════ Section: Finance Review Checklist ═══════════════ */}
         {!budgetMissing && (
-<<<<<<< HEAD
           <CollapsibleSection
             id="checklist"
             icon={ShieldCheck}
@@ -962,10 +930,11 @@ export default function FinanceReviewDetailPage() {
             onToggle={toggleSection}
             badge={
               <span
-                className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${checklistComplete
+                className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                  checklistComplete
                     ? "bg-emerald-100 text-emerald-700"
                     : "bg-amber-100 text-amber-700"
-                  }`}
+                }`}
               >
                 {checklistDoneCount}/{CHECKLIST_ITEMS.length}
               </span>
@@ -985,12 +954,13 @@ export default function FinanceReviewDetailPage() {
                   return (
                     <div
                       key={item.id}
-                      className={`flex items-start gap-2.5 rounded-lg border px-3 py-2 transition ${done
+                      className={`flex items-start gap-2.5 rounded-lg border px-3 py-2 transition ${
+                        done
                           ? "border-emerald-200 bg-emerald-50/40"
                           : pending
                             ? "border-neutral-200 bg-neutral-50/50"
                             : "border-rose-200 bg-rose-50/40"
-                        }`}
+                      }`}
                     >
                       <div className="pt-0.5">
                         {pending ? (
@@ -1004,8 +974,9 @@ export default function FinanceReviewDetailPage() {
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                           <p
-                            className={`text-xs sm:text-sm font-semibold ${done ? "text-emerald-900" : "text-neutral-900"
-                              }`}
+                            className={`text-xs sm:text-sm font-semibold ${
+                              done ? "text-emerald-900" : "text-neutral-900"
+                            }`}
                           >
                             {item.label}
                           </p>
@@ -1016,53 +987,23 @@ export default function FinanceReviewDetailPage() {
                         <p className="mt-0.5 text-xs text-neutral-500">{item.description}</p>
                       </div>
                       <span
-                        className={`ml-auto mt-0.5 flex-shrink-0 text-xs font-bold ${done ? "text-emerald-600" : pending ? "text-neutral-400" : "text-rose-600"
-                          }`}
+                        className={`ml-auto mt-0.5 flex-shrink-0 text-xs font-bold ${
+                          done ? "text-emerald-600" : pending ? "text-neutral-400" : "text-rose-600"
+                        }`}
                       >
                         {pending ? "Checking…" : done ? "Verified" : "Attention"}
                       </span>
                     </div>
                   );
                 }
-=======
-        <CollapsibleSection
-          id="checklist"
-          icon={ShieldCheck}
-          title="Finance Review Checklist"
-          expanded={expandedSections.checklist}
-          onToggle={toggleSection}
-          badge={
-            <span
-              className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                checklistComplete
-                  ? "bg-emerald-100 text-emerald-700"
-                  : "bg-amber-100 text-amber-700"
-              }`}
-            >
-              {checklistDoneCount}/{CHECKLIST_ITEMS.length}
-            </span>
-          }
-        >
-          <div className="mb-2.5 flex items-center gap-2 rounded-lg bg-neutral-50/80 border border-neutral-200/70 px-3 py-2 text-xs font-medium text-neutral-600">
-            <Info className="h-4 w-4 flex-shrink-0 text-neutral-400" />
-            Budget Availability, Cost Center, Budget Limit and Approval Authority
-            are verified automatically from live data. Only Financial Compliance and
-            Final Approval are manual.
-          </div>
-          <div className="space-y-2">
-            {CHECKLIST_ITEMS.map((item) => {
-              const done = isChecklistItemDone(item);
-              if (item.auto) {
-                const pending = budgetCheckQuery.isLoading;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                 return (
                   <label
                     key={item.id}
-<<<<<<< HEAD
-                    className={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2 transition ${checklist[item.id]
+                    className={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2 transition ${
+                      checklist[item.id]
                         ? "border-emerald-200 bg-emerald-50/40"
                         : "border-neutral-200 bg-white hover:border-neutral-300"
-                      } ${submitted ? "pointer-events-none opacity-70" : ""}`}
+                    } ${submitted ? "pointer-events-none opacity-70" : ""}`}
                   >
                     <div className="pt-0.5">
                       <input
@@ -1087,89 +1028,6 @@ export default function FinanceReviewDetailPage() {
                   </label>
                 );
               })}
-=======
-                    className={`flex items-start gap-2.5 rounded-lg border px-3 py-2 transition ${
-                      done
-                        ? "border-emerald-200 bg-emerald-50/40"
-                        : pending
-                          ? "border-neutral-200 bg-neutral-50/50"
-                          : "border-rose-200 bg-rose-50/40"
-                    }`}
-                  >
-                    <div className="pt-0.5">
-                      {pending ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin text-neutral-400" />
-                      ) : done ? (
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                      ) : (
-                        <XCircle className="h-3.5 w-3.5 text-rose-500" />
-                      )}
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <p
-                          className={`text-xs sm:text-sm font-semibold ${
-                            done ? "text-emerald-900" : "text-neutral-900"
-                          }`}
-                        >
-                          {item.label}
-                        </p>
-                        <span className="rounded-full bg-neutral-200/70 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-neutral-500">
-                          Auto
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-xs text-neutral-500">{item.description}</p>
-                    </div>
-                    <span
-                      className={`ml-auto mt-0.5 flex-shrink-0 text-xs font-bold ${
-                        done ? "text-emerald-600" : pending ? "text-neutral-400" : "text-rose-600"
-                      }`}
-                    >
-                      {pending ? "Checking…" : done ? "Verified" : "Attention"}
-                    </span>
-                  </div>
-                );
-              }
-              return (
-                <label
-                  key={item.id}
-                  className={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2 transition ${
-                    checklist[item.id]
-                      ? "border-emerald-200 bg-emerald-50/40"
-                      : "border-neutral-200 bg-white hover:border-neutral-300"
-                  } ${submitted ? "pointer-events-none opacity-70" : ""}`}
-                >
-                  <div className="pt-0.5">
-                    <input
-                      type="checkbox"
-                      checked={!!checklist[item.id]}
-                      onChange={(e) =>
-                        setChecklist((prev) => ({ ...prev, [item.id]: e.target.checked }))
-                      }
-                      disabled={submitted}
-                      className="h-3.5 w-3.5 rounded border-neutral-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
-                    />
-                  </div>
-                  <div>
-                    <p className={`text-xs sm:text-sm font-semibold ${checklist[item.id] ? "text-emerald-900" : "text-neutral-900"}`}>
-                      {item.label}
-                    </p>
-                    <p className="mt-0.5 text-xs text-neutral-500">{item.description}</p>
-                  </div>
-                  {checklist[item.id] && (
-                    <Check className="ml-auto mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-emerald-600" />
-                  )}
-                </label>
-              );
-            })}
-          </div>
-          {!checklistComplete && !submitted && (
-            <div className="mt-2.5 flex items-center gap-2 rounded-lg bg-amber-50 border border-amber-200/80 px-3 py-2 text-xs font-medium text-amber-800">
-              <AlertTriangle className="h-3.5 w-3.5 flex-shrink-0 text-amber-600" />
-              {autoComplete
-                ? "Complete the manual checklist items (Financial Compliance, Final Approval) before approving."
-                : "Automatic budget verification must pass before this RFQ can be approved. You can still reject with a reason."}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
             </div>
             {!checklistComplete && !submitted && (
               <div className="mt-2.5 flex items-center gap-2 rounded-lg bg-amber-50 border border-amber-200/80 px-3 py-2 text-xs font-medium text-amber-800">
@@ -1315,18 +1173,6 @@ export default function FinanceReviewDetailPage() {
           onToggle={toggleSection}
         >
           {submitted ? (
-<<<<<<< HEAD
-            <div className={`flex items-center gap-3 rounded-lg border p-3 ${currentFinanceStatus === "Budget Approved"
-                ? "border-emerald-200 bg-emerald-50/70"
-                : "border-rose-200 bg-rose-50/70"
-              }`}>
-              <StatusIcon status={currentFinanceStatus} />
-              <div>
-                <p className={`text-sm font-bold ${currentFinanceStatus === "Budget Approved"
-                    ? "text-emerald-900"
-                    : "text-rose-900"
-                  }`}>
-=======
             <div className={`flex items-center gap-3 rounded-lg border p-3 ${
               currentFinanceStatus === "Budget Approved"
                 ? "border-emerald-200 bg-emerald-50/70"
@@ -1339,7 +1185,6 @@ export default function FinanceReviewDetailPage() {
                     ? "text-emerald-900"
                     : "text-rose-900"
                 }`}>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                   {currentFinanceStatus === "Budget Approved"
                     ? "Budget Approved — Ready for PO Creation"
                     : "Finance Rejected"}
@@ -1353,7 +1198,6 @@ export default function FinanceReviewDetailPage() {
             </div>
           ) : (
             <div className="space-y-3">
-<<<<<<< HEAD
               {/* RBAC Warning for non-Finance roles */}
               {!isFinanceRole && (
                 <div className="flex items-center gap-2.5 rounded-lg border border-amber-200 bg-amber-50/90 px-3.5 py-2.5 text-xs text-amber-900">
@@ -1366,18 +1210,12 @@ export default function FinanceReviewDetailPage() {
                   </div>
                 </div>
               )}
-
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
               <div className="rounded-lg border border-neutral-200/80 bg-neutral-50/70 p-2.5 sm:p-3">
                 <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
                   Submission Requirements
                 </p>
                 <div className="space-y-0.5">
-<<<<<<< HEAD
                   <RequirementRow met={isFinanceRole} label="Finance Manager authorization (finance or admin role)" />
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                   <RequirementRow met={legalApprovedForFinance} label="Legal e-signatures complete and document integrity verified" />
                   <RequirementRow met={hasBudget} label="Active Budget available" />
                   <RequirementRow met={checklistComplete} label="All checklist items completed" />
@@ -1390,18 +1228,11 @@ export default function FinanceReviewDetailPage() {
                   type="button"
                   onClick={() => handleAction("approve")}
                   disabled={!canApprove}
-<<<<<<< HEAD
-                  className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 h-12 text-xs sm:text-sm font-bold transition ${canApprove
-                      ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm cursor-pointer active:scale-[0.99]"
-                      : "bg-neutral-100 text-neutral-400 border border-neutral-200 cursor-not-allowed shadow-none"
-                    }`}
-=======
                   className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 h-12 text-xs sm:text-sm font-bold transition ${
                     canApprove
                       ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm cursor-pointer active:scale-[0.99]"
                       : "bg-neutral-100 text-neutral-400 border border-neutral-200 cursor-not-allowed shadow-none"
                   }`}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                 >
                   {submitting === "Budget Approved" ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -1414,18 +1245,11 @@ export default function FinanceReviewDetailPage() {
                   type="button"
                   onClick={() => handleAction("reject")}
                   disabled={!canReject}
-<<<<<<< HEAD
-                  className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 h-12 text-xs sm:text-sm font-bold transition ${canReject
-                      ? "bg-rose-600 text-white hover:bg-rose-700 shadow-sm cursor-pointer active:scale-[0.99]"
-                      : "bg-neutral-100 text-neutral-400 border border-neutral-200 cursor-not-allowed shadow-none"
-                    }`}
-=======
                   className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 h-12 text-xs sm:text-sm font-bold transition ${
                     canReject
                       ? "bg-rose-600 text-white hover:bg-rose-700 shadow-sm cursor-pointer active:scale-[0.99]"
                       : "bg-neutral-100 text-neutral-400 border border-neutral-200 cursor-not-allowed shadow-none"
                   }`}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                 >
                   {submitting === "Rejected" ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -1782,18 +1606,11 @@ function AssignBudgetModal({
               {options.map((b) => (
                 <label
                   key={b.name}
-<<<<<<< HEAD
-                  className={`flex cursor-pointer items-center justify-between gap-3.5 rounded-xl border p-3.5 transition ${selected === b.name
-                      ? "border-primary bg-primary/5 ring-1 ring-primary/30"
-                      : "border-neutral-200 hover:border-neutral-300 bg-white"
-                    }`}
-=======
                   className={`flex cursor-pointer items-center justify-between gap-3.5 rounded-xl border p-3.5 transition ${
                     selected === b.name
                       ? "border-primary bg-primary/5 ring-1 ring-primary/30"
                       : "border-neutral-200 hover:border-neutral-300 bg-white"
                   }`}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                 >
                   <div className="flex items-center gap-3">
                     <input
@@ -1877,15 +1694,9 @@ function StatusIcon({ status }: { status: FinanceReviewStatus }) {
 function ActionBadge({ action }: { action: FinanceReviewStatus | "Comment" | "Resubmit" }) {
   const cls =
     action === "Budget Approved" ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-<<<<<<< HEAD
       : action === "Rejected" ? "bg-rose-50 text-rose-700 border border-rose-200"
         : action === "Resubmit" ? "bg-primary/10 text-primary border border-primary/20"
           : "bg-neutral-100 text-neutral-600 border border-neutral-200";
-=======
-    : action === "Rejected" ? "bg-rose-50 text-rose-700 border border-rose-200"
-    : action === "Resubmit" ? "bg-primary/10 text-primary border border-primary/20"
-    : "bg-neutral-100 text-neutral-600 border border-neutral-200";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const label =
     action === "Budget Approved" ? "Approved"
       : action === "Resubmit" ? "Resubmit"

@@ -1,5 +1,4 @@
 import { renderToStaticMarkup } from "react-dom/server";
-<<<<<<< HEAD
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import type { AIRecommendation, SupplierAnalysisRow } from "../types/erpnext";
 
@@ -7,11 +6,6 @@ vi.mock("react-dom", () => ({
   createPortal: (node: unknown) => node,
 }));
 import AIAnalysisModal, { RecommendationResultsScreen, SupplierDetailPanel, SupplierLeaderboard, SupplierRankCard, sortRankedSuppliers } from "./AIAnalysisModal";
-=======
-import { describe, expect, it } from "vitest";
-import type { AIRecommendation, SupplierAnalysisRow } from "../types/erpnext";
-import { RecommendationResultsScreen, SupplierDetailPanel, SupplierLeaderboard, SupplierRankCard, sortRankedSuppliers } from "./AIAnalysisModal";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import AISupplierAnalysisPanel from "./AISupplierAnalysisPanel";
 import { findRecommendationWinner } from "../utils/aiRecommendationNormalization";
 
@@ -280,8 +274,6 @@ describe("AI evaluation display integrity", () => {
     expect(riskSection).not.toContain("Stale envelope risk");
   });
 });
-<<<<<<< HEAD
-
 describe("AIAnalysisModal comprehensive state rendering (no blank screen guarantee)", () => {
   beforeEach(() => {
     vi.stubGlobal("document", {
@@ -412,5 +404,3 @@ describe("AIAnalysisModal comprehensive state rendering (no blank screen guarant
     expect(html).not.toMatch(/<div class="[^"]*min-h-0 flex-1 overflow-y-auto[^"]*"><\/div>/);
   });
 });
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18

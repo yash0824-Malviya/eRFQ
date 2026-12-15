@@ -7,10 +7,7 @@ import {
   areRequiredDocumentsVerified,
   isLegalReviewExecuted,
   createEmptyEnvelope,
-<<<<<<< HEAD
   REQUIRE_ALL_DOCS_VERIFIED_BEFORE_SIGN,
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   type LegalDocKey,
   type LegalEsignBundle,
   type RfqLegalSignatureReview,
@@ -62,7 +59,6 @@ function sign(review: RfqLegalSignatureReview, key: LegalDocKey) {
 }
 
 describe("RFQ verification → electronic signature → Finance gating", () => {
-<<<<<<< HEAD
   it("0 of 3 required documents verified keeps signing disabled for all documents", () => {
     const review = reviewFixture(0);
     expect(areRequiredDocumentsVerified(review)).toBe(false);
@@ -98,12 +94,6 @@ describe("RFQ verification → electronic signature → Finance gating", () => {
       expect(canStartLegalSignature(review, "terms")).toBe(false);
       expect(canStartLegalSignature(review)).toBe(false);
     }
-=======
-  it.each([0, 1, 2])("%i of 3 required documents verified keeps signing disabled", count => {
-    const review = reviewFixture(count);
-    expect(areRequiredDocumentsVerified(review)).toBe(false);
-    expect(canStartLegalSignature(review)).toBe(false);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   });
 
   it("3 of 3 verified permits signing while Finance and final Legal approval are pending", () => {
@@ -145,14 +135,10 @@ describe("RFQ verification → electronic signature → Finance gating", () => {
     const review = reviewFixture();
     delete review.warranty_file_url;
     expect(getRequiredLegalDocumentKeys(review)).toHaveLength(3);
-<<<<<<< HEAD
     expect(canStartLegalSignature(review, "warranty")).toBe(false);
     if (REQUIRE_ALL_DOCS_VERIFIED_BEFORE_SIGN) {
       expect(canStartLegalSignature(review)).toBe(false);
     }
-=======
-    expect(canStartLegalSignature(review)).toBe(false);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   });
 
   it("legacy checkbox flags do not replace server-bound PDF review receipts", () => {
@@ -197,11 +183,7 @@ describe("RFQ verification → electronic signature → Finance gating", () => {
     const bundle = JSON.parse(review.esign_envelope!) as LegalEsignBundle;
     bundle.documents.terms!.documentHash = "c".repeat(64);
     review.esign_envelope = JSON.stringify(bundle);
-<<<<<<< HEAD
     expect(canStartLegalSignature(review, "terms")).toBe(false);
-=======
-    expect(canStartLegalSignature(review)).toBe(false);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     expect(isLegalReviewExecuted(review)).toBe(false);
   });
 
@@ -211,7 +193,6 @@ describe("RFQ verification → electronic signature → Finance gating", () => {
     bundle.documents.terms!.documentHash = "hash123";
     bundle.documents.terms!.approvedHash = "hash123";
     review.esign_envelope = JSON.stringify(bundle);
-<<<<<<< HEAD
     expect(canStartLegalSignature(review, "terms")).toBe(false);
   });
 
@@ -220,8 +201,6 @@ describe("RFQ verification → electronic signature → Finance gating", () => {
     const bundle = JSON.parse(review.esign_envelope!) as LegalEsignBundle;
     keys.forEach(k => { bundle.documents[k]!.documentHash = "c".repeat(64); });
     review.esign_envelope = JSON.stringify(bundle);
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     expect(canStartLegalSignature(review)).toBe(false);
   });
 

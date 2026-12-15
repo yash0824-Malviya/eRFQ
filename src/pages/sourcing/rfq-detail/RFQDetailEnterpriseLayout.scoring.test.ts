@@ -16,17 +16,11 @@ function quote(id: string, name = id): SupplierQuoteView {
   return { sqName: `Q-${id}`, supplier: id, supplier_name: name, total: 15, priceStatus: "submitted", notes: "", byItem: new Map() };
 }
 function row(id: string, score: number, rank: number): SupplierAnalysisRow {
-<<<<<<< HEAD
   return {
     quotation_id: `Q-${id}`, supplier_id: id, name: id, score: { overall: score, cost: 100, delivery: 100, reliability: 100 },
     rank, evaluation_run_id: "RUN-current", rfq_id: "RFQ-91", verdict: "GOOD OPTION", grand_total: 15,
     strengths: [], weaknesses: [], why_best_or_worst: ""
   };
-=======
-  return { quotation_id: `Q-${id}`, supplier_id: id, name: id, score: { overall: score, cost: 100, delivery: 100, reliability: 100 },
-    rank, evaluation_run_id: "RUN-current", rfq_id: "RFQ-91", verdict: "GOOD OPTION", grand_total: 15,
-    strengths: [], weaknesses: [], why_best_or_worst: "" };
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 }
 function display(suppliers: RFQSupplier[], quotes: SupplierQuoteView[], rows: SupplierAnalysisRow[], rfqId = "RFQ-91") {
   return buildSubmittedSupplierScores({
@@ -40,15 +34,10 @@ describe("RFQ current supplier score and rank display", () => {
     const apex = { ...row("Apex Fasteners Ltd", 88, 1), quotation_id: "PUR-SQTN-2026-00271", risk: "High" as const, verdict: "QUOTE INCOMPLETE" as const };
     const blue = { ...row("Blue Ridge Manufacturing Inc", 85, 2), supplier_id: '"Blue Ridge Manufacturing Inc"', quotation_id: "PUR-SQTN-2026-00270", risk: "Low" as const };
     const redwood = { ...row("Redwood Supply Chain Partners", 81, 3), supplier_id: '"Redwood Supply Chain Partners"', quotation_id: "PUR-SQTN-2026-00272", risk: "Medium" as const };
-<<<<<<< HEAD
     const rows: SupplierAnalysisRow[] = [apex, blue, redwood].map(item => ({
       ...item, rfq_id: "PUR-RFQ-2026-00095",
       evaluation_run_id: "SCORE-PUR-RFQ-2026-00095-00123", evaluation_status: "complete", quote_price_status: "submitted"
     }));
-=======
-    const rows: SupplierAnalysisRow[] = [apex, blue, redwood].map(item => ({ ...item, rfq_id: "PUR-RFQ-2026-00095",
-      evaluation_run_id: "SCORE-PUR-RFQ-2026-00095-00123", evaluation_status: "complete", quote_price_status: "submitted" }));
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     const suppliers = rows.map(item => supplier(item.supplier_id!, item.name));
     const quotes = rows.map(item => ({ ...quote(item.supplier_id!, item.name), sqName: item.quotation_id! }));
     const props = {
@@ -106,7 +95,6 @@ describe("RFQ current supplier score and rank display", () => {
   });
 
   it("shows the selected supplier's own score, risk, verdict and reasoning", () => {
-<<<<<<< HEAD
     const atlantic = {
       ...row("Atlantic", 91.05, 1), risk: "High" as const, verdict: "AVOID" as const,
       why_best_or_worst: "Atlantic has an overdue open purchase order.", grand_total: 2500
@@ -115,12 +103,6 @@ describe("RFQ current supplier score and rank display", () => {
       ...row("FEMSA", 87, 2), risk: "Low" as const,
       why_best_or_worst: "FEMSA current evaluation reason.", grand_total: 2600
     };
-=======
-    const atlantic = { ...row("Atlantic", 91.05, 1), risk: "High" as const, verdict: "AVOID" as const,
-      why_best_or_worst: "Atlantic has an overdue open purchase order.", grand_total: 2500 };
-    const femsa = { ...row("FEMSA", 87, 2), risk: "Low" as const,
-      why_best_or_worst: "FEMSA current evaluation reason.", grand_total: 2600 };
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     const suppliers = [supplier("Atlantic"), supplier("FEMSA")];
     const quotes = new Map(suppliers.map((s) => [s.supplier, { ...quote(s.supplier), total: s.supplier === "FEMSA" ? 2600 : 2500 }]));
     const props = {
@@ -227,8 +209,6 @@ describe("RFQ current supplier score and rank display", () => {
     expect(display([supplier("A")], [quote("A")], [legacy]).get("supplier:A")).toMatchObject({ score: 75, rank: 2 });
   });
 });
-<<<<<<< HEAD
-
 describe("RFQ Detail Header Action Visibility", () => {
   const baseLayoutProps: RFQDetailEnterpriseLayoutProps = {
     rfq: { name: "PUR-RFQ-2026-00100", status: "Draft", docstatus: 0, items: [], suppliers: [], transaction_date: "2026-11-18" },
@@ -443,6 +423,3 @@ describe("RFQ Detail Header Action Visibility", () => {
     expect(html).not.toContain("Submit RFQ");
   });
 });
-
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18

@@ -26,10 +26,7 @@ import {
   fetchMaterialRequestWorkflow,
   submitMaterialRequestWorkflow,
 } from "../../api/materialRequestWorkflow";
-<<<<<<< HEAD
-=======
 import { lookupDefaultWarehouse } from "../../api/sourcing";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import {
   MR_PROCUREMENT_TYPE_FIELD,
   MR_PROCUREMENT_CATEGORY_FIELD,
@@ -410,7 +407,6 @@ export default function MaterialRequestCreatePage() {
 
       // B. Get today's date
       const today = new Date().toISOString().slice(0, 10);
-<<<<<<< HEAD
       const requesterName =
         user?.full_name?.trim() ||
         user?.email?.trim() ||
@@ -421,12 +417,6 @@ export default function MaterialRequestCreatePage() {
       const headers: Record<string, string> = {
         "Content-Type": "application/json",
         "Idempotency-Key": idempotencyKeyRef.current,
-=======
-
-      // The server proxy supplies token auth; do not couple submission to Desk's CSRF cookie.
-      const headers = {
-        "Content-Type": "application/json",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       };
 
       const existingDraft = editName || createdDraftNameRef.current;
@@ -451,8 +441,6 @@ export default function MaterialRequestCreatePage() {
         }
       }
 
-<<<<<<< HEAD
-=======
       // Resolve company warehouse for items to ensure stock items pass ERPNext validation
       const resolvedCompany = (COMPANY || "Netlink").trim();
       const defaultCompanyWarehouse = await lookupDefaultWarehouse(resolvedCompany);
@@ -472,8 +460,6 @@ export default function MaterialRequestCreatePage() {
           warehouse: itemWh || undefined,
         };
       });
-
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       // Handle Save Draft (docstatus = 0)
       if (!submit) {
         const draftPayload = {
@@ -486,20 +472,13 @@ export default function MaterialRequestCreatePage() {
             validItems[0]?.schedule_date ||
             today,
           custom_department: resolvedDepartment,
-<<<<<<< HEAD
           custom_requested_by: requesterName,
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           custom_priority: priority,
           custom_purpose: purpose,
           remarks: notes.trim() || purpose,
           docstatus: 0,
           [MR_WORKFLOW_FIELD]: "Draft",
-<<<<<<< HEAD
-          items: validItems.map((item, index) => ({
-=======
           items: itemsWithWarehouse.map((item, index) => ({
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
             doctype: "Material Request Item",
             idx: index + 1,
             item_code: item.item_code,
@@ -516,11 +495,7 @@ export default function MaterialRequestCreatePage() {
             conversion_factor: 1,
             schedule_date:
               (item as any).required_by || item.schedule_date || today,
-<<<<<<< HEAD
-            warehouse: (item as any).warehouse || undefined,
-=======
             warehouse: item.warehouse || undefined,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           })),
         };
 
@@ -579,19 +554,12 @@ export default function MaterialRequestCreatePage() {
           validItems[0]?.schedule_date ||
           today,
         custom_department: resolvedDepartment,
-<<<<<<< HEAD
         custom_requested_by: requesterName,
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         custom_priority: priority,
         custom_purpose: purpose,
         remarks: notes.trim() || purpose,
 
-<<<<<<< HEAD
-        items: validItems.map((item, index) => ({
-=======
         items: itemsWithWarehouse.map((item, index) => ({
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           doctype: "Material Request Item",
           idx: index + 1,
           item_code: item.item_code,
@@ -608,11 +576,7 @@ export default function MaterialRequestCreatePage() {
           conversion_factor: 1,
           schedule_date:
             (item as any).required_by || item.schedule_date || today,
-<<<<<<< HEAD
-          warehouse: (item as any).warehouse || undefined,
-=======
           warehouse: item.warehouse || undefined,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         })),
       };
 

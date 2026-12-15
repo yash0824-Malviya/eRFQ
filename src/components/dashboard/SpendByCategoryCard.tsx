@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 import { AlertCircle, Loader2 } from "lucide-react";
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 
 export interface CategoryData {
@@ -14,7 +11,6 @@ export interface CategoryData {
 export default function SpendByCategoryCard({
   categories = [],
   totalSpendDisplay,
-<<<<<<< HEAD
   loading = false,
   error = null,
   onRetry,
@@ -24,11 +20,6 @@ export default function SpendByCategoryCard({
   loading?: boolean;
   error?: Error | boolean | null;
   onRetry?: () => void;
-=======
-}: {
-  categories?: CategoryData[];
-  totalSpendDisplay?: string;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 }) {
   const hasData = categories.length > 0 && categories.some((c) => c.value > 0);
 
@@ -44,7 +35,6 @@ export default function SpendByCategoryCard({
           </p>
         </div>
         <span className="rounded-md bg-[#ECFDF5] px-2 py-0.5 text-[12px] font-bold text-[#059669]">
-<<<<<<< HEAD
           {!error && hasData ? (totalSpendDisplay || "YTD Spend") : "—"}
         </span>
       </div>
@@ -80,17 +70,6 @@ export default function SpendByCategoryCard({
           {/* Donut Chart with explicit dimensions and min-w-0 */}
           <div className="relative flex h-[180px] w-full min-w-0 items-center justify-center sm:col-span-6">
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-=======
-          {hasData ? (totalSpendDisplay || "YTD Spend") : "—"}
-        </span>
-      </div>
-
-      {hasData ? (
-        <div className="my-2 grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
-          {/* Donut Chart */}
-          <div className="relative flex h-[180px] items-center justify-center sm:col-span-6">
-            <ResponsiveContainer width="100%" height="100%">
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
               <PieChart>
                 <Tooltip
                   formatter={(val, name, props) => [

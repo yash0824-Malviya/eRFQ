@@ -511,12 +511,8 @@ export type SupplierVerdict =
   | "EXPENSIVE"
   | "AVOID"
   | "QUOTE INCOMPLETE"
-<<<<<<< HEAD
-  | "NOT EVALUATED";
-=======
   | "NOT EVALUATED"
   | "HIGH RISK / REVIEW";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
 export type QuotePriceStatus =
   | "submitted"
@@ -538,12 +534,9 @@ export interface SupplierAnalysisRow {
   verdict: SupplierVerdict;
   grand_total: number | null;
   quote_price_status?: QuotePriceStatus;
-<<<<<<< HEAD
-=======
   quotation_status?: "COMPLETE" | "INCOMPLETE";
   is_complete?: boolean;
   missing_fields?: string[];
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   strengths: string[];
   weaknesses: string[];
   score: SupplierAnalysisScore;

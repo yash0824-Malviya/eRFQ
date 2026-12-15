@@ -51,7 +51,6 @@ export function isChildNavActive(
     }
   }
 
-<<<<<<< HEAD
   const dedicatedContractSubroutes = [
     "/contracts/dashboard",
     "/contracts/requests",
@@ -104,9 +103,6 @@ export function isChildNavActive(
     }
     return pathname.startsWith("/contracts/");
   }
-
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   if (pathname !== toPath) return false;
 
   if (toQuery) {

@@ -6,10 +6,6 @@ import { dashPerfLog, timedDashApi } from "../../api/dashboardPerf";
 import { fetchProcurementAnalytics } from "../../api/procurementAnalytics";
 import { fetchECRList } from "../../api/ecr";
 import { fetchRfqListKpis } from "../../api/rfqListKpiData";
-<<<<<<< HEAD
-=======
-import { getSuppliers } from "../../api/supplier";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import { getRfiStats } from "../../api/rfi";
 import { getRfpStats } from "../../api/rfp";
 import { getReverseBiddingStats, listReverseBiddingsPaged } from "../../api/reverseBidding";
@@ -26,11 +22,7 @@ import { isMrOverdue, differenceInCalendarDays } from "../../utils/materialReque
 import { normalizeWorkflowStatus } from "../../types/materialRequestWorkflow";
 import { formatDate, formatCurrencyCompact } from "../../utils/format";
 import {
-<<<<<<< HEAD
   computeProcurementPoSpendMetrics,
-=======
-  computeMonthlyPoSpend,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   buildBucketedCategorySpend,
   PROCUREMENT_SPEND_CATEGORY_COLORS,
 } from "../../utils/procurementExecutiveMetrics";
@@ -44,10 +36,7 @@ import RfqManagementSummarySection from "./RfqManagementSummarySection";
 import RfiRfpAndReverseBiddingSection from "./RfiRfpAndReverseBiddingSection";
 import SupplierManagementSummarySection from "./SupplierManagementSummarySection";
 import SpendAndFinanceSection from "./SpendAndFinanceSection";
-<<<<<<< HEAD
-=======
 import PurchaseOrdersMonitoringSection from "./PurchaseOrdersMonitoringSection";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import RfqStatusPipelineCard, { type StageData } from "./RfqStatusPipelineCard";
 import UrgentOverdueTable, { type UrgentItem } from "./UrgentOverdueTable";
 import RecentProcurementActivitySection, { type ActivityRow } from "./RecentProcurementActivitySection";
@@ -74,11 +63,7 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
   });
 
   const rfqKpisQuery = useQuery({
-<<<<<<< HEAD
     queryKey: ["rfq-list-kpis"],
-=======
-    queryKey: ["rfq-list-kpis-dashboard"],
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     queryFn: () => fetchRfqListKpis(),
     ...DASHBOARD_QUERY_OPTIONS,
   });
@@ -131,22 +116,6 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
     ...DASHBOARD_QUERY_OPTIONS,
   });
 
-<<<<<<< HEAD
-=======
-  const suppliersQuery = useQuery({
-    queryKey: ["procurement-dashboard-suppliers-count"],
-    queryFn: async () => {
-      const list = await getSuppliers({
-        filters: [["disabled", "=", 0]],
-        fields: ["name", "disabled"],
-        limit_page_length: 500,
-      });
-      return list.length;
-    },
-    ...DASHBOARD_QUERY_OPTIONS,
-  });
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
-
   const onboardingStatsQuery = useQuery({
     queryKey: ["onboarding-stats-dashboard"],
     queryFn: () => getOnboardingStats(),
@@ -196,7 +165,6 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
     year: "numeric",
   });
 
-<<<<<<< HEAD
   // 1. Shared PO Spend Metrics (submitted POs only, YTD date range)
   const poSpendMetrics = useMemo(() => {
     return computeProcurementPoSpendMetrics(poQuery.data || []);
@@ -221,20 +189,6 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
 
   const suppliersCount = kpisQuery.data?.activeSuppliers ?? null;
 
-=======
-  // 1. Overview KPIs
-  const ytdSpendVal = kpisQuery.data?.ytdSpend;
-  const totalSpendDisplay =
-    ytdSpendVal != null ? formatCurrencyCompact(ytdSpendVal) : null;
-
-  const activeRfqsCount = rfqKpisQuery.data
-    ? rfqKpisQuery.data.total - rfqKpisQuery.data.closed
-    : kpisQuery.data?.openRfqs ?? null;
-
-  const suppliersCount =
-    suppliersQuery.data ?? kpisQuery.data?.activeSuppliers ?? null;
-
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const openRfiCount = rfiStatsQuery.data
     ? rfiStatsQuery.data.published + rfiStatsQuery.data.underReview
     : null;
@@ -242,10 +196,7 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
     ? rfpStatsQuery.data.published + rfpStatsQuery.data.underReview
     : null;
 
-<<<<<<< HEAD
   // Documents waiting on manager approval (NOT supplier quotations)
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const pendingBcApprovals = useMemo(() => {
     return (
       bcQuery.data?.filter((c) => {
@@ -255,12 +206,11 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
     );
   }, [bcQuery.data]);
 
-<<<<<<< HEAD
   const mrsAwaitingAction = useMemo(() => {
     if (!mrQuery.data) return 0;
     return mrQuery.data.filter((m) => {
       const wfStatus = normalizeWorkflowStatus(m.custom_bidsphere_status || m.status);
-      const hasRFQ = Boolean(m.custom_linked_rfq) || wfStatus === "RFQ Created";
+      const hasRFQ = Boolean(m.custom_linked_rfq || getLinkedRfqName(m)) || wfStatus === "RFQ Created";
       return !hasRFQ && wfStatus !== "Completed" && wfStatus !== "Cancelled";
     }).length;
   }, [mrQuery.data]);
@@ -313,43 +263,6 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
     const legalCount = rfqs.filter((r) => r.status === "Legal Review").length;
     const financeCount = rfqs.filter((r) => r.status === "Finance Review").length;
 
-=======
-  const overviewCounts: OverviewKpiCounts = {
-    materialRequests: mrQuery.data?.length ?? 0,
-    businessCases: bcQuery.data?.length ?? 0,
-    ecrs: ecrQuery.data?.length ?? 0,
-    activeRfqs: activeRfqsCount,
-    openRfi: openRfiCount,
-    openRfp: openRfpCount,
-    reverseBids: rbStatsQuery.data?.live ?? 0,
-    suppliers: suppliersCount,
-    supplierOnboarding: onboardingStatsQuery.data?.pending_review ?? 0,
-    purchaseOrders: poQuery.data?.length ?? 0,
-    totalSpend: totalSpendDisplay,
-    pendingApprovals: (badges.quotesAwaitingEvaluation || 0) + pendingBcApprovals,
-  };
-
-  // 2. My Actions Counts
-  const mrsAwaitingAction = useMemo(() => {
-    if (!mrQuery.data) return 0;
-    return mrQuery.data.filter((m) => {
-      const wfStatus = normalizeWorkflowStatus(m.custom_bidsphere_status || m.status);
-      const hasRFQ = Boolean(m.custom_linked_rfq) || wfStatus === "RFQ Created";
-      return !hasRFQ && wfStatus !== "Completed" && wfStatus !== "Cancelled";
-    }).length;
-  }, [mrQuery.data]);
-
-  // 3. 6-Stage Management Pipeline Counts
-  const pipelineCounts: Pipeline6StageCounts = useMemo(() => {
-    const rfqs = rfqListQuery.data?.data || [];
-    const evaluationCount =
-      badges.quotesAwaitingEvaluation ||
-      rfqs.filter((r) => r.status === "Evaluation" || r.status === "Supplier Response").length;
-    const supplierSelectionCount = rfqs.filter((r) => r.status === "Supplier Selection").length;
-    const legalCount = rfqs.filter((r) => r.status === "Legal Review").length;
-    const financeCount = rfqs.filter((r) => r.status === "Finance Review").length;
-
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     return {
       materialRequests: mrQuery.data?.length ?? 0,
       businessCases: bcQuery.data?.length ?? 0,
@@ -383,32 +296,14 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
     poQuery.data,
   ]);
 
-<<<<<<< HEAD
   // 4. Monthly Spend Trend (shared with Total Spend & Avg PO Value)
   const monthlySpendData = poSpendMetrics.monthlyTrend;
 
   // 5. Spend by Category
   const spendByCategoryData = useMemo(() => {
     const items = analyticsQuery.data?.poItems || analyticsQuery.data?.invoiceItems || [];
-    // Temporary console.log of response as requested
-    console.log("[SpendByCategory] Response items from ERPNext:", items);
     if (items.length === 0) return [];
     const bucketed = buildBucketedCategorySpend(items);
-    console.log("[SpendByCategory] Bucketed category breakdown:", bucketed);
-=======
-  // 4. Monthly Spend Trend
-  const monthlySpendData = useMemo(() => {
-    const poSamples = analyticsQuery.data?.poSamples || [];
-    if (poSamples.length === 0) return [];
-    return computeMonthlyPoSpend(poSamples);
-  }, [analyticsQuery.data?.poSamples]);
-
-  // 5. Spend by Category
-  const spendByCategoryData = useMemo(() => {
-    const items = analyticsQuery.data?.invoiceItems || [];
-    if (items.length === 0) return [];
-    const bucketed = buildBucketedCategorySpend(items);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     return bucketed.map((b) => ({
       name: b.category,
       value: Math.round(b.pct),
@@ -418,7 +313,6 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
           b.category as keyof typeof PROCUREMENT_SPEND_CATEGORY_COLORS
         ] || "#64748B",
     }));
-<<<<<<< HEAD
   }, [analyticsQuery.data?.poItems, analyticsQuery.data?.invoiceItems]);
 
   // 6. RFQ Status Pipeline Stages (Active RFQs only: excluding Draft, Closed, Cancelled)
@@ -439,50 +333,6 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
       { name: "Awarded", count: poCreated, color: "#059669" },
     ].filter((s) => s.count > 0);
   }, [activeRfqsCount, rfqKpisQuery.data]);
-=======
-  }, [analyticsQuery.data?.invoiceItems]);
-
-  // 6. RFQ Status Pipeline Stages
-  const rfqPipelineStages: StageData[] = useMemo(() => {
-    const recentRfqs = analyticsQuery.data?.recentRfqs || [];
-    if (recentRfqs.length === 0 && !badges.rfqsPendingPublication) {
-      return [];
-    }
-
-    const counts: Record<string, number> = {
-      Draft: badges.rfqsPendingPublication || 0,
-      Published: 0,
-      Responses: badges.supplierResponses || 0,
-      Evaluation: badges.quotesAwaitingEvaluation || 0,
-      Awarded: 0,
-      Closed: 0,
-    };
-
-    for (const r of recentRfqs) {
-      const st = (r.status ?? "").toLowerCase();
-      if (st === "draft") counts.Draft += 1;
-      else if (st === "published" || st === "open" || st === "submitted") counts.Published += 1;
-      else if (st === "responses" || st === "response received") counts.Responses += 1;
-      else if (st === "evaluation" || st === "under evaluation") counts.Evaluation += 1;
-      else if (st === "awarded" || st === "ordered") counts.Awarded += 1;
-      else if (st === "closed") counts.Closed += 1;
-    }
-
-    return [
-      { name: "Draft", count: counts.Draft, color: "#94A3B8" },
-      { name: "Published", count: counts.Published, color: "#1554D1" },
-      { name: "Responses", count: counts.Responses, color: "#2563EB" },
-      { name: "Evaluation", count: counts.Evaluation, color: "#D97706" },
-      { name: "Awarded", count: counts.Awarded, color: "#059669" },
-      { name: "Closed", count: counts.Closed, color: "#475569" },
-    ].filter((s) => s.count > 0);
-  }, [
-    analyticsQuery.data?.recentRfqs,
-    badges.rfqsPendingPublication,
-    badges.supplierResponses,
-    badges.quotesAwaitingEvaluation,
-  ]);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   // 7. Urgent & Overdue Items (All entities)
   const urgentItems: UrgentItem[] = useMemo(() => {
@@ -718,11 +568,7 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
         activity: `Reverse auction ${rb.auction_status || "Event"}`,
         user: rb.owner || "Procurement",
         status: rb.auction_status || "Draft",
-<<<<<<< HEAD
         route: `/sourcing/reverse-bidding/${encodeURIComponent(rb.name || "")}`,
-=======
-        route: `/reverse-bidding/${encodeURIComponent(rb.name || "")}`,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       });
     }
 
@@ -747,10 +593,6 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
     void rfpStatsQuery.refetch();
     void rbStatsQuery.refetch();
     void rbListQuery.refetch();
-<<<<<<< HEAD
-=======
-    void suppliersQuery.refetch();
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     void onboardingStatsQuery.refetch();
     void onboardingListQuery.refetch();
     void poQuery.refetch();
@@ -765,12 +607,7 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
     rfqListQuery.isFetching ||
     mrQuery.isFetching ||
     bcQuery.isFetching ||
-<<<<<<< HEAD
     ecrQuery.isFetching;
-=======
-    ecrQuery.isFetching ||
-    suppliersQuery.isFetching;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   return (
     <div className="flex w-full min-w-0 max-w-full flex-col gap-6 bg-[#F5F7FA] font-[Inter,-apple-system,BlinkMacSystemFont,sans-serif] pb-12">
@@ -798,14 +635,9 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
             title="Refresh dashboard data"
           >
             <RefreshCw
-<<<<<<< HEAD
-              className={`h-3.5 w-3.5 ${isAnyFetching ? "animate-spin text-[#1554D1]" : "text-[#64748B]"
-                }`}
-=======
               className={`h-3.5 w-3.5 ${
                 isAnyFetching ? "animate-spin text-[#1554D1]" : "text-[#64748B]"
               }`}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
             />
             <span>Refresh</span>
           </button>
@@ -816,10 +648,7 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
       <ProcurementOverviewKpis
         counts={overviewCounts}
         loading={kpisQuery.isLoading || mrQuery.isLoading || bcQuery.isLoading}
-<<<<<<< HEAD
         cardLoading={overviewCardLoading}
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       />
 
       {/* 3. REQUIRES MY ATTENTION */}
@@ -833,11 +662,7 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
         quotesAwaitingEvaluation={badges.quotesAwaitingEvaluation}
         supplierOnboardingAwaitingReview={onboardingStatsQuery.data?.pending_review ?? 0}
         reverseBidsRequiringAction={rbStatsQuery.data?.live ?? 0}
-<<<<<<< HEAD
         pendingApprovals={pendingApprovalsCount}
-=======
-        pendingApprovals={badges.quotesAwaitingEvaluation}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       />
 
       {/* 4. 6-STAGE PROCUREMENT PIPELINE */}
@@ -880,11 +705,7 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
         suppliersCount={suppliersCount}
         onboardingStats={onboardingStatsQuery.data}
         onboardings={onboardingListQuery.data || []}
-<<<<<<< HEAD
         loading={kpisQuery.isLoading || onboardingListQuery.isLoading}
-=======
-        loading={suppliersQuery.isLoading || onboardingListQuery.isLoading}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       />
 
       {/* 10. SPEND & FINANCE */}
@@ -897,14 +718,9 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
         monthlySpendData={monthlySpendData}
         spendByCategoryData={spendByCategoryData}
         loading={budgetQuery.isLoading || analyticsQuery.isLoading}
-<<<<<<< HEAD
         categoryLoading={analyticsQuery.isLoading}
         categoryError={analyticsQuery.isError ? (analyticsQuery.error as Error) : null}
         onRetryCategory={() => void analyticsQuery.refetch()}
-      />
-
-      {/* 11. RFQ STATUS PIPELINE ANALYTICS */}
-=======
       />
 
       {/* 11. PURCHASE ORDERS MONITORING (Secondary Read-Only) */}
@@ -914,7 +730,6 @@ export default function ProcurementDashboard({ greetingName = "Procurement Manag
       />
 
       {/* 12. RFQ STATUS PIPELINE ANALYTICS */}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       <section aria-labelledby="rfq-pipeline-heading" className="w-full">
         <div className="mb-2.5 flex items-center justify-between">
           <h2

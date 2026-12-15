@@ -1,30 +1,16 @@
 import { useCallback, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-<<<<<<< HEAD
 import { BriefcaseBusiness, ChevronDown, ChevronRight, FilePlus2, FileText } from "lucide-react";
 import type { NavGroup, NavItem } from "../../utils/routes";
 import { useAuthStore } from "../../store/authStore";
 import { APP_SIDEBAR_TITLE, APP_SIDEBAR_TAGLINE, APP_NAME, COMPANY_NAME } from "../../config/branding";
 import { canAccessPath, getNavGroupsForRole, normalizeAppRole, type AppRole } from "../../config/roles";
-=======
-import { ChevronDown, ChevronRight } from "lucide-react";
-import type { NavItem, NavChild } from "../../utils/routes";
-import { useAuthStore } from "../../store/authStore";
-import { APP_SIDEBAR_TITLE, APP_SIDEBAR_TAGLINE, APP_NAME, COMPANY_NAME } from "../../config/branding";
-import { getNavGroupsForRole, normalizeAppRole } from "../../config/roles";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import { translateNavLabel } from "../../i18n/navLabels";
 import BrandLogo from "../BrandLogo";
 import { isChildNavActive } from "./sidebarNavState";
 import { useProcurementBadges } from "../../hooks/useProcurementBadges";
-<<<<<<< HEAD
-
 // eslint-disable-next-line react-refresh/only-export-components
-=======
-import { procurementSidebarGroups, type SidebarNavItem } from "./procurementSidebarNav";
-
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 export function isItemActive(pathname: string, to: string): boolean {
   if (!to) return false;
   const [toPath] = to.split("?");
@@ -186,20 +172,12 @@ export default function Sidebar({
   const { pathname, search } = useLocation();
   const user = useAuthStore((s) => s.user);
   const role = normalizeAppRole(user?.role);
-<<<<<<< HEAD
   const isEngineeringWorkspace = role === "engineer" || role === "engineering";
   const roleGroups = getNavGroupsForRole(user?.role ?? "procurement");
   const rawNavGroups = isEngineeringWorkspace
     ? engineeringSidebarGroups(roleGroups, role === "engineering")
     : (roleGroups as SidebarNavGroup[]);
   const navGroups = filterNavGroupsByPermissions(rawNavGroups, role);
-=======
-  const isProcurementWorkspace = role === "procurement_team" || role === "procurement";
-  const roleGroups = getNavGroupsForRole(user?.role ?? "procurement");
-  const navGroups = isProcurementWorkspace
-    ? procurementSidebarGroups(roleGroups, role)
-    : roleGroups;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const badges = useProcurementBadges();
   const collapsed = variant === "collapsed";
 
@@ -216,7 +194,6 @@ export default function Sidebar({
 
   return (
     <aside
-<<<<<<< HEAD
       className={`app-sidebar ${widthClass} bg-[#0B1630] border-r border-[#152449]/60 transition-[width] duration-200 ease-in-out select-none ${fixed ? "app-sidebar-fixed" : "h-[100vh] min-h-[100vh]"
         } ${className}`}
     >
@@ -224,33 +201,15 @@ export default function Sidebar({
       <div
         className={`flex h-[52px] flex-shrink-0 items-center border-b border-white/[0.08] px-3.5 ${collapsed ? "justify-center px-2" : "gap-2.5"
           }`}
-=======
-      className={`app-sidebar ${widthClass} bg-[#0B1630] border-r border-[#152449]/60 transition-[width] duration-200 ease-in-out select-none ${
-        fixed ? "app-sidebar-fixed" : "h-[100vh] min-h-[100vh]"
-      } ${className}`}
-    >
-      {/* Brand */}
-      <div
-        className={`flex h-[52px] flex-shrink-0 items-center border-b border-white/[0.08] px-3.5 ${
-          collapsed ? "justify-center px-2" : "gap-2.5"
-        }`}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       >
         <BrandLogo size="sm" markOnly className="h-7 w-7 rounded" />
         {!collapsed && (
           <div className="min-w-0 leading-tight">
             <div className="truncate text-[13px] font-bold tracking-wide text-white">
-<<<<<<< HEAD
               {role === "admin" ? "BidSphere" : APP_SIDEBAR_TITLE}
             </div>
             <div className="truncate text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#5D8EFA]">
               {role === "admin" ? "Admin Portal" : APP_SIDEBAR_TAGLINE}
-=======
-              {APP_SIDEBAR_TITLE}
-            </div>
-            <div className="truncate text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#5D8EFA]">
-              {APP_SIDEBAR_TAGLINE}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
             </div>
           </div>
         )}
@@ -287,11 +246,7 @@ export default function Sidebar({
         <div className="flex-shrink-0 border-t border-white/[0.08] px-2 py-1.5">
           {supportGroups.map((group, gIdx) => (
             <div key={group.label || `support-${gIdx}`}>
-<<<<<<< HEAD
               {isEngineeringWorkspace && !collapsed ? (
-=======
-              {group.label && !collapsed ? (
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                 <p className="px-2.5 pt-2 pb-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#64748B]">
                   {translateNavLabel(t, group.label)}
                 </p>
@@ -315,14 +270,8 @@ export default function Sidebar({
       ) : null}
 
       <div
-<<<<<<< HEAD
         className={`app-sidebar-footer border-t border-white/[0.08] py-2 px-3 text-[10px] text-slate-400 ${collapsed ? "px-1 text-center" : ""
           }`}
-=======
-        className={`app-sidebar-footer border-t border-white/[0.08] py-2 px-3 text-[10px] text-slate-400 ${
-          collapsed ? "px-1 text-center" : ""
-        }`}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         title={collapsed ? `${COMPANY_NAME} · ${APP_NAME}` : undefined}
       >
         {collapsed ? (
@@ -433,7 +382,6 @@ function SidebarItem({
             : "bg-[#DC2626]";
 
   const linkClass = (isActive: boolean) =>
-<<<<<<< HEAD
     `group relative flex h-[36px] items-center rounded-lg text-[13px] font-medium transition-colors duration-150 ${collapsed ? "justify-center px-2" : "gap-2.5 px-2.5"
     } ${isActive
       ? "bg-[#1554D1] text-white font-semibold shadow-sm"
@@ -442,19 +390,6 @@ function SidebarItem({
 
   const iconClass = (isActive: boolean) =>
     `h-[17px] w-[17px] flex-shrink-0 transition-colors ${isActive ? "text-white" : "text-[#94A3B8] group-hover:text-white"
-=======
-    `group relative flex h-[36px] items-center rounded-lg text-[13px] font-medium transition-colors duration-150 ${
-      collapsed ? "justify-center px-2" : "gap-2.5 px-2.5"
-    } ${
-      isActive
-        ? "bg-[#1554D1] text-white font-semibold shadow-sm"
-        : "text-[#94A3B8] hover:bg-[#152449] hover:text-white"
-    }`;
-
-  const iconClass = (isActive: boolean) =>
-    `h-[17px] w-[17px] flex-shrink-0 transition-colors ${
-      isActive ? "text-white" : "text-[#94A3B8] group-hover:text-white"
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     }`;
 
   if (!hasChildren) {
@@ -523,11 +458,7 @@ function SidebarItem({
           {item.children ? (
             <div className="mt-0.5 mr-1 ml-4 border-l border-white/[0.12] pl-2">
               <div className="space-y-0.5 py-0.5">
-<<<<<<< HEAD
                 {item.children.map((child) => {
-=======
-                {item.children.map((child: NavChild) => {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                   const childActive = isChildNavActive(
                     pathname,
                     search,
@@ -559,34 +490,18 @@ function SidebarItem({
                       <Link
                         to={child.to}
                         onClick={onNavigate}
-<<<<<<< HEAD
                         className={`flex h-[30px] items-center px-2 text-[12px] font-medium transition-[background-color] duration-150 ease-in-out ${childActive
                           ? "rounded-md bg-[#1554D1] text-white font-semibold"
                           : "rounded-md text-[#94A3B8] hover:bg-[#152449] hover:text-white"
                           }`}
-=======
-                        className={`flex h-[30px] items-center px-2 text-[12px] font-medium transition-[background-color] duration-150 ease-in-out ${
-                          childActive
-                            ? "rounded-md bg-[#1554D1] text-white font-semibold"
-                            : "rounded-md text-[#94A3B8] hover:bg-[#152449] hover:text-white"
-                        }`}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                       >
                         <span className="truncate flex-1">{translateNavLabel(t, child.label)}</span>
                         {childBadgeCount != null && childBadgeCount > 0 && (
                           <span
-<<<<<<< HEAD
                             className={`ml-1.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded text-[10px] font-bold shadow-xs ${childActive
                               ? "bg-white text-[#1554D1]"
                               : "bg-[#2563EB] text-white"
                               }`}
-=======
-                            className={`ml-1.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded text-[10px] font-bold shadow-xs ${
-                              childActive
-                                ? "bg-white text-[#1554D1]"
-                                : "bg-[#2563EB] text-white"
-                            }`}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                           >
                             {childBadgeCount > 99 ? "99+" : childBadgeCount}
                           </span>

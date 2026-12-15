@@ -1,15 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { canAccessClmPath, CLM_INTERNAL_ROLES } from "./clmRoles";
-<<<<<<< HEAD
 import { isChildNavActive } from "../components/layout/sidebarNavState";
 import { canAccessPath, canManageRFQs, getNavGroupsForRole, normalizeAppRole, type AppRole } from "./roles";
 
 const creators = ["admin", "procurement", "procurement_team", "legal"];
-=======
-import { canAccessPath, canManageRFQs, getNavGroupsForRole, normalizeAppRole, type AppRole } from "./roles";
-
-const creators = ["admin", "procurement", "procurement_team"];
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 const settingsRoles = ["admin", "procurement", "legal"];
 describe("CLM role and route integration", () => {
   it.each(["procurement_team", "Procurement Team"])("allows %s to open awarded RFQs for CLM without RFQ authoring permissions", role => {
@@ -24,11 +18,7 @@ describe("CLM role and route integration", () => {
     }
   });
   it.each(CLM_INTERNAL_ROLES)("limits %s contract/request creation and request access to coordinators", role => {
-<<<<<<< HEAD
     for (const path of ["/contracts/new", "/contract-requests", "/contract-requests/new", "/contract-requests/CR-2026-00001", "/contracts/requests"]) {
-=======
-    for (const path of ["/contracts/new", "/contract-requests", "/contract-requests/new", "/contract-requests/CR-2026-00001"]) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       expect(canAccessClmPath(role, path), path).toBe(creators.includes(role));
       expect(canAccessPath(role, path), path).toBe(creators.includes(role));
     }
@@ -56,7 +46,6 @@ describe("CLM role and route integration", () => {
   });
   it.each(CLM_INTERNAL_ROLES)("preserves %s sidebar entries while excluding CLM from the Engineer UI", role => {
     const groups = getNavGroupsForRole(role);
-<<<<<<< HEAD
     if (role === "admin") {
       expect(groups[0].items[0]).toMatchObject({ label: "Dashboard", to: "/admin/dashboard" });
       expect(groups.flatMap(group => group.items).some(item => item.to === "/contracts")).toBe(true);
@@ -66,6 +55,7 @@ describe("CLM role and route integration", () => {
     const clm = groups.flatMap(group => group.items).filter(item => ["Contracts", "Contract Lifecycle"].includes(item.label));
     if (role === "engineer" || role === "engineering") {
       expect(clm).toHaveLength(0);
+      expect(JSON.stringify(groups)).not.toMatch(/contracts|contract lifecycle|clm/i);
       return;
     }
     expect(clm).toHaveLength(1); expect(clm[0].to).toBe("/contracts");
@@ -113,18 +103,6 @@ describe("CLM role and route integration", () => {
     // Warehouse Manager does not see Contracts in sidebar
     const warehouseItems = getNavGroupsForRole("warehouse").flatMap((g) => g.items);
     expect(warehouseItems.some((i) => i.label === "Contracts" || i.to.startsWith("/contracts"))).toBe(false);
-=======
-    expect(groups[0].items[0]).toMatchObject({ label: "Dashboard", to: "/dashboard" });
-    const clm = groups.flatMap(group => group.items).filter(item => item.label === "Contract Lifecycle");
-    if (role === "engineer" || role === "engineering") {
-      expect(clm).toHaveLength(0);
-      expect(JSON.stringify(groups)).not.toMatch(/contracts|contract lifecycle|clm/i);
-      return;
-    }
-    expect(clm).toHaveLength(1); expect(clm[0].to).toBe("/contracts");
-    expect(clm[0].children).toEqual(expect.arrayContaining([{ label: "Contracts", to: "/contracts" }]));
-    expect(clm[0].children?.some(child => child.to === "/contract-requests")).toBe(creators.includes(role));
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   });
   it("preserves existing procurement, ECR, Legal, Finance and onboarding route boundaries", () => {
     const routes: Array<[AppRole, string, boolean]> = [

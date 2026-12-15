@@ -71,7 +71,6 @@ describe("server-owned client role resolution", () => {
       .resolves.toMatchObject({ role: "legal", full_name: "Contract Reviewer" });
   });
 
-<<<<<<< HEAD
   it("authenticates admin@netlink.com as admin and formats profile as Admin", async () => {
     mocks.post.mockResolvedValue(loginResponse({
       message: "Logged In",
@@ -99,8 +98,6 @@ describe("server-owned client role resolution", () => {
     })).toMatchObject({ role: "admin", full_name: "Admin" });
   });
 
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   it.each([
     ["procurement.team@netlink.com", "procurement_team"],
     ["procurement.manager@netlink.com", "procurement"],

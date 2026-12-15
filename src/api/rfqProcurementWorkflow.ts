@@ -111,8 +111,6 @@ export interface RfqProcurementWorkflowInput {
   legalStatus?: "Pending" | "Approved" | "Rejected" | "" | null;
   /** Persisted signature/artifact proof from the same Legal Document Review. */
   legalSigned?: boolean;
-<<<<<<< HEAD
-=======
   /**
    * ERPNext `workflow_state` from the Legal Document Review record.
    * The backend writes "Finance Review" after e-signature completion,
@@ -120,7 +118,6 @@ export interface RfqProcurementWorkflowInput {
    * "Ready" display so it aligns with `isRfqReadyForPurchaseOrder`.
    */
   legalWorkflowState?: string | null;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   financeStatus?: "Pending" | "Approved" | "Rejected" | "" | null;
   legalApprovedBy?: string | null;
   legalApprovedOn?: string | null;
@@ -138,8 +135,7 @@ export interface RfqProcurementWorkflowInput {
     continuation_ready: boolean;
     blocks_procurement: boolean;
     request?: { name: string; status: string; assigned_role?: string; current_stage?: string } | null;
-<<<<<<< HEAD
-    contract?: { name: string; status: string } | null;
+    contract?: { name: string; status: string; phase?: string; stage?: string } | null;
   } | null;
   /** Budget validation details */
   budgetStatus?: "Validated" | "Insufficient" | "Pending";
@@ -150,10 +146,6 @@ export interface RfqProcurementWorkflowInput {
   budgetShortfall?: number | null;
   /** Whether user / workflow has authorization/ready state to create PO */
   canCreatePO?: boolean;
-=======
-    contract?: { name: string; status: string; phase?: string; stage?: string } | null;
-  } | null;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 }
 
 export interface RfqProcurementWorkflow {
@@ -248,10 +240,7 @@ export function deriveRfqProcurementWorkflow(
   const hasAnalysis = Boolean(input.hasAnalysis);
   const legalRaw = String(input.legalStatus ?? "").trim();
   const financeRaw = String(input.financeStatus ?? "").trim();
-<<<<<<< HEAD
-=======
   const legalWorkflowStateRaw = String(input.legalWorkflowState ?? "").trim();
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   const hasContractGate = input.contract !== undefined;
   // A server-verified pre-existing PO does not acquire a new decision retroactively.
   const historicalOrder = input.poExists && input.contract?.decision === "Pending" && input.contract.continuation_ready && !input.contract.blocks_procurement;
@@ -286,11 +275,6 @@ export function deriveRfqProcurementWorkflow(
       "ai_analysis",
       "supplier_selected",
       "contract_decision",
-<<<<<<< HEAD
-=======
-      "legal_review",
-      "finance_review",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       "purchase_order",
       "completed",
     ];
@@ -304,11 +288,6 @@ export function deriveRfqProcurementWorkflow(
       "ai_analysis",
       "supplier_selected",
       "contract_decision",
-<<<<<<< HEAD
-=======
-      "legal_review",
-      "finance_review",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       "purchase_order",
       "completed",
     ];
@@ -320,23 +299,7 @@ export function deriveRfqProcurementWorkflow(
   const procurementReviewDone = contractCreatedDone;
 
   const isContractYes = hasContractGate && input.contract?.decision === "Yes";
-<<<<<<< HEAD
   const legalPrereqDone = !hasContractGate || historicalOrder ? hasSelectedSupplier : isContractYes ? contractCreatedDone : false;
-
-  // Legal/Finance are only relevant when contract is created or in historical/base flow
-  const legalApproved = legalPrereqDone && legalRaw === "Approved" && input.legalSigned === true;
-  const legalRejected = legalPrereqDone && legalRaw === "Rejected";
-  const financeApproved = legalApproved && financeRaw === "Approved";
-  const financeRejected = legalApproved && financeRaw === "Rejected";
-=======
-  const isContractNo = hasContractGate && input.contract?.decision === "No";
-  const legalPrereqDone = (!hasContractGate || historicalOrder)
-    ? hasSelectedSupplier
-    : isContractYes
-      ? contractCreatedDone
-      : isContractNo
-        ? contractDecisionDone
-        : false;
 
   const contractPhase = (input.contract?.contract?.phase || "").trim();
   const contractStatus = (input.contract?.status || input.contract?.contract?.status || "").trim();
@@ -405,7 +368,6 @@ export function deriveRfqProcurementWorkflow(
     : legalWorkflowStateProvided
       ? financeApproved && legalWorkflowCompleted
       : financeApproved;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const isDraft =
     (input.documentStatus ?? "").toLowerCase() === "draft" ||
@@ -420,15 +382,11 @@ export function deriveRfqProcurementWorkflow(
   const aiDoneRaw = hasAnalysis || hasSelectedSupplier;
   const selectionDone = hasSelectedSupplier;
 
-<<<<<<< HEAD
   const poDone = input.contract?.decision === "No"
     ? Boolean(input.poExists) && contractDecisionDone
     : isContractYes
-      ? Boolean(input.poExists) && financeApproved && contractReady
-      : Boolean(input.poExists) && (historicalOrder || financeApproved);
-=======
-  const poDone = Boolean(input.poExists) && (historicalOrder || (financeVerifiedForPO && contractReady));
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
+      ? Boolean(input.poExists) && financeVerifiedForPO && contractReady
+      : Boolean(input.poExists) && (historicalOrder || financeVerifiedForPO);
   const completedDone = poDone;
 
   const rawDone: Record<RfqWorkflowStageId, boolean> = {
@@ -564,19 +522,13 @@ export function deriveRfqProcurementWorkflow(
       ? "Recommended"
       : "Pending";
 
-<<<<<<< HEAD
   const canCreatePO = input.contract?.decision === "No"
     ? hasSelectedSupplier && contractDecisionDone && !input.poExists
     : isContractYes
-      ? hasSelectedSupplier && contractCreatedDone && legalApproved && financeApproved && contractReady && !input.poExists
+      ? hasSelectedSupplier && contractCreatedDone && legalApproved && financeVerifiedForPO && contractReady && !input.poExists
       : historicalOrder
         ? hasSelectedSupplier && !input.poExists
-        : hasSelectedSupplier && legalApproved && financeApproved && !input.poExists;
-=======
-  const canCreatePO = historicalOrder
-    ? hasSelectedSupplier && !input.poExists
-    : hasSelectedSupplier && legalApproved && financeVerifiedForPO && contractReady && !input.poExists;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
+        : hasSelectedSupplier && legalApproved && financeVerifiedForPO && !input.poExists;
 
   const purchaseOrderStatus: PurchaseOrderStatus = poDone
     ? "Created"
@@ -600,27 +552,19 @@ export function deriveRfqProcurementWorkflow(
         ? "view_and_rerun"
         : "perform";
 
-<<<<<<< HEAD
   const currentStageLabel =
     isDraft && currentStageId === "rfq_created"
       ? "RFQ Draft"
       : STAGE_LABELS[currentStageId] || currentStageId;
   const isClmPhase =
-=======
-  const currentStageLabel = STAGE_LABELS[currentStageId] || currentStageId;
-  const isClmPhase =
     isContractYes ||
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     currentStageId === "contract_decision" ||
     currentStageId === "clm_request" ||
     currentStageId === "procurement_review" ||
     currentStageId === "contract_created" ||
     currentStageId === "clm";
-<<<<<<< HEAD
 
   const { businessStages, actionGuidance } = deriveRfqBusinessStepperStages(input);
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   return {
     stages,
@@ -642,11 +586,7 @@ export function deriveRfqProcurementWorkflow(
         ? "Rejected"
         : legalApproved
           ? "Approved"
-<<<<<<< HEAD
-          : isContractYes && !contractCreatedDone
-=======
           : !legalPrereqDone
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
             ? "Locked"
             : legalRaw || "Pending",
     financeStatus: !legalApproved
@@ -726,14 +666,10 @@ function stageMeta(
     case "legal_review":
       if (ctx.isRejected) return "Rejected";
       if (ctx.legalApproved) return "Approved";
-<<<<<<< HEAD
-      if (input.contract?.decision === "Yes" && !input.contract?.contract?.name) return "Locked";
-=======
       if (!ctx.legalPrereqDone) return "Locked";
       if (input.contract?.contract?.phase === "signature" || input.contract?.status === "Pending Signatures") {
         return "Pending Signature";
       }
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       return ctx.hasSelectedSupplier ? "Pending" : "Locked";
     case "finance_review":
       if (ctx.isRejected) return "Rejected";
@@ -741,11 +677,7 @@ function stageMeta(
       return ctx.legalApproved ? "Pending" : "Locked";
     case "purchase_order":
       if (input.poExists) return input.poName || "Created";
-<<<<<<< HEAD
-      if (input.contract?.decision === "No" ? ctx.done : ctx.financeApproved && (input.contract === undefined || input.contract?.continuation_ready && !input.contract.blocks_procurement)) return "Ready to create";
-=======
-      if (ctx.financeApproved && (input.contract === undefined || (input.contract?.continuation_ready && !input.contract.blocks_procurement))) return "Ready to create";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
+      if (input.contract?.decision === "No" ? ctx.done : ctx.financeApproved && (input.contract === undefined || (input.contract?.continuation_ready && !input.contract.blocks_procurement))) return "Ready to create";
       return "Locked";
     case "completed":
       return ctx.done ? "Workflow complete" : "Pending";

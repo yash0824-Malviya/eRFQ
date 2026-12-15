@@ -173,16 +173,14 @@ const SupplierLockedPage = lazy(
 );
 
 const NewRFQPage = lazy(() => import("./pages/sourcing/NewRFQPage"));
-<<<<<<< HEAD
 const NewRfqQuoteRoundPage = lazy(
   () => import("./pages/sourcing/NewRfqQuoteRoundPage")
 );
 const RfqQuoteRoundDetailPage = lazy(
   () => import("./pages/sourcing/RfqQuoteRoundDetailPage")
-=======
+);
 const SupplierQuotationsListPage = lazy(
   () => import("./pages/sourcing/SupplierQuotationsListPage")
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 );
 const RFQDetailPage = lazy(() => import("./pages/sourcing/RFQDetailPage"));
 const RFQTemplatesPage = lazy(() => import("./pages/sourcing/RFQTemplatesPage"));
@@ -222,13 +220,10 @@ const ContractsPage = lazy(() => import("./pages/contracts/ContractsPage"));
 const ContractCreatePage = lazy(() => import("./pages/contracts/ContractCreatePage"));
 const ContractDetailPage = lazy(() => import("./pages/contracts/ContractDetailPage"));
 const ContractSettingsPage = lazy(() => import("./pages/contracts/ContractSettingsPage"));
-<<<<<<< HEAD
 const SourcingDocumentsPage = lazy(() => import("./pages/contracts/SourcingDocumentsPage"));
 const AiContractAssistantPage = lazy(() => import("./pages/contracts/AiContractAssistantPage"));
 const ContractRulesPage = lazy(() => import("./pages/contracts/ContractRulesPage"));
 const ContractAuditPage = lazy(() => import("./pages/contracts/ContractAuditPage"));
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 const LegalExpiringContractsPage = lazy(
   () => import("./pages/legal/LegalExpiringContractsPage"),
 );
@@ -562,7 +557,6 @@ function RootLandingRoute() {
 function App() {
   return (
     <ErrorBoundary>
-<<<<<<< HEAD
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <AuthBootstrap />
@@ -587,56 +581,6 @@ function App() {
                 boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.2)",
               },
             }}
-=======
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <AuthBootstrap />
-        <RFQSchemaBootstrap />
-        <VoucherStoreSync />
-        <SlaEngine />
-        <Toaster
-          position="top-right"
-          containerStyle={{
-            top: 24,
-            right: 24,
-            zIndex: 99999,
-          }}
-          toastOptions={{
-            duration: 5000,
-            style: {
-              background: "#1e293b",
-              color: "#f8fafc",
-              fontSize: "13px",
-              fontWeight: 500,
-              borderRadius: "10px",
-              boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.2)",
-            },
-          }}
-        />
-        <Suspense fallback={<RouteFallback />}>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route
-            path="/warehouse/login"
-            element={<LoginPage portal="warehouse" />}
-          />
-          <Route
-            path="/procurement/login"
-            element={<LoginPage portal="procurement" />}
-          />
-          <Route
-            path="/department/login"
-            element={<LoginPage portal="department" />}
-          />
-          <Route path="/verify-otp" element={<OtpVerificationPage />} />
-          <Route
-            path="/verify/material-issue"
-            element={<MaterialIssueReceiptVerifyPage />}
-          />
-          <Route
-            path="/verify/material-issue-receipt/:token"
-            element={<MaterialIssueReceiptVerifyPage />}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           />
           <Suspense fallback={<RouteFallback />}>
             <Routes>
@@ -669,43 +613,7 @@ function App() {
             redirects to warehouse/procurement homes) and requires a supplier
             session for operational pages.
           */}
-<<<<<<< HEAD
               <Route path="/supplier/login" element={<SupplierLoginPage />} />
-=======
-          <Route path="/supplier/login" element={<SupplierLoginPage />} />
-          <Route
-            path="/supplier/forgot-password"
-            element={<SupplierForgotPasswordPage />}
-          />
-          <Route
-            path="/onboarding/:token"
-            element={<SupplierOnboardingPublicPage />}
-          />
-          <Route element={<SupplierPortalGuard />}>
-            {/* One shared shell — sidebar + header persist across supplier pages */}
-            <Route element={<SupplierPortalLayout />}>
-              <Route path="/supplier/change-password" element={<SupplierChangePasswordPage />} />
-              <Route path="/supplier/security" element={<SupplierSecurityPage />} />
-              <Route path="/supplier/profile" element={<SupplierPortalProfilePage />} />
-              <Route path="/supplier/locked" element={<SupplierLockedPage />} />
-              <Route path="/supplier/dashboard" element={<SupplierDashboard />} />
-              <Route path="/supplier/live-auctions" element={<Navigate to="/supplier/auctions" replace />} />
-              <Route path="/supplier/orders" element={<Navigate to="/supplier/purchase-orders" replace />} />
-              <Route path="/supplier/finance" element={<Navigate to="/supplier/vouchers" replace />} />
-              <Route path="/supplier/rfqs" element={<SupplierRFQsPage />} />
-              <Route path="/supplier/rfis" element={<SupplierRFIsPage />} />
-              <Route path="/supplier/rfis/:id" element={<SupplierRFIDetailPage />} />
-              <Route path="/supplier/rfps" element={<SupplierRFPsPage />} />
-              <Route path="/supplier/rfps/:id" element={<SupplierRFPDetailPage />} />
-              <Route path="/supplier/quotations" element={<SupplierQuotationsPage />} />
-              <Route path="/supplier/quotations/:id" element={<SupplierQuotationDetailPage />} />
-              <Route path="/supplier/quotation/:sqName/legal-docs" element={<SupplierLegalUploadPage />} />
-              <Route path="/supplier/purchase-orders" element={<SupplierPOListPage />} />
-              <Route path="/supplier/delivery-schedule" element={<SupplierDeliverySchedulePage />} />
-              <Route path="/supplier/grn" element={<SupplierGRNListPage />} />
-              <Route path="/supplier/grn/:id" element={<SupplierGRNDetailPage />} />
-              <Route path="/supplier/invoices" element={<SupplierInvoiceListPage />} />
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
               <Route
                 path="/supplier/forgot-password"
                 element={<SupplierForgotPasswordPage />}
@@ -714,7 +622,6 @@ function App() {
                 path="/onboarding/:token"
                 element={<SupplierOnboardingPublicPage />}
               />
-<<<<<<< HEAD
               <Route element={<SupplierPortalGuard />}>
                 {/* One shared shell — sidebar + header persist across supplier pages */}
                 <Route element={<SupplierPortalLayout />}>
@@ -771,36 +678,12 @@ function App() {
                   />
                 </Route>
               </Route>
-=======
-              <Route path="/supplier/vouchers" element={<SupplierVoucherListPage />} />
-              <Route
-                path="/supplier/vouchers/:id"
-                element={<SupplierVoucherDetailPage />}
-              />
-              <Route path="/supplier/help-desk" element={<SupplierHelpDeskPage />} />
-              <Route
-                path="/supplier/contact-support"
-                element={<SupplierContactSupportPage />}
-              />
-              <Route path="/supplier/rfq/:rfqName" element={<SupplierRFQPage />} />
-              <Route path="/supplier/po/:poName" element={<SupplierPOPage />} />
-              <Route path="/supplier/auctions" element={<SupplierAuctionsListPage />} />
-              <Route path="/supplier/contracts" element={<ContractsPage supplier />} />
-              <Route path="/supplier/contracts/:name" element={<ContractDetailPage supplier />} />
-              <Route
-                path="/supplier/auctions/:auctionName"
-                element={<SupplierAuctionPage />}
-              />
-            </Route>
-          </Route>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
               <Route element={<ProtectedRoute />}>
                 <Route element={<MainLayout />}>
                   <Route index element={<RootLandingRoute />} />
                   <Route path="/dashboard" element={<DashboardPage />} />
 
-<<<<<<< HEAD
                   {/* Enterprise Business Intake Module */}
                   <Route
                     path="/intake/pending-business-cases"
@@ -852,65 +735,6 @@ function App() {
                   <Route path="/crm/campaigns" element={<CrmCampaignsPage />} />
                   <Route path="/crm/reports" element={<CrmReportsPage />} />
                   <Route path="/crm/setup" element={<CrmSetupPage />} />
-=======
-            {/* Enterprise Business Intake Module */}
-            <Route
-              path="/intake/pending-business-cases"
-              element={<PendingBusinessCasesDashboardPage />}
-            />
-            <Route
-              path="/intake/business-needs"
-              element={<Navigate to="/intake/business-cases" replace />}
-            />
-            <Route
-              path="/intake/business-needs/new"
-              element={<Navigate to="/intake/business-cases/new" replace />}
-            />
-            <Route
-              path="/intake/business-needs/:id/edit"
-              element={<Navigate to="/intake/business-cases" replace />}
-            />
-            <Route
-              path="/intake/business-needs/:id"
-              element={<Navigate to="/intake/business-cases" replace />}
-            />
-            <Route
-              path="/intake/business-cases"
-              element={<BusinessCasesListPage />}
-            />
-            <Route
-              path="/intake/business-cases/new"
-              element={<BusinessCaseCreatePage />}
-            />
-            <Route
-              path="/intake/business-cases/:id/edit"
-              element={<BusinessCaseCreatePage />}
-            />
-            <Route
-              path="/intake/business-cases/:id"
-              element={<BusinessCaseDetailPage />}
-            />
-            <Route
-              path="/intake/dashboard"
-              element={<BusinessIntakeDashboardPage />}
-            />
-
-            {/* Engineering Changes (ECR) Module */}
-            <Route path="/ecr" element={<ECRListPage />} />
-            <Route path="/ecr/new" element={<NewECRPage />} />
-            <Route path="/ecr/:name" element={<ECRDetailPage />} />
-            <Route path="/ecr/:name/business-case" element={<ECRBusinessCasePage />} />
-            <Route path="/ecr/:name/review" element={<ECRDetailPage />} />
-            <Route path="/ecr/:name/edit" element={<NewECRPage />} />
-            <Route
-              path="/ecr/purchase-requisitions"
-              element={<PurchaseRequisitionListPage />}
-            />
-            <Route
-              path="/ecr/purchase-requisitions/:name"
-              element={<PurchaseRequisitionDetailPage />}
-            />
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
                   {/* Engineering Changes (ECR) Module */}
                   <Route path="/ecr" element={<ECRListPage />} />
@@ -1094,43 +918,9 @@ function App() {
                   <Route path="/p2p/grn/new" element={<NewGRNPage />} />
                   <Route path="/p2p/grn/:id" element={<GRNDetailPage />} />
 
-<<<<<<< HEAD
                   <Route path="/p2p/vouchers" element={<VouchersPage />} />
                   <Route path="/p2p/vouchers/new" element={<CreateVoucherPage />} />
                   <Route path="/p2p/vouchers/:id" element={<VoucherDetailPage />} />
-=======
-            <Route path="/p2p/invoices" element={<InvoiceListPage />} />
-            <Route
-              path="/p2p/invoices/:id"
-              element={<InvoiceDetailRoutePage />}
-            />
-            <Route path="/p2p/total-spend" element={<TotalSpendDetailsPage />} />
-            <Route path="/reports" element={<Navigate to="/reports/operations" replace />} />
-            <Route
-              path="/reports/operations"
-              element={<OperationalReportsPage />}
-            />
-            <Route
-              path="/reports/operations/purchase-orders"
-              element={<PurchaseOrderReportPage />}
-            />
-            <Route
-              path="/reports/operations/po-status"
-              element={<PoStatusReportPage />}
-            />
-            <Route
-              path="/reports/operations/deliveries"
-              element={<DeliveryReportPage />}
-            />
-            <Route
-              path="/reports/operations/grn"
-              element={<GrnReportPage />}
-            />
-            <Route
-              path="/reports/operations/supplier-performance"
-              element={<SupplierPerformanceReportPage />}
-            />
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
                   <Route path="/p2p/invoices" element={<InvoiceListPage />} />
                   <Route
@@ -1164,7 +954,6 @@ function App() {
                     element={<SupplierPerformanceReportPage />}
                   />
 
-<<<<<<< HEAD
                   <Route path="/p2p/payments" element={<PaymentsPage />} />
                   <Route path="/p2p/payments/new" element={<NewPaymentPage />} />
                   <Route path="/p2p/payments/:id" element={<PaymentDetailPage />} />
@@ -1197,6 +986,7 @@ function App() {
                   />
                   <Route path="/sourcing/rfq" element={<RFQListPage />} />
                   <Route path="/sourcing/rfqs" element={<RFQListPage />} />
+                  <Route path="/sourcing/quotations" element={<SupplierQuotationsListPage />} />
                   <Route path="/sourcing/rfq/new" element={<NewRFQPage />} />
                   <Route
                     path="/sourcing/rfq/:rfqId/rounds/new"
@@ -1332,121 +1122,6 @@ function App() {
                   <Route path="/contract-requests/new" element={<ContractCreatePage doctype="Contract Request" />} />
                   <Route path="/contract-requests/:name" element={<ContractDetailPage doctype="Contract Request" />} />
                   <Route path="/assets" element={<Navigate to="/dashboard" replace />} />
-=======
-            {/* Suppliers */}
-            <Route path="/suppliers" element={<SuppliersPage />} />
-            <Route path="/suppliers/new" element={<NewSupplierPage />} />
-            <Route
-              path="/suppliers/onboarding"
-              element={<SupplierOnboardingListPage />}
-            />
-            <Route
-              path="/suppliers/onboarding/new"
-              element={<SupplierOnboardingCreatePage />}
-            />
-            <Route
-              path="/suppliers/onboarding/:id"
-              element={<SupplierOnboardingDetailPage />}
-            />
-            <Route path="/suppliers/:name" element={<SupplierDetailPage />} />
-
-            {/* Sourcing — Smart RFQ */}
-            <Route
-              path="/sourcing"
-              element={<Navigate to="/sourcing/rfq" replace />}
-            />
-            <Route path="/sourcing/rfq" element={<RFQListPage />} />
-            <Route path="/sourcing/rfqs" element={<RFQListPage />} />
-            <Route path="/sourcing/quotations" element={<SupplierQuotationsListPage />} />
-            <Route path="/sourcing/rfq/new" element={<NewRFQPage />} />
-            <Route path="/sourcing/rfq/:id" element={<RFQDetailPage />} />
-            <Route path="/sourcing/rfi" element={<RFIListPage />} />
-            <Route path="/sourcing/rfi/new" element={<NewRFIPage />} />
-            <Route
-              path="/sourcing/rfi/:id/responses/:responseId"
-              element={<RFIResponseDetailPage />}
-            />
-            <Route path="/sourcing/rfi/:id" element={<RFIDetailPage />} />
-            <Route path="/sourcing/rfp" element={<RFPListPage />} />
-            <Route path="/sourcing/rfp/new" element={<NewRFPPage />} />
-            <Route
-              path="/sourcing/rfp/:id/responses/:responseId"
-              element={<RFPResponseDetailPage />}
-            />
-            <Route path="/sourcing/rfp/:id" element={<RFPDetailPage />} />
-            <Route path="/upload-bom" element={<Navigate to="/department/upload-bom" replace />} />
-            <Route
-              path="/sourcing/upload-bom"
-              element={<Navigate to="/department/upload-bom" replace />}
-            />
-            <Route
-              path="/sourcing/reverse-bidding"
-              element={<ReverseBiddingListPage />}
-            />
-            <Route
-              path="/sourcing/reverse-bidding/:id"
-              element={<ReverseBiddingDetailPage />}
-            />
-            <Route path="/sourcing/rfq-templates" element={<RFQTemplatesPage />} />
-            {/* Legacy RFQ-custom-field-backed Legal Reviews page — superseded by
-                /legal/reviews, which reads/writes the ERPNext Legal Document
-                Review DocType (the single source of truth). Redirect so no
-                page ever displays stale Legal/Finance status again. */}
-            <Route
-              path="/sourcing/legal-reviews"
-              element={<Navigate to="/legal/reviews" replace />}
-            />
-            <Route path="/legal/reviews/:rfqId" element={<LegalReviewDetailPage />} />
-            <Route path="/legal/reviews" element={<LegalReviewsListPage />} />
-            <Route path="/legal/review/:sqName" element={<LegalReviewDetailPage />} />
-            <Route
-              path="/legal/supplier-documents"
-              element={<LegalSupplierDocumentsPage />}
-            />
-            <Route path="/legal/documents" element={<LegalDocumentsPage />} />
-            <Route
-              path="/legal/contracts/review"
-              element={<LegalContractReviewPage />}
-            />
-            <Route
-              path="/legal/contracts/expiring"
-              element={<LegalExpiringContractsPage />}
-            />
-            <Route
-              path="/legal/contracts"
-              element={<LegalContractRegisterPage />}
-            />
-            <Route
-              path="/legal/esignatures/pending"
-              element={<LegalEsignaturesPage mode="pending" />}
-            />
-            <Route
-              path="/legal/esignatures/completed"
-              element={<LegalEsignaturesPage mode="completed" />}
-            />
-
-            {/* Budget — finance & admin */}
-            <Route path="/budget" element={<BudgetDashboardPage />} />
-            <Route path="/budget/create" element={<BudgetCreatePage />} />
-            <Route path="/budget/my-budgets" element={<MyBudgetsPage />} />
-            <Route path="/budget/requests" element={<BudgetRequestsPage />} />
-            <Route path="/budget/detail/:budgetId" element={<BudgetDetailPage />} />
-            <Route path="/budget/plans" element={<BudgetPlansPage />} />
-            <Route path="/budget/monitoring" element={<BudgetMonitoringPage />} />
-            <Route path="/budget/approvals" element={<BudgetApprovalsPage />} />
-            <Route path="/budget/history" element={<BudgetHistoryPage />} />
-            <Route path="/budget/pending-reviews" element={<FinanceReviewsPage />} />
-            <Route path="/finance/reviews/:rfqId" element={<FinanceReviewDetailPage />} />
-            <Route path="/contracts" element={<ContractsPage />} />
-            <Route path="/contracts/new" element={<ContractCreatePage doctype="Contract" />} />
-            <Route path="/contracts/settings" element={<ContractSettingsPage />} />
-            <Route path="/contracts/records/:recordType/:name" element={<ContractDetailPage />} />
-            <Route path="/contracts/:name" element={<ContractDetailPage doctype="Contract" />} />
-            <Route path="/contract-requests" element={<ContractsPage doctype="Contract Request" />} />
-            <Route path="/contract-requests/new" element={<ContractCreatePage doctype="Contract Request" />} />
-            <Route path="/contract-requests/:name" element={<ContractDetailPage doctype="Contract Request" />} />
-            <Route path="/assets" element={<Navigate to="/dashboard" replace />} />
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
                   {/* Warehouse */}
                   <Route

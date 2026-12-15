@@ -645,9 +645,6 @@ describe("CLM signing, operation and closure", () => {
     expect(canReadClm(supplier, "Contract", contract)).toBe(false);
     expect(toClmAggregate(manager, "Contract", contract).warnings).toHaveLength(1);
   });
-<<<<<<< HEAD
-=======
-
   describe("Contract activation effective period validation (Step 5)", () => {
     // Contract fixture: CON-2026-00004 effective period: 2026-10-15 to 2027-10-14
     async function setupExecuted(m: ReturnType<typeof memory>, overrides: Partial<ClmRecord> = {}) {
@@ -773,7 +770,7 @@ describe("CLM signing, operation and closure", () => {
       // Unauthorized roles
       await expect(m.act("activate", supplier)).rejects.toMatchObject({ status: 403 });
       await expect(m.act("activate", finance)).rejects.toMatchObject({ status: 403 });
-      await expect(m.act("activate", legal)).rejects.toMatchObject({ status: 403 });
+      await expect(m.act("activate", signatory)).rejects.toMatchObject({ status: 403 });
 
       // Valid activation by authorized coordinator
       await m.act("activate", manager, {}, "Authorized activation");
@@ -785,5 +782,4 @@ describe("CLM signing, operation and closure", () => {
       });
     });
   });
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 });

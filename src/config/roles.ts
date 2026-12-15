@@ -12,7 +12,6 @@ import {
   FileCode,
   FileSearch,
   FileText,
-<<<<<<< HEAD
   FolderTree,
   Gauge,
   Gavel,
@@ -20,28 +19,18 @@ import {
   HelpCircle,
   History,
   KeyRound,
-=======
-  Gavel,
-  HelpCircle,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   Layers,
   LayoutDashboard,
   Lock,
   PackageCheck,
   PackagePlus,
   Scale,
-<<<<<<< HEAD
   Settings,
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   Shield,
   ShieldAlert,
   ShoppingCart,
   TrendingUp,
-<<<<<<< HEAD
   Truck,
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   UserCheck,
   Users,
   Wallet,
@@ -587,15 +576,9 @@ export function resolveRoleFromUser(user: {
  */
 export function resolveFromErpNextRoles(erpRoles: string[]): AppRole | null {
   const priorityOrder: AppRole[] = [
-<<<<<<< HEAD
     "legal",
     "finance",
     "crm_manager",
-=======
-    "admin",
-    "legal",
-    "finance",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     // Dedicated ECR roles outrank broad Purchase/User roles that may be
     // granted only for ERP document access.
     "program_manager",
@@ -789,11 +772,7 @@ function buildNavItem(id: NavModuleId, role: AppRole): NavItem {
         children = [
           { label: "Engineering Approvals", to: "/intake/business-cases" },
         ];
-<<<<<<< HEAD
       } else if (role === "department" || role === "department_head") {
-=======
-      } else if (role === "department") {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         defaultTo = "/intake/business-cases";
         children = [
           { label: "My Business Cases", to: "/intake/business-cases" },
@@ -1004,7 +983,6 @@ function withDashboardFirst(items: NavItem[]): NavItem[] {
 export function getNavGroupsForRole(role: AppRole | string): NavGroup[] {
   const groups = getExistingNavGroupsForRole(role);
   const normalized = normalizeAppRole(role);
-<<<<<<< HEAD
   // Admin has dedicated, curated enterprise administration navigation groups
   if (normalized === "admin") return groups;
   if (normalized === "crm_manager") return groups;
@@ -1031,17 +1009,6 @@ export function getNavGroupsForRole(role: AppRole | string): NavGroup[] {
       },
     ],
   });
-=======
-  // Engineering workspace navigation is ECR/Business Intake only; route access is unchanged.
-  if (normalized === "engineer" || normalized === "engineering") return groups;
-  if (!CLM_INTERNAL_ROLES.includes(normalized)) return groups;
-  const children: NavChild[] = [{ label: "Contracts", to: "/contracts" }];
-  if (canAccessClmPath(normalized, "/contract-requests")) children.push({ label: "Contract Requests", to: "/contract-requests" });
-  if (normalized === "admin") children.push({ label: "Contract Policies", to: "/contracts/settings" });
-  const index = groups.findIndex(group => ["Support", "Help"].includes(group.label));
-  const result = [...groups];
-  result.splice(index < 0 ? result.length : index, 0, { label: "CONTRACTS", items: [{ label: "Contract Lifecycle", to: "/contracts", icon: FileText, children }] });
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   return result;
 }
 
@@ -1508,14 +1475,11 @@ function getExistingNavGroupsForRole(role: AppRole | string): NavGroup[] {
               { label: "Legal Reviews", to: "/legal/reviews" },
             ],
           },
-<<<<<<< HEAD
           {
             label: "Supplier Onboarding",
             to: "/suppliers/onboarding",
             icon: UserCheck,
           },
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         ]),
       },
       ...(supportGroup ? [supportGroup] : []),
@@ -1866,7 +1830,6 @@ export function canAccessPath(
   // Admin may access every internal route
   if (normRole === "admin") return true;
 
-<<<<<<< HEAD
   // CRM Module access — CRM Manager and Admin only
   if (path === "/crm" || path.startsWith("/crm/")) {
     return normRole === "crm_manager";
@@ -1886,9 +1849,6 @@ export function canAccessPath(
     }
     return false;
   }
-
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   if (path === "/contracts" || path.startsWith("/contracts/") || path === "/contract-requests" || path.startsWith("/contract-requests/")) {
     return canAccessClmPath(normRole, path);
   }
@@ -1953,28 +1913,19 @@ export function canAccessPath(
     return true;
   }
 
-<<<<<<< HEAD
-  // Procurement Manager — Purchase Orders list/view + financial Total Spend; operational PO amendments/GRN creation are Team/Warehouse.
-=======
-  // Procurement Manager — Read-only Purchase Orders list/view + financial Total Spend; operational PO creation/amendments are Team/Admin.
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
+  // Procurement Manager — Read-only Purchase Orders list/view + financial Total Spend; operational PO creation/amendments are Team/Admin/Warehouse.
   if (normRole === "procurement") {
     if (
       path === "/p2p/total-spend" ||
       path.startsWith("/p2p/total-spend/") ||
       path === "/p2p/purchase-orders" ||
-<<<<<<< HEAD
-      path.startsWith("/p2p/purchase-orders/") ||
+      isPurchaseOrderDetailPath(path) ||
       path === "/procurement/purchase-orders" ||
       path.startsWith("/procurement/purchase-orders/")
     ) {
       return true;
     }
     if (path === "/reverse-bidding" || path.startsWith("/reverse-bidding/")) {
-=======
-      isPurchaseOrderDetailPath(path)
-    ) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       return true;
     }
     if (path === "/p2p" || path.startsWith("/p2p/")) {
@@ -1986,9 +1937,6 @@ export function canAccessPath(
   if (normRole === "procurement_team") {
     // Team owns the awarded RFQ's conditional CLM handoff. Existing RFQ
     // authoring, evaluation and award actions retain their separate role gates.
-<<<<<<< HEAD
-    if (path === "/sourcing/rfq" || path === "/sourcing/rfqs" || /^\/sourcing\/rfq\/(?!new(?:\/|$))[^/]+\/?$/.test(path)) return true;
-=======
     if (
       path === "/sourcing/rfq" ||
       path === "/sourcing/rfqs" ||
@@ -1996,7 +1944,6 @@ export function canAccessPath(
       path.startsWith("/sourcing/quotations/") ||
       /^\/sourcing\/rfq\/(?!new(?:\/|$))[^/]+\/?$/.test(path)
     ) return true;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     if (
       path === "/dashboard" ||
       path.startsWith("/support") ||
@@ -2117,7 +2064,6 @@ export function canAccessPath(
     ) {
       return true;
     }
-<<<<<<< HEAD
     // Budget Requirements access
     if (
       path === "/budget" ||
@@ -2129,14 +2075,6 @@ export function canAccessPath(
     }
     // Business Intake access — Business Cases Repository & Creation.
     if (path === "/intake/business-cases" || path.startsWith("/intake/business-cases/")) {
-=======
-    // Business Intake access — Business Cases Repository & Creation.
-    if (path === "/intake/business-cases" || path.startsWith("/intake/business-cases/")) {
-      return true;
-    }
-    // Allow legacy /intake/business-needs path to redirect to /intake/business-cases
-    if (path === "/intake/business-needs" || path.startsWith("/intake/business-needs/")) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       return true;
     }
     // Allow legacy /intake/business-needs path to redirect to /intake/business-cases
@@ -2211,7 +2149,6 @@ export function canAccessPath(
     return true;
   }
 
-<<<<<<< HEAD
   // Finance — Supplier Onboarding review (list + detail, no create).
   if (
     role === "finance" &&
@@ -2220,9 +2157,6 @@ export function canAccessPath(
     if (path === "/suppliers/onboarding/new") return false;
     return true;
   }
-
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   // Finance Manager — read-only visibility into Purchase Orders (list + detail).
   if (role === "finance" && path.startsWith("/p2p/purchase-orders")) {
     if (path === "/p2p/purchase-orders/create" || path === "/p2p/purchase-orders/new") {
@@ -2231,7 +2165,6 @@ export function canAccessPath(
     return true;
   }
 
-<<<<<<< HEAD
   // Procurement carries the "budget" module for operational and monitoring visibility:
   // Budget Dashboard, Monitoring, Procurement Requirements creation/edit, and Additional Budget Requests.
   // Official budget creation, approvals, and review workflows remain Finance-only.
@@ -2244,14 +2177,6 @@ export function canAccessPath(
       "/budget/additional-requests",
     ];
     return allowedSubroutes.some((p) => path === p || path.startsWith(`${p}/`));
-=======
-  // Procurement carries the "budget" module for read-only visibility only
-  // (Budget Dashboard + Monitoring) — it must not reach budget creation,
-  // approvals, or pending-review workflows, which are Finance-only.
-  if (role === "procurement" && path.startsWith("/budget")) {
-    const readOnly = ["/budget", "/budget/monitoring"];
-    return readOnly.some((p) => path === p || path.startsWith(`${p}/`));
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   }
 
   if (role === "legal") {
@@ -2269,15 +2194,9 @@ export function canAccessPath(
     }
     // ECR: Legal has read-only visibility into ECRs
     if (path === "/ecr" || path.startsWith("/ecr/")) return true;
-<<<<<<< HEAD
     // Suppliers: Legal has read-only access to Supplier directory and onboarding reviews
     if (path === "/suppliers" || path.startsWith("/suppliers/")) {
       if (path === "/suppliers/new" || path === "/suppliers/onboarding/new") return false;
-=======
-    // Suppliers: Legal has read-only access to Supplier directory and details
-    if (path === "/suppliers" || path.startsWith("/suppliers/")) {
-      if (path === "/suppliers/new") return false;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       return true;
     }
     // Reports: Legal has access to reports

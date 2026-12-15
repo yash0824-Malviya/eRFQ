@@ -40,7 +40,6 @@ const SPECIALIZED_PRIMARY_LINK: Record<
 describe("internal role dashboard navigation", () => {
   it("omits Contract navigation only from engineering workspaces without changing route access", () => {
     for (const role of ["engineer", "engineering", "Engineering Manager"]) {
-<<<<<<< HEAD
       expect(getNavGroupsForRole(role).some((group) => group.items.some((i) => i.to === "/contracts")), role).toBe(false);
       expect(canAccessPath(role, "/contracts"), role).toBe(true);
     }
@@ -60,19 +59,6 @@ describe("internal role dashboard navigation", () => {
       } else {
         expect(getRoleHome(role), role).toBe("/dashboard");
       }
-=======
-      expect(getNavGroupsForRole(role).some((group) => group.label === "CONTRACTS"), role).toBe(false);
-      expect(canAccessPath(role, "/contracts"), role).toBe(true);
-    }
-    for (const role of ["procurement", "procurement_team", "legal", "finance"]) {
-      expect(getNavGroupsForRole(role).some((group) => group.label === "CONTRACTS"), role).toBe(true);
-    }
-  });
-
-  it("lands every valid internal role directly on /dashboard", () => {
-    for (const role of INTERNAL_ROLES) {
-      expect(getRoleHome(role), role).toBe("/dashboard");
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       expect(canAccessPath(role, "/dashboard"), role).toBe(true);
     }
   });
@@ -104,7 +90,6 @@ describe("internal role dashboard navigation", () => {
     }
   });
 
-<<<<<<< HEAD
   it("renders the exact enterprise navigation structure for admin", () => {
     const adminGroups = getNavGroupsForRole("admin");
     const groupLabels = adminGroups.map((g) => g.label);
@@ -170,10 +155,6 @@ describe("internal role dashboard navigation", () => {
 
   it("preserves each role's specialized module entry after Dashboard or within dedicated groups", () => {
     for (const role of NON_ADMIN_INTERNAL_ROLES) {
-=======
-  it("preserves each role's specialized module entry after Dashboard or within dedicated groups", () => {
-    for (const role of INTERNAL_ROLES) {
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       if (role === "procurement") {
         const allItems = getNavGroupsForRole(role).flatMap((g) => g.items);
         expect(allItems).toEqual(
@@ -256,13 +237,8 @@ describe("Procurement Manager exact sidebar structure", () => {
         ],
       },
       {
-<<<<<<< HEAD
         label: "",
         items: [{ label: "Contracts", to: "/contracts" }],
-=======
-        label: "CONTRACTS",
-        items: [{ label: "Contract Lifecycle", to: "/contracts" }],
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       },
       {
         label: "Support",
@@ -337,11 +313,7 @@ describe("Finance Manager exact sidebar structure", () => {
       "Engineering Changes",
       "Budget",
       "P2P Core",
-<<<<<<< HEAD
       "Contracts",
-=======
-      "Contract Lifecycle",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       "Help",
     ]);
 
@@ -380,11 +352,7 @@ describe("Legal Manager exact sidebar structure", () => {
       "Dashboard",
       "Business Intake",
       "Legal",
-<<<<<<< HEAD
       "Contracts",
-=======
-      "Contract Lifecycle",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       "Help",
     ]);
 
@@ -401,7 +369,6 @@ describe("Legal Manager exact sidebar structure", () => {
     ]);
   });
 });
-<<<<<<< HEAD
 
 describe("Budget dedicated route access governance", () => {
   it("allows Department users to access dedicated department requirement pages", () => {
@@ -507,7 +474,3 @@ describe("CRM Manager navigation and access control", () => {
     expect(canAccessPath("engineer", "/crm")).toBe(false);
   });
 });
-
-
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18

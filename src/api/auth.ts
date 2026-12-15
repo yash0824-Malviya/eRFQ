@@ -279,13 +279,8 @@ export function restoreAuthenticatedUserProfile(
   const role = normalizeAppRole(user.role);
   return {
     ...user,
-<<<<<<< HEAD
     role,
     full_name: displayNameForAuthenticatedUser({ ...user, role }),
-=======
-    role: user.role,
-    full_name: displayNameForAuthenticatedUser(user),
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     access_token: user.access_token,
   };
 }

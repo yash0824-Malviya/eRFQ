@@ -29,7 +29,6 @@ export interface OverviewKpiCounts {
   pendingApprovals?: number | null;
 }
 
-<<<<<<< HEAD
 export interface OverviewKpiLoadingState {
   materialRequests?: boolean;
   businessCases?: boolean;
@@ -49,50 +48,30 @@ interface Props {
   counts?: OverviewKpiCounts;
   loading?: boolean;
   cardLoading?: OverviewKpiLoadingState;
-=======
-interface Props {
-  counts?: OverviewKpiCounts;
-  loading?: boolean;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 }
 
 export default function ProcurementOverviewKpis({
   counts = {},
   loading = false,
-<<<<<<< HEAD
   cardLoading = {},
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 }: Props) {
   const cards = [
     {
       id: "mr-kpi",
       title: "Material Requests",
-<<<<<<< HEAD
       value: counts.materialRequests,
       isLoading: cardLoading.materialRequests ?? (counts.materialRequests == null && loading),
       subtext: "Plant & warehouse demand",
       icon: FileSpreadsheet,
       iconBg: "bg-[#EEF4FF] text-[#1554D1]",
       route: "/material-requests",
-=======
-      value: counts.materialRequests ?? 0,
-      subtext: "Plant & warehouse demand",
-      icon: FileSpreadsheet,
-      iconBg: "bg-[#EEF4FF] text-[#1554D1]",
-      route: "/material-requests/procurement",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       showTrend: false,
     },
     {
       id: "bc-kpi",
       title: "Business Cases",
-<<<<<<< HEAD
       value: counts.businessCases,
       isLoading: cardLoading.businessCases ?? (counts.businessCases == null && loading),
-=======
-      value: counts.businessCases ?? 0,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       subtext: "Intake & procurement approvals",
       icon: FileText,
       iconBg: "bg-[#EFF6FF] text-[#2563EB]",
@@ -102,12 +81,8 @@ export default function ProcurementOverviewKpis({
     {
       id: "ecr-kpi",
       title: "ECR / Engineering",
-<<<<<<< HEAD
       value: counts.ecrs,
       isLoading: cardLoading.ecrs ?? (counts.ecrs == null && loading),
-=======
-      value: counts.ecrs ?? 0,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       subtext: "Engineering change requests",
       icon: FileCode,
       iconBg: "bg-[#F5F3FF] text-[#7C3AED]",
@@ -117,12 +92,8 @@ export default function ProcurementOverviewKpis({
     {
       id: "rfq-kpi",
       title: "Active RFQs",
-<<<<<<< HEAD
       value: counts.activeRfqs,
       isLoading: cardLoading.activeRfqs ?? (counts.activeRfqs == null && loading),
-=======
-      value: counts.activeRfqs ?? 0,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       subtext: "Published & under evaluation",
       icon: Layers,
       iconBg: "bg-[#EFF6FF] text-[#2563EB]",
@@ -132,12 +103,8 @@ export default function ProcurementOverviewKpis({
     {
       id: "rfi-kpi",
       title: "Open RFI",
-<<<<<<< HEAD
       value: counts.openRfi,
       isLoading: cardLoading.openRfi ?? (counts.openRfi == null && loading),
-=======
-      value: counts.openRfi ?? 0,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       subtext: "Information requests active",
       icon: Briefcase,
       iconBg: "bg-[#FDF2F8] text-[#DB2777]",
@@ -147,12 +114,8 @@ export default function ProcurementOverviewKpis({
     {
       id: "rfp-kpi",
       title: "Open RFP",
-<<<<<<< HEAD
       value: counts.openRfp,
       isLoading: cardLoading.openRfp ?? (counts.openRfp == null && loading),
-=======
-      value: counts.openRfp ?? 0,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       subtext: "Proposal solicitations active",
       icon: Scale,
       iconBg: "bg-[#FFF1F2] text-[#E11D48]",
@@ -162,31 +125,19 @@ export default function ProcurementOverviewKpis({
     {
       id: "reverse-bidding-kpi",
       title: "Reverse Bidding",
-<<<<<<< HEAD
       value: counts.reverseBids,
       isLoading: cardLoading.reverseBids ?? (counts.reverseBids == null && loading),
       subtext: "Live & scheduled auctions",
       icon: Gavel,
       iconBg: "bg-[#FFFBEB] text-[#D97706]",
       route: "/sourcing/reverse-bidding",
-=======
-      value: counts.reverseBids ?? 0,
-      subtext: "Live & scheduled auctions",
-      icon: Gavel,
-      iconBg: "bg-[#FFFBEB] text-[#D97706]",
-      route: "/reverse-bidding",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       showTrend: false,
     },
     {
       id: "suppliers-kpi",
       title: "Active Suppliers",
-<<<<<<< HEAD
       value: counts.suppliers,
       isLoading: cardLoading.suppliers ?? (counts.suppliers == null && loading),
-=======
-      value: counts.suppliers ?? 0,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       subtext: "Approved master vendors",
       icon: Users,
       iconBg: "bg-[#ECFDF5] text-[#059669]",
@@ -196,31 +147,19 @@ export default function ProcurementOverviewKpis({
     {
       id: "onboarding-kpi",
       title: "Supplier Onboarding",
-<<<<<<< HEAD
       value: counts.supplierOnboarding,
       isLoading: cardLoading.supplierOnboarding ?? (counts.supplierOnboarding == null && loading),
       subtext: "Pending intake verification",
       icon: UserPlus,
       iconBg: "bg-[#F0FDFA] text-[#0D9488]",
       route: "/suppliers/onboarding",
-=======
-      value: counts.supplierOnboarding ?? 0,
-      subtext: "Pending intake verification",
-      icon: UserPlus,
-      iconBg: "bg-[#F0FDFA] text-[#0D9488]",
-      route: "/supplier/onboarding",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       showTrend: false,
     },
     {
       id: "po-kpi",
       title: "Purchase Orders",
-<<<<<<< HEAD
       value: counts.purchaseOrders,
       isLoading: cardLoading.purchaseOrders ?? (counts.purchaseOrders == null && loading),
-=======
-      value: counts.purchaseOrders ?? 0,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       subtext: "Approved procurement orders",
       icon: ShoppingCart,
       iconBg: "bg-[#F8FAFC] text-[#475569]",
@@ -230,12 +169,8 @@ export default function ProcurementOverviewKpis({
     {
       id: "spend-kpi",
       title: "Total Spend (YTD)",
-<<<<<<< HEAD
       value: counts.totalSpend,
       isLoading: cardLoading.totalSpend ?? (counts.totalSpend == null && loading),
-=======
-      value: counts.totalSpend ?? "$0",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       subtext: "Committed spend to date",
       icon: DollarSign,
       iconBg: "bg-[#F0FDF4] text-[#16A34A]",
@@ -245,20 +180,12 @@ export default function ProcurementOverviewKpis({
     {
       id: "approvals-kpi",
       title: "Pending Approvals",
-<<<<<<< HEAD
       value: counts.pendingApprovals,
       isLoading: cardLoading.pendingApprovals ?? (counts.pendingApprovals == null && loading),
       subtext: "Action required by manager",
       icon: UserCheck,
       iconBg: "bg-[#FEF2F2] text-[#DC2626]",
       route: "/intake/business-cases",
-=======
-      value: counts.pendingApprovals ?? 0,
-      subtext: "Action required by manager",
-      icon: UserCheck,
-      iconBg: "bg-[#FEF2F2] text-[#DC2626]",
-      route: "/sourcing/rfq?status=Evaluation",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       showTrend: false,
     },
   ];
@@ -277,10 +204,7 @@ export default function ProcurementOverviewKpis({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
         {cards.map((card) => {
           const Icon = card.icon;
-<<<<<<< HEAD
           const isCardBusy = card.isLoading && card.value == null;
-=======
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           return (
             <Link
               key={card.id}
@@ -297,7 +221,6 @@ export default function ProcurementOverviewKpis({
               </div>
 
               <div className="mt-2">
-<<<<<<< HEAD
                 <div className="flex h-7 items-center">
                   {card.value != null ? (
                     <span className="text-[20px] font-extrabold tracking-tight text-[#12213F]">
@@ -311,11 +234,6 @@ export default function ProcurementOverviewKpis({
                     </span>
                   )}
                 </div>
-=======
-                <span className="text-[20px] font-extrabold tracking-tight text-[#12213F]">
-                  {loading ? "…" : card.value}
-                </span>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                 <p className="mt-0.5 text-[11px] text-[#94A3B8] line-clamp-1">
                   {card.subtext}
                 </p>

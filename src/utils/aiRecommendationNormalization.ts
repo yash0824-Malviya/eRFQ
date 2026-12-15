@@ -5,10 +5,7 @@ import type {
 } from "../types/erpnext";
 import { isSubmittedQuoteAmount } from "./quotePrice";
 import { applyEvaluationDecisionProjection } from "./aiEvaluationDecision";
-<<<<<<< HEAD
-=======
 import { evaluateQuotationCompleteness } from "./quotationCompleteness";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
 export function normalizeSupplierKey(name: string): string {
   return (name || "")
@@ -29,8 +26,6 @@ export interface AuthoritativeQuoteInfo {
   grand_total?: number | null;
   priceStatus?: QuotePriceStatus;
   rfq_id?: string;
-<<<<<<< HEAD
-=======
   docstatus?: number;
   status?: string;
   valid_till?: string;
@@ -41,7 +36,6 @@ export interface AuthoritativeQuoteInfo {
   missing_fields?: string[];
   items?: unknown[];
   byItem?: unknown;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 }
 
 export interface NormalizationOptions {
@@ -186,14 +180,10 @@ export function normalizeAndDeduplicateRecommendation(
       if (candidates.length === 0) return undefined;
     }
     if (supplierId) {
-<<<<<<< HEAD
-      candidates = candidates.filter((quote) => identity(quote.supplier_id) === supplierId);
-=======
       candidates = candidates.filter((quote) =>
         identity(quote.supplier_id) === supplierId ||
         (quote.supplier_id && normalizeSupplierKey(quote.supplier_id) === normalizeSupplierKey(supplierId))
       );
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       if (candidates.length === 0) return undefined;
     }
     if (!rowId && !supplierId) {
@@ -315,8 +305,6 @@ export function normalizeAndDeduplicateRecommendation(
         matchedQuote.priceStatus ?? "price_not_provided";
     }
 
-<<<<<<< HEAD
-=======
     // Reconcile quotation completeness from authoritative quotation or resolved row
     let completeness: { quotation_status: "COMPLETE" | "INCOMPLETE"; is_complete: boolean; missing_fields: string[] };
     if (matchedQuote) {
@@ -366,8 +354,6 @@ export function normalizeAndDeduplicateRecommendation(
     } else if (!resolvedRow.is_complete && resolvedRow.verdict !== "AVOID" && resolvedRow.verdict !== "NOT EVALUATED") {
       resolvedRow.verdict = "QUOTE INCOMPLETE";
     }
-
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     uniqueRows.push(resolvedRow);
   }
 

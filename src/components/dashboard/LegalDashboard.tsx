@@ -15,10 +15,6 @@ import {
   History,
   PenTool,
   RotateCcw,
-<<<<<<< HEAD
-=======
-  Scale,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   ShieldAlert,
   ShieldCheck,
   XCircle,
@@ -26,7 +22,6 @@ import {
 
 import { APPROVAL_WORKFLOW_QUERY_KEY } from "../../api/approvalWorkflow";
 import { fetchBusinessCases } from "../../api/businessIntake";
-<<<<<<< HEAD
 import OnboardingAwaitingReviewWidget from "../supplier-onboarding/OnboardingAwaitingReviewWidget";
 import {
   canStartLegalSignature,
@@ -34,9 +29,6 @@ import {
   isLegalReviewExecuted,
   parseEsignBundle,
 } from "../../types/legalEsign";
-=======
-import { canStartLegalSignature, isLegalReviewExecuted } from "../../types/legalEsign";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 import { getAllLegalDocs } from "../../api/legalDocs";
 import { formatCurrencyCompact, formatDate } from "../../utils/format";
 import { daysUntil } from "../../utils/upcomingDeliveries";
@@ -51,12 +43,8 @@ function computeDaysPending(createdDate?: string | null): number {
   return Math.max(0, diff);
 }
 
-<<<<<<< HEAD
 const PANEL =
   "legal-panel flex h-full flex-col overflow-hidden bg-white rounded-xl border border-slate-200/90 shadow-2xs";
-=======
-const PANEL = "legal-panel flex h-full flex-col overflow-hidden bg-white rounded-xl border border-slate-200/80 shadow-2xs";
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
 function PanelHeader({
   title,
@@ -72,60 +60,35 @@ function PanelHeader({
   badge?: string | number;
 }) {
   return (
-<<<<<<< HEAD
     <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 px-5 py-3.5 sm:px-6">
       <div className="flex min-w-0 items-start gap-2.5">
         {Icon ? (
           <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
-=======
-    <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[#E2E8F0] px-5 py-3.5 sm:px-6">
-      <div className="flex min-w-0 items-start gap-2.5">
-        {Icon ? (
-          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EEF3FA] text-[#1F3A6D]">
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
             <Icon className="h-5 w-5" />
           </span>
         ) : null}
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-<<<<<<< HEAD
             <h3 className="text-base font-semibold leading-tight text-slate-900">
               {title}
             </h3>
             {badge != null && Number(badge) > 0 ? (
               <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-700 ring-1 ring-amber-200">
-=======
-            <h3 className="text-[16px] font-semibold leading-tight text-[#0F2745]">
-              {title}
-            </h3>
-            {badge != null && Number(badge) > 0 ? (
-              <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-200">
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                 {badge}
               </span>
             ) : null}
           </div>
           {subtitle ? (
-<<<<<<< HEAD
             <p className="mt-0.5 text-sm text-slate-600">{subtitle}</p>
-=======
-            <p className="mt-0.5 text-[13px] text-[#64748B]">{subtitle}</p>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           ) : null}
         </div>
       </div>
       {to ? (
         <Link
           to={to}
-<<<<<<< HEAD
           className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary-700 no-underline hover:underline"
         >
           View all <ArrowRight className="h-3.5 w-3.5" />
-=======
-          className="inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold text-[#1F3A6D] no-underline hover:underline"
-        >
-          View all <ArrowRight className="h-3 w-3" />
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         </Link>
       ) : null}
     </div>
@@ -137,27 +100,18 @@ interface Props {
 }
 
 /**
-<<<<<<< HEAD
  * Enterprise Legal Manager Dashboard — Redesigned with Clear Hierarchy & Actionable Work Queue
-=======
- * Enterprise Legal Manager Dashboard — Legal & Compliance Command Center
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
  */
 export default function LegalDashboard({ greetingName: _greetingName }: Props) {
   const queryClient = useQueryClient();
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [lastRefreshedAt, setLastRefreshedAt] = useState<Date>(new Date());
-<<<<<<< HEAD
   const [contractTab, setContractTab] = useState<
     "All" | "Active" | "Pending" | "Expiring"
   >("All");
   const [docTab, setDocTab] = useState<
     "All" | "MSA" | "NDA" | "Insurance" | "Compliance"
   >("All");
-=======
-  const [contractTab, setContractTab] = useState<"All" | "Active" | "Pending" | "Expiring">("All");
-  const [docTab, setDocTab] = useState<"All" | "MSA" | "NDA" | "Insurance" | "Compliance">("All");
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
   const legalDocsQuery = useQuery({
     queryKey: ["legal-docs-all"],
@@ -192,7 +146,6 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
   }, [businessCases]);
 
   // ==========================================
-<<<<<<< HEAD
   // KPI Metrics Calculation (Identical to Existing Logic)
   // ==========================================
   const kpis = useMemo(() => {
@@ -205,14 +158,6 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
     const rejectedReviews = legalDocs.filter(
       (d) => d.review_status === "Rejected",
     ).length;
-=======
-  // KPI Metrics Calculation
-  // ==========================================
-  const kpis = useMemo(() => {
-    const pendingReviews = legalDocs.filter((d) => d.review_status === "Pending").length;
-    const approvedReviews = legalDocs.filter((d) => d.review_status === "Approved").length;
-    const rejectedReviews = legalDocs.filter((d) => d.review_status === "Rejected").length;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
     // Supplier docs pending verification
     let pendingDocsCount = 0;
@@ -229,17 +174,12 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
       }
     }
 
-<<<<<<< HEAD
     const pendingEsigns = legalDocs.filter(
       (d) => canStartLegalSignature(d) && !isLegalReviewExecuted(d),
     ).length;
     const contractsPending = legalDocs.filter(
       (d) => d.review_status === "Pending" && (d.grand_total ?? 0) > 0,
     ).length;
-=======
-    const pendingEsigns = legalDocs.filter((d) => canStartLegalSignature(d) && !isLegalReviewExecuted(d)).length;
-    const contractsPending = legalDocs.filter((d) => d.review_status === "Pending" && (d.grand_total ?? 0) > 0).length;
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
 
     return {
       pendingReviews,
@@ -254,7 +194,6 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
   }, [legalDocs]);
 
   // ==========================================
-<<<<<<< HEAD
   // RFQ Review Queue (Pending Legal Review items)
   // ==========================================
   const rfqQueue = useMemo(() => {
@@ -295,28 +234,6 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
           verifiedCount,
           signedCount,
           daysPending,
-=======
-  // RFQ Review Queue (Enriched - Pending Legal Review only)
-  // ==========================================
-  const rfqQueue = useMemo(() => {
-    return legalDocs
-      .filter((doc) => doc.review_status === "Pending" && doc.current_owner !== "Procurement")
-      .map((doc) => {
-        let docCount = 0;
-        let totalDocs = 3;
-        if (doc.terms_file_url) docCount++;
-        if (doc.warranty_file_url) docCount++;
-        if (doc.insurance_file_url) docCount++;
-
-        const isHighPriority = (doc.grand_total ?? 0) > 10000;
-
-        return {
-          ...doc,
-          title: doc.rfq_name ? `${doc.rfq_name} Sourcing Review` : "Supplier Documentation Review",
-          department: "Procurement / Operations",
-          targetDate: doc.valid_till || doc.submission_date || "",
-          docSummary: `${docCount}/${totalDocs} Documents`,
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           priority: isHighPriority ? ("High" as const) : ("Standard" as const),
         };
       });
@@ -350,15 +267,11 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
           docNumber: `DOC-TRM-${1000 + idx}`,
           issuedDate: d.submission_date || "",
           expiryDate: d.valid_till || "",
-<<<<<<< HEAD
           status: d.terms_approved
             ? "Approved"
             : d.review_status === "Rejected"
               ? "Rejected"
               : "Pending Review",
-=======
-          status: d.terms_approved ? "Approved" : d.review_status === "Rejected" ? "Rejected" : "Pending Review",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
           rfqRef: d.rfq_name || d.sq_name,
           sqName: d.sq_name,
           category: "MSA",
@@ -416,14 +329,10 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
       return {
         number: `CTR-2026-${String(100 + i).padStart(4, "0")}`,
         supplier: d.supplier,
-<<<<<<< HEAD
         type:
           (d.grand_total ?? 0) > 25000
             ? "Master Service Agreement"
             : "Supplier Sourcing Agreement",
-=======
-        type: (d.grand_total ?? 0) > 25000 ? "Master Service Agreement" : "Supplier Sourcing Agreement",
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         startDate: d.submission_date || "2026-01-15",
         endDate: d.valid_till || "2026-12-31",
         value: d.grand_total ?? 0,
@@ -435,7 +344,6 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
 
   const filteredContracts = useMemo(() => {
     if (contractTab === "All") return contracts;
-<<<<<<< HEAD
     if (contractTab === "Active")
       return contracts.filter((c) => c.status === "Active");
     if (contractTab === "Pending")
@@ -444,11 +352,6 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
       return contracts.filter(
         (c) => c.status === "Expiring Soon" || c.status === "Expired",
       );
-=======
-    if (contractTab === "Active") return contracts.filter((c) => c.status === "Active");
-    if (contractTab === "Pending") return contracts.filter((c) => c.status === "Pending Review");
-    if (contractTab === "Expiring") return contracts.filter((c) => c.status === "Expiring Soon" || c.status === "Expired");
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
     return contracts;
   }, [contracts, contractTab]);
 
@@ -489,7 +392,6 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
       });
     }
 
-<<<<<<< HEAD
     return rows
       .sort((a, b) => {
         if (a.daysRemaining == null && b.daysRemaining == null) return 0;
@@ -498,14 +400,6 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
         return a.daysRemaining - b.daysRemaining;
       })
       .slice(0, 6);
-=======
-    return rows.sort((a, b) => {
-      if (a.daysRemaining == null && b.daysRemaining == null) return 0;
-      if (a.daysRemaining == null) return 1;
-      if (b.daysRemaining == null) return -1;
-      return a.daysRemaining - b.daysRemaining;
-    }).slice(0, 6);
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
   }, [legalDocs]);
 
   // ==========================================
@@ -514,15 +408,11 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
   const recentActivities = useMemo(() => {
     return legalDocs
       .filter((d) => d.review_status !== "Pending" || d.modified)
-<<<<<<< HEAD
       .sort((a, b) =>
         (b.approved_on || b.modified || "").localeCompare(
           a.approved_on || a.modified || "",
         ),
       )
-=======
-      .sort((a, b) => (b.approved_on || b.modified || "").localeCompare(a.approved_on || a.modified || ""))
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
       .slice(0, 6);
   }, [legalDocs]);
 
@@ -531,13 +421,9 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
     try {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["legal-docs-all"] }),
-<<<<<<< HEAD
         queryClient.invalidateQueries({
           queryKey: [APPROVAL_WORKFLOW_QUERY_KEY],
         }),
-=======
-        queryClient.invalidateQueries({ queryKey: [APPROVAL_WORKFLOW_QUERY_KEY] }),
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         queryClient.invalidateQueries({ queryKey: ["legal-ecrs-list"] }),
         queryClient.invalidateQueries({ queryKey: ["legal-suppliers-list"] }),
         queryClient.invalidateQueries({ queryKey: ["business-cases"] }),
@@ -549,25 +435,16 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
   };
 
   return (
-<<<<<<< HEAD
     <div className="dashboard-stack legal-dashboard space-y-6">
       {/* ============================================================== */}
       {/* 1. TOP PAGE HEADER                                             */}
       {/* ============================================================== */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200/90 pb-4">
-=======
-    <div className="dashboard-stack legal-dashboard space-y-5">
-      {/* ============================================================== */}
-      {/* PAGE HEADER                                                    */}
-      {/* ============================================================== */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200/80 pb-4">
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
         <div>
           <div className="flex items-center gap-2.5">
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
               Legal Manager Dashboard
             </h1>
-<<<<<<< HEAD
             <span className="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-700/10">
               Legal &amp; Compliance Control Center
             </span>
@@ -830,278 +707,11 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
                   <tr className="border-b border-slate-200 bg-slate-50/90 text-xs font-semibold text-slate-600 uppercase tracking-wider">
                     <th className="px-3.5 py-3">Business Case #</th>
                     <th className="px-3.5 py-3">Title</th>
-=======
-            <span className="inline-flex items-center rounded-full bg-violet-50 px-2.5 py-0.5 text-xs font-semibold text-violet-700 ring-1 ring-inset ring-violet-700/10">
-              Legal &amp; Compliance Control Center
-            </span>
-          </div>
-          <p className="mt-1 text-sm text-slate-500">
-            Review RFQ legal requirements, supplier documentation, compliance, and approvals before procurement can proceed.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3 self-start sm:self-auto">
-          <span className="text-xs text-slate-400">
-            Last updated:{" "}
-            {lastRefreshedAt.toLocaleTimeString([], {
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
-          </span>
-          <button
-            type="button"
-            onClick={handleRefresh}
-            disabled={isRefreshing}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary-500/20 disabled:opacity-50"
-          >
-            <RotateCcw
-              className={`h-3.5 w-3.5 text-slate-500 ${
-                isRefreshing ? "animate-spin text-primary-600" : ""
-              }`}
-            />
-            Refresh
-          </button>
-        </div>
-      </div>
-
-      {/* ============================================================== */}
-      {/* 5 PRIMARY KPI CARDS (RFQ & Legal Sourcing Focus)               */}
-      {/* ============================================================== */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-        {/* Card 1: RFQs Awaiting Legal Review */}
-        <Link
-          to="/legal/reviews"
-          className="group relative flex flex-col justify-between rounded-xl border border-amber-200/80 bg-linear-to-b from-amber-50/20 to-white p-4 shadow-2xs transition hover:border-amber-300 hover:shadow-xs no-underline"
-        >
-          <div>
-            <div className="flex items-start justify-between gap-2">
-              <span className="text-[12px] font-semibold leading-tight text-slate-600">
-                RFQs Awaiting Legal Review
-              </span>
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600 ring-1 ring-amber-200/60">
-                <FileSearch className="h-4 w-4" />
-              </span>
-            </div>
-            <div className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
-              {kpis.pendingReviews}
-            </div>
-            <p className="mt-1 text-[11px] text-slate-500">RFQs requiring legal review</p>
-          </div>
-          <div className="mt-3 flex items-center gap-1 border-t border-slate-100 pt-2.5 text-[11px] font-semibold text-primary-700 group-hover:text-primary-800">
-            <span>Review Queue</span>
-            <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-          </div>
-        </Link>
-
-        {/* Card 2: Supplier Documents Pending */}
-        <Link
-          to="/legal/reviews"
-          className="group relative flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs transition hover:border-slate-300 hover:shadow-xs no-underline"
-        >
-          <div>
-            <div className="flex items-start justify-between gap-2">
-              <span className="text-[12px] font-semibold leading-tight text-slate-600">
-                Supplier Documents Pending
-              </span>
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 ring-1 ring-blue-200/60">
-                <FileText className="h-4 w-4" />
-              </span>
-            </div>
-            <div className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
-              {kpis.pendingDocsCount}
-            </div>
-            <p className="mt-1 text-[11px] text-slate-500">Documents awaiting verification</p>
-          </div>
-          <div className="mt-3 flex items-center gap-1 border-t border-slate-100 pt-2.5 text-[11px] font-semibold text-primary-700 group-hover:text-primary-800">
-            <span>Review Documents</span>
-            <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-          </div>
-        </Link>
-
-        {/* Card 3: Legal Exceptions */}
-        <Link
-          to="/legal/reviews"
-          className="group relative flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs transition hover:border-slate-300 hover:shadow-xs no-underline"
-        >
-          <div>
-            <div className="flex items-start justify-between gap-2">
-              <span className="text-[12px] font-semibold leading-tight text-slate-600">
-                Legal Exceptions
-              </span>
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-rose-600 ring-1 ring-rose-200/60">
-                <ShieldAlert className="h-4 w-4" />
-              </span>
-            </div>
-            <div className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
-              {kpis.legalHolds}
-            </div>
-            <p className="mt-1 text-[11px] text-slate-500">Open legal issues or exceptions</p>
-          </div>
-          <div className="mt-3 flex items-center gap-1 border-t border-slate-100 pt-2.5 text-[11px] font-semibold text-primary-700 group-hover:text-primary-800">
-            <span>View Exceptions</span>
-            <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-          </div>
-        </Link>
-
-        {/* Card 4: RFQs Approved */}
-        <Link
-          to="/legal/reviews"
-          className="group relative flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs transition hover:border-slate-300 hover:shadow-xs no-underline"
-        >
-          <div>
-            <div className="flex items-start justify-between gap-2">
-              <span className="text-[12px] font-semibold leading-tight text-slate-600">
-                RFQs Approved
-              </span>
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/60">
-                <CheckCircle2 className="h-4 w-4" />
-              </span>
-            </div>
-            <div className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
-              {kpis.approvedReviews}
-            </div>
-            <p className="mt-1 text-[11px] text-slate-500">Approved for procurement flow</p>
-          </div>
-          <div className="mt-3 flex items-center gap-1 border-t border-slate-100 pt-2.5 text-[11px] font-semibold text-emerald-700 group-hover:text-emerald-800">
-            <span>View Approved</span>
-            <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-          </div>
-        </Link>
-
-        {/* Card 5: RFQs Requiring Clarification */}
-        <Link
-          to="/legal/reviews"
-          className="group relative flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs transition hover:border-slate-300 hover:shadow-xs no-underline"
-        >
-          <div>
-            <div className="flex items-start justify-between gap-2">
-              <span className="text-[12px] font-semibold leading-tight text-slate-600">
-                RFQs Requiring Clarification
-              </span>
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600 ring-1 ring-amber-200/60">
-                <Clock className="h-4 w-4" />
-              </span>
-            </div>
-            <div className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
-              {kpis.rejectedReviews}
-            </div>
-            <p className="mt-1 text-[11px] text-slate-500">Clarifications &amp; revisions</p>
-          </div>
-          <div className="mt-3 flex items-center gap-1 border-t border-slate-100 pt-2.5 text-[11px] font-semibold text-amber-700 group-hover:text-amber-800">
-            <span>View Revisions</span>
-            <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-          </div>
-        </Link>
-      </div>
-
-      {/* ============================================================== */}
-      {/* BUSINESS CASE — LEGAL ACTION REQUIRED (Intake Gate Workflow)   */}
-      {/* ============================================================== */}
-      <div className="rounded-xl border border-indigo-200/80 bg-linear-to-b from-indigo-50/40 via-white to-white p-4 sm:p-5 shadow-2xs space-y-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-indigo-100 pb-3.5">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700">
-              <Briefcase className="h-5 w-5" />
-            </span>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-sm sm:text-base font-bold tracking-tight text-slate-900">
-                  BUSINESS CASE — LEGAL ACTION REQUIRED
-                </h2>
-                <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700 border border-indigo-200">
-                  Active Stage Gate
-                </span>
-              </div>
-              <p className="text-xs text-slate-500">
-                Business Cases pending legal compliance, regulatory review, and electronic signature before procurement routing.
-              </p>
-            </div>
-          </div>
-
-          <Link
-            to="/intake/business-cases"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-indigo-50 border border-indigo-200 px-3 py-1.5 text-xs font-semibold text-indigo-800 hover:bg-indigo-100 hover:text-indigo-900 transition no-underline"
-          >
-            Review Business Cases <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        {/* Counter KPI Card */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="rounded-xl border border-indigo-200 bg-white p-4 shadow-2xs">
-            <div className="flex items-start justify-between">
-              <span className="text-xs font-semibold text-slate-600">
-                Business Cases Awaiting Legal Review
-              </span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 border border-indigo-100">
-                <Scale className="h-4 w-4" />
-              </span>
-            </div>
-            <div className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-indigo-950 tabular-nums">
-              {businessCasesQuery.isLoading ? (
-                <Skeleton className="h-8 w-12" />
-              ) : (
-                pendingLegalBusinessCases.length
-              )}
-            </div>
-            <p className="mt-1 text-[11px] text-slate-500">
-              Sequential workflow: Finance Approved &rarr; Legal Manager Active
-            </p>
-          </div>
-        </div>
-
-        {/* Pending Legal Review Queue Table */}
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs">
-          <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 bg-slate-50/70">
-            <div className="flex items-center gap-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                Pending Legal Review
-              </h3>
-              <span className="rounded-full bg-slate-200/80 px-2 py-0.5 text-[10px] font-bold text-slate-700">
-                {pendingLegalBusinessCases.length}
-              </span>
-            </div>
-            <span className="text-xs text-slate-500">
-              Review legal requirements, compliance documents, and provide e-sign approval
-            </span>
-          </div>
-
-          {businessCasesQuery.isLoading ? (
-            <div className="space-y-2 p-4">
-              <Skeleton className="h-10 rounded-lg" />
-              <Skeleton className="h-10 rounded-lg" />
-            </div>
-          ) : pendingLegalBusinessCases.length === 0 ? (
-            <div className="flex flex-col items-center justify-center gap-2 p-8 text-center">
-              <CheckCircle2 className="h-7 w-7 text-emerald-500" />
-              <p className="text-sm font-semibold text-slate-800">
-                No Business Cases currently waiting for legal review
-              </p>
-              <p className="text-xs text-slate-500">
-                All business case intake requests have passed legal compliance or are waiting on earlier workflow stages.
-              </p>
-            </div>
-          ) : (
-            <div className="w-full overflow-x-auto">
-              <table className="w-full min-w-[1050px] border-collapse text-left text-xs">
-                <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
-                    <th className="px-3.5 py-3">Business Case Number</th>
-                    <th className="px-3.5 py-3">Business Case Title</th>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                     <th className="px-3.5 py-3">Department</th>
                     <th className="px-3.5 py-3">Requester</th>
                     <th className="px-3.5 py-3">Priority</th>
                     <th className="px-3.5 py-3">Budget</th>
-<<<<<<< HEAD
                     <th className="px-3.5 py-3 text-center">Days Pending</th>
-=======
-                    <th className="px-3.5 py-3">Current Stage</th>
-                    <th className="px-3.5 py-3">Submitted Date</th>
-                    <th className="px-3.5 py-3">Required Date</th>
-                    <th className="px-3.5 py-3 text-center">Days Pending</th>
-                    <th className="px-3.5 py-3">Status</th>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                     <th className="px-3.5 py-3 text-right">Action</th>
                   </tr>
                 </thead>
@@ -1109,7 +719,6 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
                   {pendingLegalBusinessCases.map((c) => {
                     const caseId = c.business_case_id || c.name;
                     const budget = c.total_budget || c.budget || c.capex || 0;
-<<<<<<< HEAD
                     const daysPending = computeDaysPending(
                       c.creation || c.submitted_date || c.creation_date,
                     );
@@ -1118,11 +727,6 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
                         key={caseId}
                         className="hover:bg-indigo-50/30 transition-colors"
                       >
-=======
-                    const daysPending = computeDaysPending(c.creation || c.submitted_date || c.creation_date);
-                    return (
-                      <tr key={caseId} className="hover:bg-indigo-50/30 transition-colors">
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                         <td className="px-3.5 py-3 font-mono font-bold text-indigo-900 whitespace-nowrap">
                           <Link
                             to={`/intake/business-cases/${caseId}`}
@@ -1131,7 +735,6 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
                             {caseId}
                           </Link>
                         </td>
-<<<<<<< HEAD
                         <td
                           className="px-3.5 py-3 font-medium text-slate-900 max-w-[220px] truncate"
                           title={c.title}
@@ -1148,71 +751,30 @@ export default function LegalDashboard({ greetingName: _greetingName }: Props) {
                           className="px-3.5 py-3 text-slate-600 max-w-[140px] truncate"
                           title={c.requester || c.business_owner}
                         >
-=======
-                        <td className="px-3.5 py-3 font-medium text-slate-900 max-w-[220px] truncate" title={c.title}>
-                          {c.title}
-                        </td>
-                        <td className="px-3.5 py-3 text-slate-600 max-w-[140px] truncate" title={c.department}>
-                          {c.department || "—"}
-                        </td>
-                        <td className="px-3.5 py-3 text-slate-600 max-w-[140px] truncate" title={c.requester || c.business_owner}>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                           {c.requester || c.business_owner || "—"}
                         </td>
                         <td className="px-3.5 py-3 whitespace-nowrap">
                           <span
-<<<<<<< HEAD
-                            className={`inline-flex rounded-full px-2 py-0.5 text-xs font-bold uppercase ${(c.priority as string) === "Urgent" ||
-                                c.priority === "Critical"
+                            className={`inline-flex rounded-full px-2 py-0.5 text-xs font-bold uppercase ${
+                              (c.priority as string) === "Urgent" ||
+                              c.priority === "Critical"
                                 ? "bg-red-50 text-red-700 border border-red-200"
                                 : c.priority === "High"
                                   ? "bg-amber-50 text-amber-700 border border-amber-200"
                                   : "bg-slate-100 text-slate-700"
-                              }`}
-=======
-                            className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
-                              (c.priority as string) === "Urgent" || c.priority === "Critical"
-                                ? "bg-red-50 text-red-700 border border-red-200"
-                                : c.priority === "High"
-                                ? "bg-amber-50 text-amber-700 border border-amber-200"
-                                : "bg-slate-100 text-slate-700"
                             }`}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                           >
                             {c.priority || "Standard"}
                           </span>
                         </td>
                         <td className="px-3.5 py-3 font-semibold text-slate-900 tabular-nums whitespace-nowrap">
-<<<<<<< HEAD
                           {budget > 0
                             ? `$${Number(budget).toLocaleString()}`
                             : "—"}
-=======
-                          {budget > 0 ? `$${Number(budget).toLocaleString()}` : "—"}
-                        </td>
-                        <td className="px-3.5 py-3 whitespace-nowrap">
-                          <span className="inline-flex rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-semibold text-violet-700 border border-violet-200">
-                            {c.current_stage || "Legal Approval"}
-                          </span>
-                        </td>
-                        <td className="px-3.5 py-3 text-slate-600 whitespace-nowrap">
-                          {c.submitted_date || c.creation || c.creation_date ? formatDate(c.submitted_date || c.creation || c.creation_date) : "—"}
-                        </td>
-                        <td className="px-3.5 py-3 text-slate-600 whitespace-nowrap">
-                          {c.required_by_date || c.required_delivery_date || c.required_date ? formatDate(c.required_by_date || c.required_delivery_date || c.required_date) : "—"}
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                         </td>
                         <td className="px-3.5 py-3 text-center font-mono font-medium text-slate-700 whitespace-nowrap">
                           {daysPending}d
                         </td>
-<<<<<<< HEAD
-=======
-                        <td className="px-3.5 py-3 whitespace-nowrap">
-                          <span className="inline-flex rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] font-bold text-indigo-700 border border-indigo-200">
-                            {c.workflow_status || "Pending Legal"}
-                          </span>
-                        </td>
->>>>>>> ad5faa0d47e6f40789c6843b6e350b55b8036c18
                         <td className="px-3.5 py-3 text-right whitespace-nowrap">
                           <Link
                             to={`/intake/business-cases/${caseId}`}
